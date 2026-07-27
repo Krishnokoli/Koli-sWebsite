@@ -439,13 +439,64 @@
       entries.forEach(e => {
         if (e.isIntersecting && !done) {
           done = true;
-          // small reveal scroll — shows that devices scroll independently
+          // small reveal scroll — shows that devices scroll independently.
+          // Skip on phones, where the phone preview is blurred behind the CTA.
+          const phoneOnly = window.matchMedia('(max-width: 700px)').matches;
           setTimeout(() => nudge(laptopView, 90, 1200), 400);
-          setTimeout(() => nudge(phoneView,  140, 1400), 700);
+          if (!phoneOnly) setTimeout(() => nudge(phoneView, 140, 1400), 700);
           io3.unobserve(stage);
         }
       });
     }, { threshold: 0.35 });
     io3.observe(stage);
   }
+
+  /* ---------- phones: fullscreen prototype viewer ----------
+     Moves the live (already-bound) mobile prototype node into a fullscreen
+     overlay, so search/accordion interactions keep working. Page scroll is
+     captured on open and restored on close, so closing lands the reader
+     exactly where they left the case study. */
+  (function () {
+    const openBtn   = document.getElementById('protoOpen');
+    const closeBtn  = document.getElementById('protoClose');
+    const modal     = document.getElementById('protoModal');
+    const modalBody = document.getElementById('protoModalBody');
+    const protoNode = document.querySelector('.phone [data-proto-mobile]');
+    const cta       = document.querySelector('.phone .proto-cta');
+    const viewport  = document.querySelector('.phone .phone-viewport');
+    if (!openBtn || !closeBtn || !modal || !modalBody || !protoNode || !viewport) return;
+
+    let lastFocus = null;
+    let savedScroll = 0;
+
+    const open = () => {
+      lastFocus = document.activeElement;
+      savedScroll = window.scrollY || window.pageYOffset || 0;
+      modalBody.appendChild(protoNode);        // relocate the live prototype
+      modalBody.scrollTop = 0;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.top = (-savedScroll) + 'px';
+      document.body.classList.add('proto-open');
+      closeBtn.focus();
+    };
+
+    const close = () => {
+      // put the prototype back in the phone, before the CTA overlay
+      if (cta) viewport.insertBefore(protoNode, cta);
+      else viewport.appendChild(protoNode);
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('proto-open');
+      document.body.style.top = '';
+      window.scrollTo(0, savedScroll);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Escape' || e.key === 'Esc') && modal.classList.contains('open')) close();
+    });
+  })();
 })();

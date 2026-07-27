@@ -1282,6 +1282,11 @@ PART</span>
               </div>
               <!-- prototype injected here as mobile variant -->
               <div class="proto-frame is-mobile" data-proto-mobile></div>
+              <!-- phones only: blur scrim + button that opens the fullscreen viewer -->
+              <div class="proto-cta">
+                <span class="proto-cta__label">Interactive demo</span>
+                <button type="button" class="proto-cta__btn" id="protoOpen" aria-haspopup="dialog" aria-controls="protoModal">View prototype</button>
+              </div>
             </div>
           </div>
         </div><!-- /.phone -->
@@ -1467,6 +1472,12 @@ PART</span>
 </section>
 
 </main>
+
+<!-- Fullscreen mobile-prototype viewer (top level so position:fixed escapes the transformed devices stage) -->
+<div class="proto-modal" id="protoModal" role="dialog" aria-modal="true" aria-label="OCAD U Library redesign — mobile prototype" aria-hidden="true">
+  <button type="button" class="proto-modal__close" id="protoClose" aria-label="Close prototype"><span class="x" aria-hidden="true">&times;</span> Close</button>
+  <div class="proto-modal__viewport" id="protoModalBody"></div>
+</div>
 
 <script src="script.js"></script>
 <script type="text/babel" src="tweaks-panel.jsx"></script>

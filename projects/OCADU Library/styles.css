@@ -1178,8 +1178,25 @@ section { position: relative; }
 }
 
 @media (max-width: 980px) {
-  .audit-mock { row-gap: 48px; }
+  /* the fixed inline width/height on .audit-mock is desktop-only art direction;
+     free it so the block flows instead of blowing past the viewport */
+  .audit-mock { width: 100% !important; height: auto !important; row-gap: 48px; }
   .audit-mock .legend, .audit-mock .mockwrap { grid-column: 1 / -1; }
+}
+
+/* Audit annotation — accessible small-screen version.
+   Once the screenshot shrinks, the floating pin labels overlap and become
+   unreadable, so drop the labels + connector lines and let the numbered
+   legend below carry the detail. The dots stay as lightweight anchors. */
+@media (max-width: 700px) {
+  .audit-mock { margin-top: 48px; }
+  .audit-mock .legend h4 { font-size: 24px; }
+  .audit-mock .pin .lab,
+  .audit-mock .pin .line { display: none; }
+  .audit-mock .pin .dot {
+    width: 16px; height: 16px; font-size: 9px;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 82%);
+  }
 }
 
 /* ============================================================
@@ -1965,6 +1982,143 @@ section { position: relative; }
   .devices-stage { padding-bottom: 60px; }
   .devices-caption { grid-template-columns: 1fr; }
   .devices-caption .a, .devices-caption .b, .devices-caption .c { grid-column: 1 / -1; text-align: left; }
+}
+
+/* ---- Phone-only prototype (phones): drop the laptop, blur the phone
+        preview and surface a button that opens a fullscreen viewer ---- */
+.proto-cta { display: none; }
+
+@media (max-width: 700px) {
+  .laptop,
+  .use-cursor { display: none; }
+  .devices-caption { display: none; }
+  .devices-stage { padding: 8px 0 40px; }
+  .devices-comp { display: block; }
+
+  .phone {
+    position: relative;
+    right: auto; bottom: auto;
+    margin: 0 auto;
+    transform: none;
+    width: min(300px, 82vw);
+  }
+  .phone:hover { transform: none; }
+
+  /* freeze the in-frame preview and blur it behind the call to action */
+  .phone .phone-viewport { overflow: hidden; }
+  .phone .proto-frame.is-mobile {
+    filter: blur(5px);
+    transform: scale(1.02);
+    pointer-events: none;
+  }
+
+  .proto-cta {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 18px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(24,22,19,0.28) 0%, rgba(24,22,19,0.52) 100%);
+    border-radius: 30px;
+  }
+  .proto-cta__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+  .proto-cta__btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--paper);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 13px 22px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .proto-cta__btn:hover,
+  .proto-cta__btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0,0,0,0.45);
+  }
+  .proto-cta__btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+/* ---- Fullscreen mobile-prototype viewer (top level so position:fixed
+        escapes the transformed / isolated devices stage) ---- */
+.proto-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--paper);
+  display: none;
+}
+.proto-modal.open { display: block; }
+.proto-modal__viewport {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--paper);
+}
+.proto-modal__viewport .proto-frame.is-mobile {
+  width: 100%;
+  filter: none;
+  transform: none;
+  pointer-events: auto;
+}
+/* the phone chrome isn't present here, so pin the OCAD nav flush to the top
+   instead of leaving its 77px phone-status-bar offset as a white gap */
+.proto-modal__viewport .proto-frame.is-mobile .oc-topnav { top: 0; }
+
+/* close control: a clear, labelled pill floating at the bottom centre */
+.proto-modal__close {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(20,18,15,0.92);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.proto-modal__close .x { font-size: 18px; line-height: 1; }
+.proto-modal__close:hover { background: rgba(20,18,15,1); transform: translateX(-50%) translateY(-2px); }
+.proto-modal__close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body.proto-open {
+  position: fixed;
+  left: 0; right: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
 /* ---- Library prototype ---- */
