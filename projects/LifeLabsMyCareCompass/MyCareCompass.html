@@ -871,6 +871,30 @@ body.reveal-all .reveal{opacity:1 !important;transform:none !important;transitio
 @media(max-width:820px){.phone-frame{transform:none;}}.phone-frame::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:92px;height:20px;background:#0d1a31;border-radius:0 0 13px 13px;z-index:3;}
 .phone-screen{border-radius:31px;overflow:hidden;background:#fff;width:220px;height:540px;position:relative;}
 .phone-screen iframe{position:absolute;top:0;left:0;width:390px;height:957px;border:0;background:#fff;transform:scale(0.564103);transform-origin:top left;}
+/* CTA overlay inside the phone — mobile only */
+.proto-cta{display:none;}
+@media(max-width:680px){
+  /* drop the laptop entirely on phones */
+  .laptop{display:none;}
+  /* single centred device — undo the two-up full-bleed offset */
+  .devices{margin-left:0;margin-right:0;padding-left:0;padding-right:0;}
+  .phone{flex:0 0 auto;max-width:none;margin:0;}
+  /* blur the live iframe and float a call-to-action over it */
+  .phone-screen iframe{filter:blur(6px);pointer-events:none;}
+  .proto-cta{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px 20px;text-align:center;background:linear-gradient(180deg,rgba(13,26,49,.32),rgba(13,26,49,.5));}
+  .proto-cta__label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+  .proto-cta__btn{appearance:none;border:0;cursor:pointer;font-family:var(--sans,inherit);font-size:14px;font-weight:700;line-height:1.3;color:var(--mcc-navy);background:var(--mcc-gold);border-radius:999px;padding:13px 20px;box-shadow:0 10px 26px rgba(8,16,33,.4);transition:transform .2s var(--ease),box-shadow .2s var(--ease);}
+  .proto-cta__btn:hover,.proto-cta__btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 32px rgba(8,16,33,.5);}
+  .proto-cta__btn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+}
+/* Fullscreen prototype viewer */
+.proto-modal{position:fixed;inset:0;z-index:1000;background:#0d1a31;display:none;}
+.proto-modal.open{display:block;}
+.proto-modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;}
+.proto-modal__close{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:2;width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;background:#5B84D4;color:#fff;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4);backdrop-filter:blur(6px);transition:background .2s var(--ease),transform .2s var(--ease);}
+.proto-modal__close:hover{background:#7BA0E4;transform:scale(1.06);}
+.proto-modal__close:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+body.proto-open{overflow:hidden;}
 
 /* ============ REFLECTION ============ */
 .takeaways{display:flex;flex-direction:column;gap:18px;margin-top:var(--s5);}
@@ -1511,6 +1535,10 @@ footer a{color:#9DB6E8;}
       <figure class="phone">
         <div class="phone-frame"><div class="phone-screen">
           <iframe src="MyCareCompass Mobile.html" title="MyCareCompass · mobile" loading="lazy"></iframe>
+          <div class="proto-cta">
+            <span class="proto-cta__label">Interactive demo</span>
+            <button type="button" class="proto-cta__btn" id="protoOpen" aria-haspopup="dialog" aria-controls="protoModal">View Appointment Booking flow</button>
+          </div>
         </div></div>
         <figcaption class="device-cap">Mobile</figcaption>
       </figure>
@@ -1556,6 +1584,12 @@ footer a{color:#9DB6E8;}
   </div>
 </a>
 </main>
+
+<!-- Fullscreen prototype viewer (top-level so position:fixed escapes any transformed ancestor) -->
+<div class="proto-modal" id="protoModal" role="dialog" aria-modal="true" aria-label="Appointment booking flow prototype" aria-hidden="true">
+  <button type="button" class="proto-modal__close" id="protoClose" aria-label="Close prototype">&times;</button>
+  <iframe id="protoFrame" title="MyCareCompass · appointment booking flow" data-src="MyCareCompass Mobile.html"></iframe>
+</div>
 
 <footer>
   <div class="inner">
@@ -2155,6 +2189,35 @@ footer a{color:#9DB6E8;}
     }
     tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i);});});
     sel(0);
+  })();
+
+  /* ---------- fullscreen prototype viewer ---------- */
+  (function(){
+    var openBtn=document.getElementById('protoOpen'),
+        closeBtn=document.getElementById('protoClose'),
+        modal=document.getElementById('protoModal'),
+        frame=document.getElementById('protoFrame');
+    if(!openBtn||!modal||!frame) return;
+    var lastFocus=null;
+    function open(){
+      lastFocus=document.activeElement;
+      if(!frame.getAttribute('src')) frame.setAttribute('src',frame.getAttribute('data-src'));
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.classList.add('proto-open');
+      closeBtn.focus();
+    }
+    function close(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('proto-open');
+      if(lastFocus&&lastFocus.focus) lastFocus.focus();
+    }
+    openBtn.addEventListener('click',open);
+    closeBtn.addEventListener('click',close);
+    document.addEventListener('keydown',function(e){
+      if((e.key==='Escape'||e.key==='Esc')&&modal.classList.contains('open')) close();
+    });
   })();
 
 })();
