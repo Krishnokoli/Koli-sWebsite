@@ -15,11 +15,39 @@
   @keyframes pulseHint{0%{box-shadow:0 0 0 0 rgba(0,95,178,0.45);}70%{box-shadow:0 0 0 9px rgba(0,95,178,0);}100%{box-shadow:0 0 0 0 rgba(0,95,178,0);}}
   @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(134,188,37,0.55);}70%{box-shadow:0 0 0 10px rgba(134,188,37,0);}100%{box-shadow:0 0 0 0 rgba(134,188,37,0);}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  /* Defaults (desktop): the mobile-only pieces stay hidden. */
+  .eproto-journey-snake{display:none;}
+  .eproto-poster{display:none;}
+  .eproto-close{display:none;}
+  @media (max-width:680px){
+    .eproto-grid{grid-template-columns:1fr !important;min-height:0 !important;}
+    .eproto-aside,.eproto-right{min-width:0 !important;}
+    .eproto-aside{border-right:none !important;border-bottom:1px solid #eef0f3 !important;padding:18px 16px !important;}
+    .eproto-right{padding:20px 16px 24px !important;overflow:hidden !important;}
+    .eproto-jhead{position:static !important;margin:0 0 18px !important;padding:0 !important;border-bottom:none !important;}
+    .eproto-journey-strip{display:none !important;}
+    .eproto-journey-snake{display:block !important;}
+    .eproto-device{max-width:100% !important;position:relative !important;z-index:0 !important;}
+    .eproto-poster{display:flex !important;z-index:6 !important;}
+    .eproto-controls{display:none !important;}
+    .eproto-open{position:fixed !important;inset:0 !important;z-index:2147483000 !important;background:rgba(8,12,22,0.92) !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;padding:12px !important;overflow:auto !important;}
+    .eproto-open .eproto-poster{display:none !important;}
+    .eproto-open .eproto-controls{display:flex !important;background:#fff !important;border-radius:100px !important;padding:10px 20px !important;margin-top:16px !important;box-shadow:0 12px 30px -10px rgba(0,0,0,0.55) !important;}
+    .eproto-open .eproto-close{display:flex !important;}
+    .eproto-open .eproto-devicebox{width:100% !important;max-width:430px !important;margin:0 auto !important;}
+    .eproto-open .eproto-device{width:100% !important;}
+    .eproto-open .eproto-screen{height:72vh !important;max-height:640px !important;}
+    /* dense in-app rows that would otherwise force a sideways scroll */
+    .eproto-tabstrip{flex-wrap:wrap !important;}
+    .eproto-statrow{flex-wrap:wrap !important;}
+    .eproto-statrow > *{flex:1 1 44% !important;}
+    .eproto-statgrid{grid-template-columns:1fr 1fr !important;}
+  }
 </style>
 </helmet>
 <div style="font-family:'Open Sans',system-ui,sans-serif;color:#16181d;background:#fff;border:1px solid #e7eaef;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -45px rgba(0,95,178,0.4);">
-  <div style="display:grid;grid-template-columns:256px 1fr;min-height:600px;position:relative;">
-    <aside style="background:#fafbfc;border-right:1px solid #eef0f3;padding:22px 18px;">
+  <div class="eproto-grid" style="display:grid;grid-template-columns:256px 1fr;min-height:600px;position:relative;">
+    <aside class="eproto-aside" style="background:#fafbfc;border-right:1px solid #eef0f3;padding:22px 18px;">
       <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#9aa0ab;margin-bottom:5px;">Two connected flows</div>
       <div style="font-size:11.5px;color:#8a8f99;line-height:1.5;margin-bottom:15px;">Follow the request end-to-end — switch between Nadia and Glen as the baton passes.</div>
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -57,12 +85,17 @@
         {{ supplyIcon }} Gardasil 9 · HPV vaccine
       </div>
     </aside>
-    <div style="padding:22px 26px 26px;display:flex;flex-direction:column;">
-      <div style="margin-bottom:16px;">{{ phaseTracker }}</div>
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;">
-        <div style="width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:100%;background:#16325c;border-radius:14px;padding:4px;box-shadow:0 30px 55px -28px rgba(16,26,44,0.5);">
-            <div data-supply-frame="1" style="background:#f3f3f3;border-radius:10px;overflow:hidden;height:486px;display:flex;flex-direction:column;position:relative;">
+    <div class="eproto-right" style="padding:22px 26px 26px;display:flex;flex-direction:column;">
+      <div class="eproto-jhead" style="margin-bottom:16px;">
+        <div class="eproto-journey-strip">{{ phaseTracker }}</div>
+        <div class="eproto-journey-snake">{{ mobilePhaseTracker }}</div>
+      </div>
+      <div class="{{ stageCls }}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;">
+        <button class="eproto-close" onClick="{{ onClose }}" aria-label="Close Supply prototype" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.32);color:#fff;font-size:20px;align-items:center;justify-content:center;cursor:pointer;z-index:10;font-family:inherit;">✕</button>
+        <div class="eproto-devicebox" style="width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;">
+          <div class="eproto-device-inner" style="position:relative;width:100%;">
+          <div class="eproto-device" style="width:100%;background:#16325c;border-radius:14px;padding:4px;box-shadow:0 30px 55px -28px rgba(16,26,44,0.5);">
+            <div data-supply-frame="1" class="eproto-screen" style="background:#f3f3f3;border-radius:10px;overflow:hidden;height:486px;display:flex;flex-direction:column;position:relative;">
               <div style="height:30px;background:#16325c;display:flex;align-items:center;gap:8px;padding:0 12px;flex:none;">
                 <div style="display:flex;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#ff5f57;"></span><span style="width:9px;height:9px;border-radius:50%;background:#febc2e;"></span><span style="width:9px;height:9px;border-radius:50%;background:#28c840;"></span></div>
                 <div style="margin-left:8px;font-size:11px;color:#cdd8ee;font-weight:600;">Connect Suite · Supply Console</div>
@@ -81,11 +114,15 @@
               {{ screenModal }}
             </div>
           </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;margin-top:14px;">
+          <div class="eproto-poster" style="position:absolute;inset:0;border-radius:14px;background:rgba(10,16,28,0.6);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);align-items:center;justify-content:center;z-index:5;">
+            <button class="eproto-open-btn" onClick="{{ onOpen }}" style="display:inline-flex;align-items:center;gap:8px;background:#005FB2;color:#fff;border:none;border-radius:9px;padding:13px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 14px 34px -10px rgba(0,0,0,0.65);">▶ View Supply prototype</button>
+          </div>
+          </div>
+        <div class="eproto-controls" style="display:flex;align-items:center;gap:14px;margin-top:14px;">
           <div onClick="{{ onBack }}" style="{{ backStyle }}">← Back</div>
           <div style="font-size:12px;color:#8a8f99;">Step {{ stepNum }} of {{ stepTotal }}</div>
           <div onClick="{{ onReset }}" style="font-size:12px;color:#005FB2;cursor:pointer;font-weight:600;">Restart</div>
+        </div>
         </div>
       </div>
     </div>
@@ -123,7 +160,7 @@ class Component extends DCLogic {
     cross:'<rect x="10" y="4" width="4" height="16" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/>'
   };
 
-  state = { stage:0, maxStage:0, tab:'Home', lineAdded:false, lineItemOpen:false, confirm:0, checkedStx:false, notifOpen:false, labelOpen:false, emailed:false, detail:'related', selShip:null, modal:null, switchToast:null, invFilter:null, expandedLines:{}, expandedTypes:{}, addProdModal:null, prodCatalog:null, reqDate:'2024-10-18', calOpen:false, calYear:2024, calMonth:9, calPos:null, reqPriority:'Urgent', priorityOpen:false, priorityPos:null, newReqOpen:false, selProduct:null, wastageModal:null, adjustModal:null, transferModal:null, addSuppliesModal:false, wastageRecords:[], adjustRecords:[], transferRecords:[], selLot:null, floatDD:null, floatCal:null, wLot:'', wReason:'Expired', wDate:'2024-10-18', aLot:'', aReason:'Received Shipment', aDate:'2024-10-18' };
+  state = { mobileOpen:false, stage:0, maxStage:0, tab:'Home', lineAdded:false, lineItemOpen:false, confirm:0, checkedStx:false, notifOpen:false, labelOpen:false, emailed:false, detail:'related', selShip:null, modal:null, switchToast:null, invFilter:null, expandedLines:{}, expandedTypes:{}, addProdModal:null, prodCatalog:null, reqDate:'2024-10-18', calOpen:false, calYear:2024, calMonth:9, calPos:null, reqPriority:'Urgent', priorityOpen:false, priorityPos:null, newReqOpen:false, selProduct:null, wastageModal:null, adjustModal:null, transferModal:null, addSuppliesModal:false, wastageRecords:[], adjustRecords:[], transferRecords:[], selLot:null, floatDD:null, floatCal:null, wLot:'', wReason:'Expired', wDate:'2024-10-18', aLot:'', aReason:'Received Shipment', aDate:'2024-10-18' };
 
   PPL(){ return {
     nadia:{key:'nadia',name:'Nadia Okafor',role:'Receiving Pharmacist',org:'Riverside Pharmacy',avatar:(window.__resources&&window.__resources.smRuth)||'assets/sm/ruth.png',bg:'#e6f7f1',accent:'#04846b',addr:'220 Water St, St. John\u2019s, NL A1C 1B4',
@@ -311,7 +348,60 @@ class Component extends DCLogic {
     const isOpen=!!(this.state.modal||this.state.addProdModal||this.state.lineItemOpen||this.state.labelOpen||this.state.newReqOpen);
     if(wasOpen!==isOpen){ document.body.style.overflow=isOpen?'hidden':''; }
   }
-  componentWillUnmount(){ document.body.style.overflow=''; }
+  componentWillUnmount(){ document.removeEventListener('mousedown',this._closeDropdowns); document.removeEventListener('scroll',this._onScroll,true); const b=document.body.style; b.overflow=''; b.position=''; b.top=''; b.left=''; b.right=''; b.width=''; }
+  // --- Mobile: open the prototype in a fullscreen device overlay ---
+  _lockScroll(){ this._sy = window.scrollY || window.pageYOffset || 0; const b=document.body.style; b.position='fixed'; b.top=(-this._sy)+'px'; b.left='0'; b.right='0'; b.width='100%'; }
+  _restoreScroll(y){ const h=document.documentElement; const sb=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo(0,y); h.style.scrollBehavior=sb; }
+  onOpen(){ this._lockScroll(); this.setState({mobileOpen:true}); }
+  onClose(){
+    const y=this._sy||0; this._sy=null;
+    const h=document.documentElement; h.style.overflowAnchor='none';
+    const b=document.body.style; b.position=''; b.top=''; b.left=''; b.right=''; b.width='';
+    this.setState({mobileOpen:false});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ this._restoreScroll(y); h.style.overflowAnchor=''; }));
+  }
+  // --- Mobile phase tracker: bend the handoff into a serpentine U-snake ---
+  // Shared serpentine layout: connectors sit behind nodes/labels and route
+  // vertical turns around the labels via an elbow, so lines never cover text.
+  _snake(cfg){
+    const H=(...a)=>this.h(...a);
+    const n=cfg.n, cur=cfg.cur, NODE=cfg.nodeSize||34, NODER=NODE/2;
+    const N = n<=4?2:3, CELLW = N===2?150:106, W=N*CELLW;
+    const LABELH=cfg.labelH||30, TURNGAP=cfg.turnGap||22, ROWH=NODE+8+LABELH+TURNGAP;
+    const rows=[]; for(let i=0;i<n;i+=N){ const r=[]; for(let j=i;j<Math.min(i+N,n);j++) r.push(j); rows.push(r); }
+    const cx=(c)=>c*CELLW+CELLW/2, cyN=(r)=>r*ROWH+NODER;
+    const posOf=(gi)=>{ const r=Math.floor(gi/N), within=gi-r*N, arr=rows[r], reversed=r%2===1; return {r,col:reversed?(arr.length-1-within):within}; };
+    const seg=(gi)=> (gi<=cur)?'#86bc25':'#e0e3e8';
+    const line=(k,l,t,w,h,c)=>H('div',{key:k,style:{position:'absolute',left:l+'px',top:t+'px',width:w+'px',height:h+'px',background:c,zIndex:0,borderRadius:'1px'}});
+    const conns=[];
+    for(let gi=1;gi<n;gi++){ const a=posOf(gi-1),b=posOf(gi),c=seg(gi);
+      if(a.r===b.r){ const x1=cx(a.col),x2=cx(b.col); conns.push(line('h'+gi,Math.min(x1,x2),cyN(a.r)-1,Math.abs(x2-x1),2,c)); }
+      else { const xn=cx(a.col), right=a.col===N-1, xg=right?xn+CELLW*0.47:xn-CELLW*0.47, y1=cyN(a.r),y2=cyN(b.r), xb=cx(b.col);
+        conns.push(line('e'+gi+'a',Math.min(xn,xg),y1-1,Math.abs(xg-xn),2,c));
+        conns.push(line('e'+gi+'b',xg-1,y1,2,y2-y1,c));
+        conns.push(line('e'+gi+'c',Math.min(xg,xb),y2-1,Math.abs(xb-xg),2,c)); } }
+    const cells=[];
+    for(let gi=0;gi<n;gi++){ const {r,col}=posOf(gi), active=gi===cur, done=gi<cur, x=cx(col), y=cyN(r);
+      cells.push(H('div',{key:'n'+gi,style:{position:'absolute',left:(x-NODER)+'px',top:(y-NODER)+'px',width:NODE+'px',height:NODE+'px',zIndex:2}}, cfg.getNode(gi,active,done)));
+      cells.push(H('div',{key:'l'+gi,style:{position:'absolute',left:(x-CELLW/2+9)+'px',top:(y+NODER+7)+'px',width:(CELLW-18)+'px',textAlign:'center',fontSize:'10px',lineHeight:1.2,zIndex:1}}, cfg.getLabel(gi,active,done))); }
+    return H('div',{style:{position:'relative',width:W+'px',height:(rows.length*ROWH)+'px',margin:'2px auto 0'}}, ...conns, ...cells);
+  }
+  mobilePhaseTracker(){
+    const phases=[{who:'nadia',label:'Requests inventory',lo:0,hi:2},{who:'glen',label:'Approves & ships',lo:3,hi:5},{who:'nadia',label:'Receives transfer',lo:6,hi:7},{who:'glen',label:'Notified of receipt',lo:8,hi:8}];
+    const s=this.state.stage; const PPL=this.PPL();
+    const curIdx=phases.findIndex(ph=>s>=ph.lo&&s<=ph.hi); const cur=curIdx<0?phases.length:curIdx;
+    return this.h('div',{style:{background:'#fff',border:'1px solid #e7eaef',borderRadius:'12px',padding:'12px 14px'}},
+      this.h('div',{style:{fontSize:'10px',fontWeight:800,letterSpacing:'0.1em',textTransform:'uppercase',color:'#005FB2',marginBottom:'6px'}},'End-to-end supply handoff'),
+      this._snake({ n:phases.length, cur, nodeSize:46, labelH:30, turnGap:20,
+        getNode:(i,active,done)=>{ const ph=phases[i], p=PPL[ph.who]; const ring=active?p.accent:done?'#86bc25':'#e0e3e8';
+          return this.h('div',{style:{position:'relative',width:'100%',height:'100%',borderRadius:'50%',border:'2.5px solid '+ring,boxSizing:'border-box',opacity:active||done?1:0.6,boxShadow:active?'0 0 0 4px '+p.accent+'22':'none'}},
+            this.h('div',{style:{width:'100%',height:'100%',borderRadius:'50%',overflow:'hidden'}}, this.h('img',{src:p.avatar,style:{width:'124%',height:'124%',objectFit:'cover',objectPosition:'center top'}})),
+            done?this.h('span',{style:{position:'absolute',top:'-5px',right:'-5px',width:'18px',height:'18px',borderRadius:'50%',background:'#86bc25',border:'2px solid #fff',display:'inline-flex',alignItems:'center',justifyContent:'center',zIndex:3},dangerouslySetInnerHTML:this.svg('check',{c:'#fff',size:10,sw:3})}):null); },
+        getLabel:(i,active)=>{ const ph=phases[i], p=PPL[ph.who];
+          return this.h('div',null,
+            this.h('div',{style:{fontSize:'10.5px',fontWeight:active?800:600,color:active?'#16181d':'#9aa0ab',lineHeight:1.2}},p.name.split(' ')[0]),
+            this.h('div',{style:{fontSize:'9px',color:active?p.accent:'#aab',lineHeight:1.2,marginTop:'1px'}},ph.label)); } }));
+  }
 
   // ===== scenes =====
   scene(){ const sc=this.STAGES()[this.state.stage].scene; return this['scr_'+sc](); }
@@ -905,7 +995,7 @@ class Component extends DCLogic {
 
   dashboard(){ const who=this.active().key; const r=this.reqParty(),f=this.fulParty(); const inv=this.invData(who); const low=inv.filter(x=>x[2]<x[3]*0.25).length;
     return this.page([
-      this.h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:'10px'}},
+      this.h('div',{className:'eproto-statgrid',style:{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:'10px'}},
         this.kpi('box','#3296ED',String(inv.length),'Supply items'),
         this.kpi('doc','#5867E8','1','Open requisitions'),
         this.kpi('truck','#0B827C','2','In-transit shipments'),
@@ -1321,6 +1411,9 @@ class Component extends DCLogic {
       orgTileIcon:this.uic(a.key==='glen'?'building':'vial','#fff',15,1.7),
       supplyIcon:this.uic('vial','#9a5a00',13,1.7),
       phaseTracker:this.phaseTracker(),
+      mobilePhaseTracker:this.mobilePhaseTracker(),
+      stageCls:this.state.mobileOpen?'eproto-stage eproto-open':'eproto-stage',
+      onOpen:()=>this.onOpen(), onClose:()=>this.onClose(),
       headerActions:this.headerActions(),
       navTabs:this.navTabs(),
       screen:this.renderScreen(),

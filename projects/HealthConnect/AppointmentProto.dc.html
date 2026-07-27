@@ -16,11 +16,38 @@
   @keyframes pulseHint{0%{box-shadow:0 0 0 0 rgba(0,95,178,0.45);}70%{box-shadow:0 0 0 12px rgba(0,95,178,0);}100%{box-shadow:0 0 0 0 rgba(0,95,178,0);}}
   .pt-select{transition:background .15s,color .15s,border-color .15s;}
   .pt-clinic:hover .pt-select{background:#005FB2;color:#fff;border-color:#005FB2;}
+  /* Defaults (desktop): the mobile-only pieces stay hidden. */
+  .eproto-journey-snake{display:none;}
+  .eproto-poster{display:none;}
+  .eproto-close{display:none;}
+  @media (max-width:680px){
+    .eproto-grid{grid-template-columns:1fr !important;min-height:0 !important;}
+    .eproto-aside,.eproto-right{min-width:0 !important;}
+    .eproto-aside{border-right:none !important;border-bottom:1px solid #eef0f3 !important;padding:18px 16px !important;}
+    .eproto-right{padding:20px 16px 24px !important;overflow:hidden !important;}
+    .eproto-jhead{position:static !important;margin:0 0 18px !important;padding:0 !important;border-bottom:none !important;}
+    .eproto-journey-strip{display:none !important;}
+    .eproto-journey-snake{display:block !important;}
+    .eproto-device{max-width:100% !important;position:relative !important;z-index:0 !important;}
+    .eproto-poster{display:flex !important;z-index:6 !important;}
+    .eproto-controls{display:none !important;}
+    .eproto-open{position:fixed !important;inset:0 !important;z-index:2147483000 !important;background:rgba(8,12,22,0.92) !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;padding:12px !important;overflow:auto !important;}
+    .eproto-open .eproto-poster{display:none !important;}
+    .eproto-open .eproto-controls{display:flex !important;background:#fff !important;border-radius:100px !important;padding:10px 20px !important;margin-top:16px !important;box-shadow:0 12px 30px -10px rgba(0,0,0,0.55) !important;}
+    .eproto-open .eproto-close{display:flex !important;}
+    .eproto-open .eproto-devicebox{width:100% !important;max-width:430px !important;margin:0 auto !important;}
+    .eproto-open .eproto-device{width:100% !important;}
+    .eproto-open .eproto-screen{height:72vh !important;max-height:640px !important;}
+    /* Dense in-app rows that would otherwise force a sideways scroll */
+    .eproto-tabstrip{flex-wrap:wrap !important;}
+    .eproto-statrow{flex-wrap:wrap !important;}
+    .eproto-statrow > *{flex:1 1 44% !important;}
+  }
 </style>
 </helmet>
 <div style="font-family:'Open Sans',system-ui,sans-serif;color:#16181d;background:#fff;border:1px solid #e7eaef;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -45px rgba(0,95,178,0.4);">
-  <div style="display:grid;grid-template-columns:248px 1fr;min-height:600px;">
-    <aside style="background:#fafbfc;border-right:1px solid #eef0f3;padding:22px 18px;">
+  <div class="eproto-grid" style="display:grid;grid-template-columns:248px 1fr;min-height:600px;">
+    <aside class="eproto-aside" style="background:#fafbfc;border-right:1px solid #eef0f3;padding:22px 18px;">
       <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#9aa0ab;margin-bottom:14px;">Run the demo as</div>
       <div style="display:flex;flex-direction:column;gap:12px;">
         <sc-for list="{{ personas }}" as="p" hint-placeholder-count="3">
@@ -54,10 +81,10 @@
         </sc-for>
       </div>
     </aside>
-    <div style="padding:26px 28px 30px;display:flex;flex-direction:column;">
-      <div style="margin-bottom:22px;">
+    <div class="eproto-right" style="padding:26px 28px 30px;display:flex;flex-direction:column;">
+      <div class="eproto-jhead" style="margin-bottom:22px;">
         <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#005FB2;margin-bottom:14px;">{{ activeName }} · user journey</div>
-        <div style="display:flex;align-items:flex-start;">
+        <div class="eproto-journey-strip" style="display:flex;align-items:flex-start;">
           <sc-for list="{{ journey }}" as="j" hint-placeholder-count="4">
             <div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;">
               <div style="{{ j.lineStyle }}"></div>
@@ -66,11 +93,14 @@
             </div>
           </sc-for>
         </div>
+        <div class="eproto-journey-snake">{{ mobileJourney }}</div>
       </div>
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="width:100%;max-width:660px;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:100%;background:#16325c;border-radius:14px;padding:4px;box-shadow:0 30px 55px -28px rgba(16,26,44,0.5);">
-            <div data-frame="1" style="background:#f4f6f9;border-radius:10px;overflow:hidden;height:440px;display:flex;flex-direction:column;position:relative;">
+      <div class="{{ stageCls }}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <button class="eproto-close" onClick="{{ onClose }}" aria-label="Close Appointment prototype" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.32);color:#fff;font-size:20px;align-items:center;justify-content:center;cursor:pointer;z-index:10;font-family:inherit;">✕</button>
+        <div class="eproto-devicebox" style="width:100%;max-width:660px;display:flex;flex-direction:column;align-items:center;">
+          <div class="eproto-device-inner" style="position:relative;width:100%;">
+          <div class="eproto-device" style="width:100%;background:#16325c;border-radius:14px;padding:4px;box-shadow:0 30px 55px -28px rgba(16,26,44,0.5);">
+            <div data-frame="1" class="eproto-screen" style="background:#f4f6f9;border-radius:10px;overflow:hidden;height:440px;display:flex;flex-direction:column;position:relative;">
               <div style="height:30px;background:#16325c;display:flex;align-items:center;gap:8px;padding:0 12px;flex:none;">
                 <div style="display:flex;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#ff5f57;"></span><span style="width:9px;height:9px;border-radius:50%;background:#febc2e;"></span><span style="width:9px;height:9px;border-radius:50%;background:#28c840;"></span></div>
                 <div style="margin-left:8px;font-size:11px;color:#cdd8ee;font-weight:600;">Connect Suite · Appointment</div>
@@ -94,11 +124,15 @@
               {{ screenModal }}
             </div>
           </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;margin-top:18px;">
+          <div class="eproto-poster" style="position:absolute;inset:0;border-radius:14px;background:rgba(10,16,28,0.6);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);align-items:center;justify-content:center;z-index:5;">
+            <button class="eproto-open-btn" onClick="{{ onOpen }}" style="display:inline-flex;align-items:center;gap:8px;background:#005FB2;color:#fff;border:none;border-radius:9px;padding:13px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 14px 34px -10px rgba(0,0,0,0.65);">▶ {{ openLabel }}</button>
+          </div>
+          </div>
+        <div class="eproto-controls" style="display:flex;align-items:center;gap:14px;margin-top:18px;">
           <div onClick="{{ onBack }}" style="{{ backStyle }}">← Back</div>
           <div style="font-size:12px;color:#8a8f99;">Step {{ stepNum }} of {{ stepTotal }}</div>
           <div onClick="{{ onReset }}" style="font-size:12px;color:#005FB2;cursor:pointer;font-weight:600;">Restart</div>
+        </div>
         </div>
       </div>
     </div>
@@ -108,6 +142,7 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:640}}">
 class Component extends DCLogic {
   state = {
+    mobileOpen:false,
     persona:'manager', step:{manager:0,patient:0,nurse:0}, booked:false, walkInAdded:false,
     published:false, apptType:'pap', openDD:null, customRow:null,
     calFilt:{colon:true,pap:true,xray:true,urine:true,checkup:true}, week:'Oct 11 – 17', weekIdx:0, customOpened:false, publishedToast:false, publishedBlocks:null, publishedType:null,
@@ -155,7 +190,50 @@ class Component extends DCLogic {
   blankRowsForWeek(wi){ const first=[11,18,25,1][wi]; const mon=['Oct','Oct','Oct','Nov'][wi]; const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; return names.map((nm,i)=>({id:i+1,day:nm+', '+mon+' '+(first+i),short:nm+' '+(first+i),start:'',sa:'AM',end:'',ea:'AM',dur:'',cap:'',booked:0,custom:false,blocks:[],status:'Active'})); }
   startHold(){ clearInterval(this._ht); this.setState({hold:60}); this._ht=setInterval(()=>{ this.setState(s=>{ const x=s.hold-1; if(x<=0){ clearInterval(this._ht); clearTimeout(this._et); this._et=setTimeout(()=>this.setState({expired:false}),5000); return {hold:0,expired:true,bk:{...s.bk,time:null}}; } return {hold:x}; }); },1000); }
   stopHold(){ clearInterval(this._ht); }
-  componentWillUnmount(){ clearInterval(this._ht); clearTimeout(this._et); }
+  componentWillUnmount(){ clearInterval(this._ht); clearTimeout(this._et); const b=document.body.style; b.position=''; b.top=''; b.left=''; b.right=''; b.width=''; }
+  // --- Mobile: open the prototype in a fullscreen device overlay ---
+  _lockScroll(){ this._sy = window.scrollY || window.pageYOffset || 0; const b=document.body.style; b.position='fixed'; b.top=(-this._sy)+'px'; b.left='0'; b.right='0'; b.width='100%'; }
+  _restoreScroll(y){ const h=document.documentElement; const sb=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo(0,y); h.style.scrollBehavior=sb; }
+  onOpen(){ this._lockScroll(); this.setState({mobileOpen:true}); }
+  onClose(){
+    const y=this._sy||0; this._sy=null;
+    const h=document.documentElement; h.style.overflowAnchor='none';
+    const b=document.body.style; b.position=''; b.top=''; b.left=''; b.right=''; b.width='';
+    this.setState({mobileOpen:false});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ this._restoreScroll(y); h.style.overflowAnchor=''; }));
+  }
+  // --- Mobile journey: bend the horizontal line into a serpentine U-snake ---
+  // Shared serpentine layout: connectors sit behind nodes/labels and route
+  // vertical turns around the labels via an elbow, so lines never cover text.
+  _snake(cfg){
+    const H=(...a)=>this.h(...a);
+    const n=cfg.n, cur=cfg.cur, NODE=cfg.nodeSize||34, NODER=NODE/2;
+    const N = n<=4?2:3, CELLW = N===2?150:106, W=N*CELLW;
+    const LABELH=cfg.labelH||30, TURNGAP=cfg.turnGap||22, ROWH=NODE+8+LABELH+TURNGAP;
+    const rows=[]; for(let i=0;i<n;i+=N){ const r=[]; for(let j=i;j<Math.min(i+N,n);j++) r.push(j); rows.push(r); }
+    const cx=(c)=>c*CELLW+CELLW/2, cyN=(r)=>r*ROWH+NODER;
+    const posOf=(gi)=>{ const r=Math.floor(gi/N), within=gi-r*N, arr=rows[r], reversed=r%2===1; return {r,col:reversed?(arr.length-1-within):within}; };
+    const seg=(gi)=> (gi<=cur)?'#86bc25':'#e0e3e8';
+    const line=(k,l,t,w,h,c)=>H('div',{key:k,style:{position:'absolute',left:l+'px',top:t+'px',width:w+'px',height:h+'px',background:c,zIndex:0,borderRadius:'1px'}});
+    const conns=[];
+    for(let gi=1;gi<n;gi++){ const a=posOf(gi-1),b=posOf(gi),c=seg(gi);
+      if(a.r===b.r){ const x1=cx(a.col),x2=cx(b.col); conns.push(line('h'+gi,Math.min(x1,x2),cyN(a.r)-1,Math.abs(x2-x1),2,c)); }
+      else { const xn=cx(a.col), right=a.col===N-1, xg=right?xn+CELLW*0.47:xn-CELLW*0.47, y1=cyN(a.r),y2=cyN(b.r), xb=cx(b.col);
+        conns.push(line('e'+gi+'a',Math.min(xn,xg),y1-1,Math.abs(xg-xn),2,c));
+        conns.push(line('e'+gi+'b',xg-1,y1,2,y2-y1,c));
+        conns.push(line('e'+gi+'c',Math.min(xg,xb),y2-1,Math.abs(xb-xg),2,c)); } }
+    const cells=[];
+    for(let gi=0;gi<n;gi++){ const {r,col}=posOf(gi), active=gi===cur, done=gi<cur, x=cx(col), y=cyN(r);
+      cells.push(H('div',{key:'n'+gi,style:{position:'absolute',left:(x-NODER)+'px',top:(y-NODER)+'px',width:NODE+'px',height:NODE+'px',zIndex:2}}, cfg.getNode(gi,active,done)));
+      cells.push(H('div',{key:'l'+gi,style:{position:'absolute',left:(x-CELLW/2+9)+'px',top:(y+NODER+7)+'px',width:(CELLW-18)+'px',textAlign:'center',fontSize:'10px',lineHeight:1.2,zIndex:1}}, cfg.getLabel(gi,active,done))); }
+    return H('div',{style:{position:'relative',width:W+'px',height:(rows.length*ROWH)+'px',margin:'2px auto 0'}}, ...conns, ...cells);
+  }
+  mobileJourney(jr, cur){
+    return this._snake({ n:jr.length, cur, nodeSize:34,
+      getNode:(i,active,done)=>{ const ring=done?'#86bc25':active?'#005FB2':'#cdd3db'; const bg=active?'#005FB2':done?'#eef7df':'#fff'; const fg=active?'#fff':done?'#3d6b00':'#16181d';
+        return this.h('div',{style:{width:'100%',height:'100%',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'15px',background:bg,border:'2px solid '+ring,color:fg,boxSizing:'border-box'}}, jr[i][0]); },
+      getLabel:(i,active)=>this.h('span',{style:{color:active?'#16181d':'#8a8f99',fontWeight:active?700:500}}, jr[i][1]) });
+  }
   dateLabel(d){ if(!d) return ''; const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(2024,9,d).getDay()]; return dow+', Oct '+d; }
   calInfo(){ const first=new Date(2024,9,1).getDay(); const cells=[]; for(let i=0;i<first;i++) cells.push(null); for(let dn=1;dn<=31;dn++) cells.push(dn); const avail=new Set([11,14,15,16,17,18,21,22,23,24,25,28,29,30,31]); return {cells,avail}; }
   bkSet(k,v){ this.setState(s=>({bk:{...s.bk,[k]:v}})); }
@@ -217,6 +295,10 @@ class Component extends DCLogic {
     });
     return {
       personas, activeName:cur.name, activeBlurb:cur.blurb, journey,
+      mobileJourney:this.mobileJourney(jr, step),
+      stageCls:this.state.mobileOpen?'eproto-stage eproto-open':'eproto-stage',
+      openLabel:({manager:'View Appointment Scheduling flow',patient:'View Appointment Booking flow',nurse:'View Appointment Daysheet prototype'})[pk],
+      onOpen:()=>this.onOpen(), onClose:()=>this.onClose(),
       showHeader: pk!=='patient',
       orgName: 'West End Medical Clinic',
       headerAvatar: meta[pk].avatar, headerAvatarBg: meta[pk].bg,
@@ -260,7 +342,7 @@ class Component extends DCLogic {
     const tabs=['Dashboard','Clinic Profile','Scheduler','Clinic Calendar'];
     const tour=this.tour();
     const tabPulse=[false, tour.profileTab, tour.schedulerTab, tour.calendarTab];
-    const tabBar=this.h('div',{style:{display:'flex',gap:'2px',borderBottom:'1px solid #e3e3e3',padding:'0 6px',background:'#fff',flex:'none'}},
+    const tabBar=this.h('div',{className:'eproto-tabstrip',style:{display:'flex',gap:'2px',borderBottom:'1px solid #e3e3e3',padding:'0 6px',background:'#fff',flex:'none'}},
       ...tabs.map((t,i)=>this.h('div',{key:i,onClick:()=>this.goTab(i),style:{padding:'11px 14px',fontSize:'12px',cursor:'pointer',borderBottom:'2px solid '+(i===step?'#0f7bd4':'transparent'),color:i===step?'#16181d':'#61656e',fontWeight:i===step?700:500,whiteSpace:'nowrap',borderRadius:'7px 7px 0 0',animation:tabPulse[i]?'pulseHint 1.6s infinite':'none'}},t)));
     let body;
     if(step===0) body=this.mgrDashboard();
@@ -289,7 +371,7 @@ class Component extends DCLogic {
     const totBooked=this.state.sched.reduce((a,b)=>a+(b.status==='Active'?b.booked:0),0);
     return this.h('div',null,
       this.h('div',{style:{fontSize:'15px',fontWeight:800,marginBottom:'12px'}},'West End Medical Clinic'),
-      this.h('div',{style:{display:'flex',gap:'10px',marginBottom:'14px'}},
+      this.h('div',{className:'eproto-statrow',style:{display:'flex',gap:'10px',marginBottom:'14px'}},
         this.statCard(String(totAvail),'Slots available'),this.statCard(String(totBooked),'Booked this week'),this.statCard('5','Active days')),
       this.h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'14px'}},
         // Card: appointments available (table list)
