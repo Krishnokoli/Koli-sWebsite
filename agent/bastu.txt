@@ -1,0 +1,31 @@
+# Bastu
+
+> A house remembers everyone who passed through it. This one asks you to wander.
+
+## At a glance
+
+- Project: Interactive documentary without dialogue
+- Created: 2020, during the Digital Futures program at OCAD University
+- Medium: Interactive spatial experience built with p5.js and p5.sound
+- Status: In progress
+- Project page: https://koli.design/projects/Bastu/
+
+## About
+
+Bastu reconstructs Koli's grandmother's house in Kolkata as a spatial memory. A visitor moves through rooms guided by a cat and encounters fragments of domestic life, family folklore, migration, and memory.
+
+## Why it exists
+
+The project began as an experiment for an interactive documentary course in Koli's second year of Digital Futures at OCAD, guided by Professor David Macintosh. It explores how a home preserves personal and political histories, including overcrowding, refuge, displacement, and everyday care.
+
+The experience aims to evoke moving through the house rather than document it objectively. It is intentionally claustrophobic: nostalgia is presented as crowded, noisy, and difficult to escape.
+
+## Experience notes
+
+The documentary is sound-enabled. The project page includes a sound control, an interactive room experience, and written sections on its concept, motivation, and future direction. Koli intends to continue expanding it toward exhibition.
+
+## Source
+
+- Enter Bastu: https://koli.design/projects/Bastu/
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

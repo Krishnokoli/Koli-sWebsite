@@ -998,3 +998,260 @@ html.figcursor, html.figcursor *{ cursor:none !important; }
   .cal-row{ order:4; }
 }
 
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+.sr-only:focus{
+  position:fixed; z-index:2147483647; top:12px; left:12px; width:auto; height:auto;
+  margin:0; padding:12px 16px; overflow:visible; clip:auto;
+  background:var(--paper); color:var(--ink); outline:2px solid var(--accent); outline-offset:3px;
+}
+.chai-switch-section{
+  margin-top:96px; border-top:1px solid var(--rule);
+  padding:56px 20px 48px; display:flex; justify-content:center;
+}
+.chai-switch{
+  display:flex; flex-direction:column; align-items:center; gap:22px;
+  text-align:center;
+}
+.chai-switch-row{ display:flex; align-items:center; justify-content:center; gap:16px; }
+.chai-label{
+  color:var(--ink-2); font-family:var(--font-body); font-size:12px;
+  font-weight:500; letter-spacing:.2em; text-transform:uppercase; transition:color .25s;
+}
+.chai-label-human{ color:var(--ink); }
+.chai-switch.is-agent .chai-label-human{ color:var(--ink-2); }
+.chai-switch.is-agent .chai-label-agent{ color:var(--ink); }
+.chai-track{
+  position:relative; display:block; flex:none; width:96px; height:50px;
+  border:1px solid var(--ink); border-radius:999px; background:var(--paper-2);
+  transition:background .35s; touch-action:manipulation;
+}
+.chai-track:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.chai-track.is-agent{ background:var(--ink); }
+.chai-knob{
+  position:absolute; top:4px; left:4px; width:40px; height:40px;
+  overflow:visible; transition:transform .45s cubic-bezier(.5,1.6,.4,1);
+}
+.chai-track:not(.is-agent):hover .chai-knob{ transform:translateX(4px); }
+.chai-track.is-agent .chai-knob{ transform:translateX(46px) rotate(360deg); }
+.steam-human,.steam-agent{ transition:opacity .25s; }
+.steam-agent{ opacity:0; }
+.chai-track.is-agent .steam-human{ opacity:0; }
+.chai-track.is-agent .steam-agent{ opacity:1; }
+.cursor{ animation:chaiBlink 1.1s steps(1) infinite; }
+@keyframes chaiBlink{ 50%{ opacity:0; } }
+.chai-track:not(.is-agent):hover .steam-human{ transform-origin:center; animation:chaiWiggle 1.5s ease-in-out infinite; }
+@keyframes chaiWiggle{ 0%,100%{ transform:rotate(0); } 50%{ transform:rotate(5deg); } }
+.chai-description{
+  margin:0; color:var(--ink-2); font-family:var(--font-body);
+  font-size:15px; font-weight:300; line-height:1.5;
+}
+.chai-description-agent{ display:none; }
+.chai-switch.is-agent .chai-description-human{ display:none; }
+.chai-switch.is-agent .chai-description-agent{ display:block; }
+.chai-text-link{
+  color:var(--ink-2); font-family:var(--font-body); font-size:11px;
+  font-weight:500; letter-spacing:.22em; text-transform:uppercase; transition:color .2s;
+}
+.chai-text-link:hover{ color:var(--accent); }
+html.chai-hover,html.chai-hover *{ cursor:auto !important; }
+html.chai-hover .cursors{ opacity:0 !important; }
+@media (max-width:900px){
+  .chai-description{ max-width:28ch; }
+}
+@media (prefers-reduced-motion:reduce){
+  .chai-track,.chai-knob,.chai-label,.steam-human,.steam-agent,.chai-text-link{ transition:none; }
+  .chai-track:not(.is-agent):hover .chai-knob{ transform:none; }
+  .chai-track.is-agent .chai-knob{ transform:translateX(46px); }
+  .chai-track:not(.is-agent):hover .steam-human,.cursor{ animation:none; }
+}
+
+/* =========================================================
+   HUMAN / AGENT VIEW
+   ========================================================= */
+.view-toggle{
+  appearance:none; border:1px solid currentColor; border-radius:999px;
+  padding:.62em .95em; background:rgba(20,19,15,.72); color:#fff;
+  font:500 .66rem/1 var(--font-body); letter-spacing:.08em; text-transform:uppercase;
+  white-space:nowrap; cursor:pointer; transition:background .2s,color .2s;
+}
+.view-toggle:hover{ background:var(--accent); color:#fff; }
+.entry-view-toggle{ position:fixed; z-index:2147483647; top:24px; right:clamp(18px,3vw,52px); }
+.entry-view-toggle.is-away{ display:none; }
+
+html.agent-view{ scroll-behavior:auto; }
+html.agent-view body{ background:#fff; color:#202124; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .topbar{
+  opacity:1; transform:none; pointer-events:auto; mix-blend-mode:normal;
+  background:rgba(255,255,255,.97); color:#202124; border-bottom:1px solid #e5e7eb;
+}
+html.agent-view .topbar .mono{ font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-weight:700; }
+html.agent-view .topbar nav{ align-items:center; gap:clamp(10px,1.8vw,26px); }
+html.agent-view .topbar nav a{ color:#374151; letter-spacing:0; text-transform:none; opacity:1; }
+html.agent-view .view-toggle{ background:#fff; border-color:#cbd5e1; color:#202124; letter-spacing:0; text-transform:none; }
+html.agent-view .view-toggle:hover{ background:#f3f4f6; }
+html.agent-view .entry-view-toggle{ top:84px; background:#fff; color:#202124; }
+html.agent-view .hero{ height:auto; background:#fff; }
+html.agent-view .hero-sticky{
+  position:relative; height:auto; min-height:0; overflow:visible; display:block;
+  padding:clamp(120px,16vh,160px) clamp(20px,7vw,100px) 36px; background:#fff;
+}
+html.agent-view .hero-stage,
+html.agent-view .hero-scrim,
+html.agent-view .hero-hint{ display:none; }
+html.agent-view .hero-name{
+  position:relative; inset:auto; display:block; opacity:1; transform:none; text-align:left;
+  color:#202124; pointer-events:auto;
+}
+html.agent-view .name-stack{ width:auto; padding:0; }
+html.agent-view .hero-name .koli{
+  color:#202124; font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(3rem,9vw,6rem); font-weight:750; line-height:1; text-shadow:none;
+}
+html.agent-view .hero-name .role{
+  position:static; display:block; margin:.6rem 0 0; color:#5f6368;
+  font-size:1rem; letter-spacing:0; text-indent:0; text-transform:none; white-space:normal;
+}
+html.agent-view .pstrip{ display:none; }
+html.agent-view .sec{ padding:34px clamp(20px,7vw,100px); }
+html.agent-view .sec-num{ margin:0 0 18px; color:#5f6368; font-size:.78rem; letter-spacing:.04em; text-transform:none; }
+html.agent-view .sec-num .ln{ display:none; }
+html.agent-view .work-list,
+html.agent-view .read-list,
+html.agent-view .about-grid{ max-width:860px; }
+html.agent-view .work-item,
+html.agent-view .work-item.rev{
+  display:block; padding:20px 0; border-color:#e5e7eb;
+}
+html.agent-view .work-item .wi-media,
+html.agent-view .work-item .idx{ display:none; }
+html.agent-view .wi-text h3,
+html.agent-view .pf-cap h3,
+html.agent-view .rr-title,
+html.agent-view .about-head{ color:#202124; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:-.02em; }
+html.agent-view .wi-text h3{ margin-bottom:.4rem; font-size:1.3rem; line-height:1.3; }
+html.agent-view .wi-text p,
+html.agent-view .pf-cap p,
+html.agent-view .about-body p,
+html.agent-view .read-sub-note{ color:#4b5563; font-size:1rem; font-weight:400; line-height:1.6; }
+html.agent-view .wi-text .tagline-meta{ margin-top:.45rem; color:#6b7280; font-size:.82rem; letter-spacing:0; text-transform:none; }
+.agent-project-link{ display:none; }
+html.agent-view .agent-project-link{
+  display:inline-block; margin-top:.55rem; color:var(--accent); font-size:.92rem;
+  font-weight:600; text-decoration:underline; text-underline-offset:.2em;
+}
+html.agent-view .agent-project-link:hover{ color:var(--ink); }
+html.agent-view .agent-project-link:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+html.agent-view .play-scatter{ display:grid; grid-template-columns:1fr; max-width:860px; margin:0 auto; gap:0; }
+html.agent-view .pfloat,
+html.agent-view .pfloat.f1,
+html.agent-view .pfloat.f2,
+html.agent-view .pfloat.f3,
+html.agent-view .pfloat.f4,
+html.agent-view .pfloat.f5{
+  display:block; grid-column:1; grid-row:auto; width:auto; margin:0 !important;
+  align-self:auto; transform:none !important;
+}
+html.agent-view .pf-inner{ display:block; max-width:none; width:auto; padding:18px 0; border-top:1px solid #e5e7eb; animation:none !important; }
+html.agent-view .pf-media{ display:none; }
+html.agent-view .pf-cap{ margin:0; }
+html.agent-view .pf-cap .k{ margin-bottom:.25rem; color:#6b7280; font-size:.82rem; letter-spacing:0; text-transform:none; }
+html.agent-view .pf-cap h3{ font-size:1.2rem; line-height:1.35; }
+html.agent-view .pf-cap p,
+html.agent-view .pfloat.f1 .pf-cap p{
+  position:static; max-height:none; margin:.35rem 0 0; overflow:visible; opacity:1;
+  color:#4b5563; font-size:1rem; line-height:1.6;
+}
+html.agent-view .tag-cooking{ position:static; display:inline-flex; margin:0 0 .45rem; font-size:.78rem; letter-spacing:0; text-transform:none; }
+html.agent-view .read-list{ margin:0 auto; }
+html.agent-view .read-row{ padding:16px 0; border-color:#e5e7eb; overflow:visible; }
+html.agent-view .rr-top{ gap:12px; transform:none !important; }
+html.agent-view .rr-num{ width:auto; color:#6b7280; }
+html.agent-view .rr-title{ font-size:1.15rem; line-height:1.4; }
+html.agent-view .rr-arrow{ opacity:1; transform:none; }
+html.agent-view .rr-desc,
+html.agent-view .read-row.has-desc .rr-desc{
+  max-height:none; margin:.4rem 0 0; padding-left:0; overflow:visible; opacity:1;
+  color:#4b5563; font-size:1rem; line-height:1.6;
+}
+html.agent-view .read-subscribe{ max-width:860px; margin:24px auto 0; }
+html.agent-view .read-sub-btn{ border-radius:6px; background:#202124; color:#fff; }
+html.agent-view .about-sec .sec-num{ margin-bottom:18px; }
+html.agent-view .about-grid{ display:block; min-height:0; }
+html.agent-view .about-head{ max-width:30ch; margin:0 0 14px; font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.2; }
+html.agent-view .about-portrait{ display:none; }
+html.agent-view .about-head .script{ font-family:inherit; font-size:inherit; line-height:inherit; color:inherit; }
+html.agent-view .about-body{ gap:.7rem; max-width:70ch; margin:0; }
+html.agent-view .about-fluent{ max-width:70ch; margin-top:18px; padding-top:14px; }
+html.agent-view .about-fluent .k{ color:#6b7280; font-size:.82rem; letter-spacing:0; text-transform:none; }
+html.agent-view .about-fluent p{ font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:#4b5563; }
+html.agent-view .hscroll{ height:auto; background:#fff; color:#202124; }
+html.agent-view .hscroll-pin{ position:relative; height:auto; min-height:0; overflow:visible; }
+html.agent-view .hs-art,
+html.agent-view .hs-horizon,
+html.agent-view .hs-dot,
+html.agent-view .hs-foot{ display:none; }
+html.agent-view .hs-year{ position:static; display:flex; transform:none; margin-bottom:4px; opacity:1 !important; }
+html.agent-view .hs-year .y{ color:#5f6368; font:500 .9rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:0; -webkit-text-stroke:0; }
+html.agent-view .hs-year .t{ color:#5f6368; font:400 .9rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:0; text-transform:none; transform:none; }
+html.agent-view .hs-topbar{ position:static; display:block; padding:0 clamp(20px,7vw,100px); }
+html.agent-view .hs-cue{ display:none; }
+html.agent-view .hscroll-track{
+  position:static; height:auto; display:block; padding:0 clamp(20px,7vw,100px);
+  transform:none !important; will-change:auto;
+}
+html.agent-view .hs-stop{ width:auto; height:auto; min-height:0; padding:0; }
+html.agent-view .hs-card,
+html.agent-view .hs-stop.is-active .hs-card,
+html.agent-view .hs-stop[data-side="up"] .hs-card,
+html.agent-view .hs-stop[data-side="down"] .hs-card{
+  position:relative; top:auto; bottom:auto; left:auto; width:auto; margin:0 0 14px;
+  padding:18px 0; border:0; border-top:1px solid #e5e7eb; border-radius:0;
+  background:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+  opacity:1; transform:none; transition:none;
+}
+html.agent-view .hs-card::before{ display:none; }
+html.agent-view .hs-role{ color:#202124; font:650 1.2rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .hs-org,
+html.agent-view .hs-dates{ margin:.2rem 0 0; color:#5f6368; font:400 .95rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:0; text-transform:none; }
+html.agent-view .hs-detail,
+html.agent-view .hs-stop.is-active .hs-detail{
+  max-height:none; margin:.7rem 0 0; padding:0; overflow:visible; opacity:1; color:#4b5563;
+}
+html.agent-view .hs-detail li,
+html.agent-view .hs-sub li{ color:#4b5563; font:400 .96rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .hs-detail li b{ color:#202124; }
+html.agent-view .contact{ min-height:0; display:block; padding:34px clamp(20px,7vw,100px); border-top:1px solid #e5e7eb; }
+html.agent-view .contact-left,
+html.agent-view .contact-kettle{ max-width:860px; margin:0 auto; }
+html.agent-view .contact-kettle{ display:block; }
+html.agent-view .contact-kettle .eyebrow{ color:#6b7280; font-size:.82rem; letter-spacing:0; text-transform:none; }
+html.agent-view .contact .contact-head{ margin:0 0 12px; color:#202124; font:650 1.4rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .contact .contact-head .script{ font:inherit; color:inherit; }
+html.agent-view .tea-scene,
+html.agent-view .env-scene,
+html.agent-view .cal-link{ display:none; }
+html.agent-view .email-row,
+html.agent-view .cal-row{ width:auto; margin:10px 0; justify-content:flex-start; }
+html.agent-view .contact .email-big{ padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:#1a5fb4; font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .colophon{ padding:20px; background:#fff; color:#6b7280; font-size:.8rem; letter-spacing:0; text-transform:none; }
+html.agent-view .cursors{ display:none !important; }
+html.agent-view.figcursor, html.agent-view.figcursor *{ cursor:auto !important; }
+html.agent-view .hero-name *,
+html.agent-view .pfloat *,
+html.agent-view .hscroll *{ animation:none !important; }
+
+@media (max-width:900px){
+  .topbar{ align-items:flex-start; padding-inline:14px; }
+  .topbar nav{ max-width:calc(100vw - 90px); flex-wrap:wrap; justify-content:flex-end; gap:8px 12px; }
+  .topbar nav a{ font-size:.64rem; letter-spacing:.08em; }
+  html.agent-view .topbar{ align-items:flex-start; gap:10px; }
+  html.agent-view .topbar nav{ flex-wrap:wrap; justify-content:flex-end; gap:8px 12px; }
+  html.agent-view .topbar nav a{ font-size:.78rem; }
+  html.agent-view .entry-view-toggle{ top:72px; }
+  html.agent-view .read-subscribe{ display:block; }
+  html.agent-view .read-sub-btn{ margin-top:8px; }
+}
+

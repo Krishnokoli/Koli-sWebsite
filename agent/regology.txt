@@ -1,0 +1,34 @@
+# Regology
+
+> A system for finding which rules matter to a business, then keeping track of what changes.
+
+## At a glance
+
+- Project: Regulatory compliance web application for financial institutions
+- Timeline: 2019 to 2020, described in the case study as an 18-month design journey
+- Role: Lead UX Designer and sole product designer
+- Scope: User research, wireframes, interaction and system design, and developer handoff
+- Case study: https://koli.design/projects/Regology.html
+
+## The challenge
+
+Compliance users needed to find and manage regulations across multiple jurisdictions. The case study identifies issues with jurisdiction-scoped search, alert overload, hard-to-see regulatory hierarchies, and unclear version changes.
+
+## What Koli designed
+
+- A regulation hierarchy that makes parent and child relationships visible.
+- Jurisdiction selection and faceted filtering to narrow a large regulation corpus.
+- Team assignment workflows for relevant regulations.
+- Smart alerts that route important changes to the right owner.
+- A continuous reading view for dense legal text.
+- Configuration patterns and a design system spanning the product.
+
+## How the product evolved
+
+The case study follows ten milestones from an initial hierarchy concept through regulation areas, jurisdiction support, responsive layouts, filters, assignment, alerts, reading mode, and configuration. It includes an interactive prototype and an interactive core-model infographic.
+
+## Source
+
+- Visual case study and prototype: https://koli.design/projects/Regology.html
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

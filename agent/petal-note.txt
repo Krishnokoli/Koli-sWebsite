@@ -1,0 +1,19 @@
+# Petal Note
+
+> A small digital garden for arranging flowers into a bouquet and sending a handwritten note.
+
+## At a glance
+
+- Project: Digital flower-garden concept
+- Status: Work in progress, currently cooking
+- Portfolio summary: Pick flowers, build a bouquet, and send it with a handwritten note.
+- Case study: No separate project page is linked on the portfolio yet.
+
+## Current brief
+
+Petal Note is an in-progress idea for a digital experience that lets someone pick flowers, compose a bouquet, and send it with a handwritten note. Further project details are not yet published.
+
+## Source
+
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

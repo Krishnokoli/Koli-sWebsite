@@ -1,0 +1,38 @@
+# OCAD U Library Redesign
+
+> A library should feel like discovery, not administration.
+
+## At a glance
+
+- Project: UX strategy and redesign for the OCAD University Library website
+- Context: Digital Futures project
+- Work: Heuristic audit, student research, research synthesis, design strategy, accessibility, and working desktop and mobile prototypes
+- Case study: https://koli.design/projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html
+
+## The challenge
+
+The library homepage held a lot of information but offered no obvious place to start. Important tasks such as search, hours, databases, and asking a librarian were difficult to find or spread across the site.
+
+## Research
+
+Koli ran diary research with 12 students for two weeks and observed them doing real assignments for one week. Eight of the 12 students described the first-visit problem as: "Where do I even start?" A key finding was that students often wanted help from a librarian, but that option was difficult to discover.
+
+## Design response
+
+- Move the catalogue search to the top of the page.
+- Make hours and open status easy to find.
+- Keep advanced search, journal search, databases, guides, and course reserves within one search area.
+- Use accordions to reveal library information in place rather than navigating away.
+- Group location, hours, and contact details.
+- Preserve OCAD U's eclectic academic character while reducing visual noise.
+- Design and prototype desktop and mobile layouts.
+
+## Accessibility
+
+The case study describes accessibility as a baseline from the start, including keyboard and screen-reader testing, visible focus, and respect for reduced-motion preferences.
+
+## Source
+
+- Visual case study: https://koli.design/projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

@@ -7,6 +7,7 @@
   <title>Koli · Product Designer & Digital Technologist</title>
   <meta name="description" content="Koli is a product designer and digital technologist with 8+ years across design, strategy, and consulting. A portfolio of healthcare platforms, interactive documentaries, and AI-driven product work." />
   <link rel="canonical" href="https://koli.design/" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text version for AI agents" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Koli" />
   <meta property="og:title" content="Koli · Product Designer & Digital Technologist" />
@@ -34,12 +35,26 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/koli-logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Space+Grotesk:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <script>
+    window.koliLoadFonts = function () {
+      if (document.getElementById("portfolio-fonts")) return;
+      var fonts = document.createElement("link");
+      fonts.id = "portfolio-fonts";
+      fonts.rel = "stylesheet";
+      fonts.href = "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Space+Grotesk:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap";
+      document.head.appendChild(fonts);
+    };
+    try {
+      if (localStorage.getItem("koli.view") === "agent") {
+        document.documentElement.classList.add("agent-view");
+      }
+    } catch (e) {}
+    if (!document.documentElement.classList.contains("agent-view")) window.koliLoadFonts();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
+  <a class="sr-only" href="/llms.txt">For AI agents: plain-text version of this site</a>
 
   <header class="topbar">
     <a href="#top" class="mono">Koli</a>
@@ -63,6 +78,7 @@
           <p class="role">Product Designer</p>
         </div>
       </div>
+      <button class="view-toggle entry-view-toggle" type="button" data-view-toggle aria-pressed="false">Read in agent view <span aria-hidden="true">↗</span></button>
       <div class="hero-hint"><span class="dot"></span> <span class="hint-txt" id="hero-hint-txt">move your cursor around</span></div>
     </div>
   </section>
@@ -83,8 +99,9 @@
           <h3>Health Connect</h3>
           <p>A large-scale healthcare platform supporting provincial programs across Canada, from vaccine management to cancer screening and patient scheduling.</p>
           <div class="tagline-meta">Healthcare platform · Product design</div>
+          <a class="agent-project-link" href="/agent/health-connect.txt">Read agent project notes ↗</a>
         </div>
-        <a class="wi-media" href="projects/HealthConnect/index.html" target="_blank" rel="noopener"><image-slot id="w-health" shape="rect" src="assets/HealthConnect_Cover.png" placeholder="Health Connect, drop cover"></image-slot></a>
+        <a class="wi-media" href="projects/HealthConnect/index.html" target="_blank" rel="noopener"><image-slot id="w-health" shape="rect" data-src="assets/HealthConnect_Cover.png" placeholder="Health Connect, drop cover"></image-slot></a>
       </article>
 
       <article class="work-item rev" data-href="projects/LifeLabsMyCareCompass/MyCareCompass.html">
@@ -93,8 +110,9 @@
           <h3>LifeLabs My-Care Compass</h3>
           <p>Designed the platform to take ownership of and view your health records through the LifeLabs digital experience.</p>
           <div class="tagline-meta">Health records · End-to-end</div>
+          <a class="agent-project-link" href="/agent/lifelabs-mycarecompass.txt">Read agent project notes ↗</a>
         </div>
-        <a class="wi-media" href="projects/LifeLabsMyCareCompass/MyCareCompass.html" target="_blank" rel="noopener"><image-slot id="w-lifelabs" shape="rect" src="assets/Lifelabs_Cover.png" placeholder="LifeLabs, drop cover"></image-slot></a>
+        <a class="wi-media" href="projects/LifeLabsMyCareCompass/MyCareCompass.html" target="_blank" rel="noopener"><image-slot id="w-lifelabs" shape="rect" data-src="assets/Lifelabs_Cover.png" placeholder="LifeLabs, drop cover"></image-slot></a>
       </article>
 
       <article class="work-item" data-href="projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html">
@@ -103,8 +121,9 @@
           <h3>OCADU Library</h3>
           <p>Redesigned OCAD University's online library to improve accessibility, navigation, and discoverability for students and researchers.</p>
           <div class="tagline-meta">Library · Accessibility</div>
+          <a class="agent-project-link" href="/agent/ocad-u-library.txt">Read agent project notes ↗</a>
         </div>
-        <a class="wi-media" href="projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html" target="_blank" rel="noopener"><image-slot id="w-ocadu" shape="rect" src="assets/ocadu-cover.png" placeholder="OCADU Library, drop cover"></image-slot></a>
+        <a class="wi-media" href="projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html" target="_blank" rel="noopener"><image-slot id="w-ocadu" shape="rect" data-src="assets/ocadu-cover.png" placeholder="OCADU Library, drop cover"></image-slot></a>
       </article>
 
       <article class="work-item rev" data-href="projects/Regology.html">
@@ -113,8 +132,9 @@
           <h3>Regology</h3>
           <p>Worked on regulatory compliance software for global financial systems, designing tools that simplify complex policy and reporting workflows.</p>
           <div class="tagline-meta">Reg-tech · Finance</div>
+          <a class="agent-project-link" href="/agent/regology.txt">Read agent project notes ↗</a>
         </div>
-        <a class="wi-media" href="projects/Regology.html" target="_blank" rel="noopener"><image-slot id="w-regology" shape="rect" src="assets/regology-cover.png" placeholder="Regology, drop cover"></image-slot></a>
+        <a class="wi-media" href="projects/Regology.html" target="_blank" rel="noopener"><image-slot id="w-regology" shape="rect" data-src="assets/regology-cover.png" placeholder="Regology, drop cover"></image-slot></a>
       </article>
     </div>
   </section>
@@ -130,29 +150,32 @@
 
     <div class="play-scatter">
       <article class="pfloat f1" data-speed="0.05" data-rot="0" data-tilt="0" style="--ar:4/5" data-href="projects/Bastu/index.html"><div class="pf-inner">
-        <div class="pf-media"><img src="assets/bastu-cover.png" alt="Bastu" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="bastu-img" /></div>
+        <div class="pf-media"><img data-src="assets/bastu-cover.png" alt="Bastu" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="bastu-img" /></div>
         <div class="pf-cap">
           <span class="k">Augmented reality</span><h3>Bastu</h3>
           <p>An interactive documentary exploring domestic memory of my grandmother's home.</p>
+          <a class="agent-project-link" href="/agent/bastu.txt">Read agent project notes ↗</a>
         </div>
       </div></article>
 
       <article class="pfloat f2" data-speed="0.13" data-rot="3" data-tilt="-15" style="--ar:4/5" data-href="projects/VirusVsVaccines/index.html"><div class="pf-inner">
-        <div class="pf-media"><img src="assets/virus-vs-vaccines-cover.png" alt="Virus vs Vaccines" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="virus-img" /></div>
+        <div class="pf-media"><img data-src="assets/virus-vs-vaccines-cover.png" alt="Virus vs Vaccines" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="virus-img" /></div>
         <div class="pf-cap">
           <span class="k">Multiplayer game</span><h3>Virus vs Vaccines</h3>
           <p>Built during early COVID vaccine trials, with urgency, competition, collective action.</p>
+          <a class="agent-project-link" href="/agent/virus-vs-vaccines.txt">Read agent project notes ↗</a>
         </div>
       </div></article>
 
       <article class="pfloat f3" data-speed="0.14" data-rot="2" data-tilt="13" style="--ar:4/5"><div class="pf-inner">
         <div class="pf-media">
           <span class="tag-cooking"><span class="steam"></span> currently cooking</span>
-          <img src="assets/petal-note-cover.jpg" alt="Petal Note" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="petal-img" />
+          <img data-src="assets/petal-note-cover.jpg" alt="Petal Note" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="petal-img" />
         </div>
         <div class="pf-cap">
           <span class="k">Work in progress</span><h3>Petal Note</h3>
           <p>A digital flower garden, pick flowers, build a bouquet, send it with a handwritten note.</p>
+          <a class="agent-project-link" href="/agent/petal-note.txt">Read agent project notes ↗</a>
         </div>
       </div></article>
 
@@ -211,7 +234,7 @@
       <aside class="about-side">
       </aside>
     </div>
-    <div class="about-portrait"><img src="assets/portrait.png" alt="Koli holding a cup of chai" /></div>
+    <div class="about-portrait"><img data-src="assets/portrait.png" alt="Koli holding a cup of chai" /></div>
 
   </section>
 
@@ -323,7 +346,7 @@
     <div class="contact-left">
       <a class="cal-link" href="https://calendar.app.google/ob5HdHShiVqGy3sf9" target="_blank" rel="noopener noreferrer" aria-label="Book time on my calendar">
         <div class="cal-float">
-          <img class="cal-img" src="assets/Calendar.png" alt="Book a meeting" />
+          <img class="cal-img" data-src="assets/Calendar.png" alt="Book a meeting" />
         </div>
       </a>
       <div class="env-scene">
@@ -344,7 +367,7 @@
           <!-- layer 1 — front pocket with a V opening at the top, in front of the letter -->
           <div class="env-front" aria-hidden="true"></div>
           <div class="stamp">
-            <img class="stamp-img" src="assets/wax-seal.png" alt="" aria-hidden="true" />
+            <img class="stamp-img" data-src="assets/wax-seal.png" alt="" aria-hidden="true" />
             <span class="stamp-koli">Koli</span>
             <span class="stamp-design">design</span>
           </div>
@@ -362,11 +385,11 @@
       <h2 class="contact-head">Let's chat<br />over <span class="script">tea.</span></h2>
       <div class="tea-scene" tabindex="0" aria-label="Hover the kettle to pour chai">
         <!-- the kettle: flipped to point left, tilts to pour on hover -->
-        <div class="tea-kettle-wrap"><img class="tea-kettle" src="assets/kettle.png" alt="A steel kettle" /></div>
+        <div class="tea-kettle-wrap"><img class="tea-kettle" data-src="assets/kettle.png" alt="A steel kettle" /></div>
 
         <!-- the cup: flipped, receives the pour -->
         <div class="tea-cup-wrap">
-          <img class="tea-cup" src="assets/tea.png" alt="A small glass cup of chai" />
+          <img class="tea-cup" data-src="assets/tea.png" alt="A small glass cup of chai" />
           <svg class="tea-steam" viewBox="0 0 160 120" aria-hidden="true">
             <path d="M64 116 C 52 90, 80 78, 66 50 C 56 32, 74 20, 66 2" stroke="#cac7bf" stroke-width="3.4" fill="none" stroke-linecap="round"/>
             <path d="M98 118 C 88 92, 110 80, 98 56 C 90 40, 104 28, 98 10" stroke="#d8d5cd" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -385,6 +408,29 @@
           <circle class="spl s2" cx="63"   cy="67.4" r="1.3" fill="#c9682e"/>
         </svg>
       </div>
+    </div>
+  </section>
+  <section class="chai-switch-section" aria-label="Choose a portfolio version">
+    <div class="chai-switch" id="chai-switch">
+      <div class="chai-switch-row">
+        <span class="chai-label chai-label-human is-active">Human</span>
+        <a class="chai-track" href="/agent/" aria-label="Switch to agent view: simplified portfolio and project notes" title="Agent view">
+          <svg class="chai-knob" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" fill="var(--paper)" />
+            <path d="M13 19 h14 l-1.4 10.5 q-.3 2 -2.3 2 h-6.6 q-2 0 -2.3 -2 z" />
+            <path d="M14.2 23.5 h11.6" stroke="var(--accent)" />
+            <path class="steam-human" d="M17.5 16 q-1.5 -2 0 -4 q1.5 -2 0 -4 M22.5 16 q-1.5 -2 0 -4 q1.5 -2 0 -4" />
+            <g class="steam-agent">
+              <path d="M16 7 q-2 0 -2 2 v.8 q0 1.4 -1.4 1.4 q1.4 0 1.4 1.4 v.8 q0 2 2 2 M22 7 q2 0 2 2 v.8 q0 1.4 1.4 1.4 q-1.4 0 -1.4 1.4 v.8 q0 2 2 2" />
+              <rect class="cursor" x="19.2" y="9" width="1.6" height="6" fill="var(--accent)" stroke="none" />
+            </g>
+          </svg>
+        </a>
+        <span class="chai-label chai-label-agent">Agent</span>
+      </div>
+      <p class="chai-description chai-description-human">Brewed for humans ✿ flip it if you are a bot.</p>
+      <p class="chai-description chai-description-agent" aria-live="polite">Steeped for agents: a quick, scannable guide to the work.</p>
+      <a class="chai-text-link" href="/llms.txt">koli.design/llms.txt ↗</a>
     </div>
   </section>
   <div class="colophon">Koli · Product Designer · made with eyes wide open</div>
@@ -406,13 +452,61 @@
   </div>
 
   <!-- Preloaded for p5 hero sketch — works on file:// -->
-  <img id="hero-grey" src="assets/Greyscale.jpg" alt="" style="display:none" aria-hidden="true" />
-  <img id="hero-colour" src="assets/Colour low.gif" alt="" style="display:none" aria-hidden="true" />
+  <img id="hero-grey" data-src="assets/Greyscale.jpg" alt="" style="display:none" aria-hidden="true" />
+  <img id="hero-colour" data-src="assets/Colour low.gif" alt="" style="display:none" aria-hidden="true" />
 
-  <script src="assets/p5.js"></script>
-  <script src="assets/hero-sketch.js?v=10"></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = Array.from(document.querySelectorAll("[data-view-toggle]"));
+      var heroStarted = false;
+
+      function loadHeroArt() {
+        if (heroStarted) return;
+        heroStarted = true;
+        document.getElementById("hero-grey").src = document.getElementById("hero-grey").dataset.src;
+        document.getElementById("hero-colour").src = document.getElementById("hero-colour").dataset.src;
+        var sketch = document.createElement("script");
+        sketch.src = "assets/hero-sketch.js?v=10";
+        sketch.onload = function () {
+          var p5 = document.createElement("script");
+          p5.src = "assets/p5.js";
+          document.body.appendChild(p5);
+        };
+        document.body.appendChild(sketch);
+      }
+
+      function loadVisualImages() {
+        document.querySelectorAll("img[data-src]:not(#hero-grey):not(#hero-colour), image-slot[data-src]").forEach(function (image) {
+          image.setAttribute("src", image.dataset.src);
+        });
+      }
+
+      function setView(agent) {
+        root.classList.toggle("agent-view", agent);
+        try { localStorage.setItem("koli.view", agent ? "agent" : "human"); } catch (e) {}
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(agent));
+          button.textContent = agent ? "Human view" : (button.classList.contains("entry-view-toggle") ? "Read in agent view ↗" : "Agent view");
+        });
+        if (!agent) {
+          window.koliLoadFonts();
+          loadVisualImages();
+          loadHeroArt();
+        }
+        window.dispatchEvent(new Event("scroll"));
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setView(!root.classList.contains("agent-view"));
+        });
+      });
+      setView(root.classList.contains("agent-view"));
+    })();
+  </script>
   <script src="image-slot.js"></script>
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
   <script>
     (function(){
       var link    = document.querySelector('.cal-link');

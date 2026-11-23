@@ -1,0 +1,27 @@
+# Virus vs Vaccines
+
+> A four-player race: load your syringe, dodge the multiplying chaos, and beat your friends to the finish.
+
+## At a glance
+
+- Project: Four-player multiplayer racing game
+- Created: November 2020, during OCAD University's Digital Futures program
+- Course context: Creation and Computation, guided by Professors Kate Hartman and Nick Puckett
+- Technology: p5.js and PubNub real-time publish/subscribe
+- Project page: https://koli.design/projects/VirusVsVaccines/
+
+## How to play
+
+Each player selects a syringe and clicks to load vaccine fluid. It takes ten clicks to fill a syringe. Every click also spawns more viruses. The first player to finish wins; the other players receive a participation message.
+
+The page provides four player links intended to be opened with friends at the same time. Each player needs to press a key individually; there is no shared start trigger.
+
+## Context and design
+
+Built in November 2020, while COVID-19 vaccines were being developed, the game turned a PubNub voting example into a playful race for people spending time in isolation. The visual characters are dinosaur healthcare workers, with each character's colour matched to its vaccine fluid.
+
+## Source
+
+- Play and explore the project: https://koli.design/projects/VirusVsVaccines/
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

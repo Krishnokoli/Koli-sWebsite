@@ -1,0 +1,37 @@
+# LifeLabs MyCareCompass
+
+> A care portal that gathers the important bits instead of making people hunt for them.
+
+## At a glance
+
+- Project: MyCareCompass patient web portal concept for LifeLabs
+- Role: Product Designer and UX design consultant via Deloitte
+- Deliverable: Interactive prototype
+- Related platform: Health Connect Appointment Connect
+- Case study: https://koli.design/projects/LifeLabsMyCareCompass/MyCareCompass.html
+
+## The challenge
+
+Viewing results, booking a test, and managing a visit each lived in a different place. The project brings these tasks into one calm, health-first portal for patients and the family members they book for.
+
+## Koli's contribution
+
+Koli worked across research, information architecture, interaction design, and visual design. The portal reused Health Connect's Appointment Connect booking assets and added workflows tailored to LifeLabs.
+
+## Design approach
+
+- Put the newest health report and its status first, so results can be understood at a glance.
+- Fold appointment booking into the portal rather than sending patients to another experience.
+- Bring results, visits, and care management together in a unified home.
+- Use clear status, larger touch targets, and plain-language information to support accessibility and confidence.
+
+## Product reach
+
+The case study cites LifeLabs-reported 2024 to 2025 reach figures: 9M+ Canadians using the digital patient portal, 20M+ patient visits per year, and 100M+ lab tests per year. These describe the broader LifeLabs network, not measured outcomes from this redesign.
+
+## Related work
+
+- Health Connect: https://koli.design/agent/health-connect.txt
+- Visual case study: https://koli.design/projects/LifeLabsMyCareCompass/MyCareCompass.html
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

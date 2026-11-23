@@ -1,0 +1,91 @@
+# Health Connect
+
+> A connected toolkit for public health teams. One platform, several complicated workflows, fewer scattered pieces.
+
+## At a glance
+
+- Product: Connect Suite, formerly branded Health Connect
+- Owner: Deloitte
+- Role: Product Designer and Project Manager
+- Platform: Modular digital health product built on Salesforce and Salesforce Lightning Design System (SLDS)
+- Deployment context: Public health organizations in Canadian provinces and international implementations, including New Zealand Health
+- Case study: https://koli.design/projects/HealthConnect/
+
+## What it does
+
+Connect Suite supports cancer screening and related clinical workflows. It links program administration, participant records, scheduling, communications, and healthcare supplies in one configurable platform. The product is Deloitte-owned and tailored to each client's local programs, regulations, data, and operating model.
+
+### Eligibility Connect
+
+Program administrators configure screening rules and run automated population checks. The workflow evaluates factors such as age, screening history, and risk criteria, then produces an eligible cohort for outreach. The case study prototype follows a program manager through program setup, rule configuration, connecting rules to a screening program, building a participant list, running and scheduling checks, reviewing results, and sending communications.
+
+### Appointment Connect
+
+Clinic managers configure bookable appointment blocks with dates, hours, duration, capacity, and appointment type. Patients can book through a citizen portal, while CRM staff can support assisted bookings. The clinic calendar presents booked and walk-in patients, capacity, and wait times in a daysheet view. The prototype demonstrates clinic-manager, patient, and nurse journeys, including clinic search, map-based selection, held appointment slots, and booking confirmation.
+
+### Outreach Connect
+
+Supports templated participant communications and follow-up. Eligibility and results workflows can generate communications such as screening invitations and subsequent recall, re-screening, or referral messages.
+
+### Supply Management Connect
+
+Connects local pharmacies and facilities with central or provincial depots. The demonstrated workflow covers stock monitoring, requisitions, approvals, transfers, shipment and cold-chain labels, receiving inventory, lot and expiry tracking, and recording vaccine wastage or inventory adjustments.
+
+## Koli's contributions
+
+Koli developed and owns the Connect Suite design system, then applied it across the product's modules and workflows. This was broader than creating a component library: the work connected reusable interface patterns to the needs of program administrators, clinic managers, patients, nurses, pharmacists, and warehouse staff.
+
+### Product design and design system
+
+- Defined and documented visual foundations and interaction patterns derived from Salesforce Lightning Design System, including color, typography, tables, forms, dropdowns, cards, accordions, empty states, buttons, and modal types.
+- Designed configurable table patterns and scheduler components for both full-page workflows and tighter spaces.
+- Set accessibility and readability considerations into the component guidance, including WCAG AA contrast, legible system typography, and consistent control states.
+- Designed the product to be re-skinned and re-scoped for different organizations, languages, programs, and regulations rather than assuming one fixed deployment.
+
+### End-to-end UX and interaction
+
+- Created user flows across Eligibility Connect, Appointment Connect, Outreach Connect, and Supply Management Connect.
+- Designed UX and interaction patterns for program setup, screening eligibility, participant communications, clinic scheduling, citizen and assisted booking, nurse daysheets, requisitions, inventory transfers, and administrative tasks.
+- Built interactive prototypes for eligibility, appointment scheduling, and supply workflows, using role-based scenarios to show how work passes between people.
+- Integrated stakeholder feedback and ran user testing. The case study emphasizes testing complex clinical workflows for clarity and practical use under time pressure.
+
+### Delivery, client work, and collaboration
+
+- Coordinated delivery and QA, managed project activities, and worked with consultants, engineers, and client teams to align implementation details with user needs.
+- Co-facilitated client workshops and translated requirements into user journeys, functional requirements, edge cases, and test scenarios.
+- Contributed to RFP responses, product demonstrations, and client materials that explained the platform's workflows and implementation value.
+
+## Client implementation examples
+
+### Newfoundland and Labrador Health Services (NLHS)
+
+Koli contributed to cancer-screening implementation work by developing requirements for automated participant communications, mapping journeys for eligibility, scheduling, and results tracking, and co-facilitating requirements workshops. Koli also designed edge cases for stress and usability testing. A user guide created from this work was used by the NLHS team.
+
+The case study presents NLHS as a province-wide context, with figures of approximately 535,000 to 550,000 residents and 22,600 to 23,000 healthcare staff. These describe the health-service context, not a count of individual platform users.
+
+### New Zealand Health
+
+Koli contributed to a national cancer-screening implementation, including screening workflows, client workshops, and an RFP response. The case study describes work to move from Drools to Salesforce Business Rules Engine to improve scalability and user experience, and to configure modules against local regulations and data frameworks.
+
+### Service New Brunswick
+
+Koli supported delivery management for provincial module deployments, tracking work between Deloitte development and QA teams and helping maintain project milestones.
+
+### LifeLabs
+
+Appointment Connect powers LifeLabs appointment-booking flows. Koli designed the clinic scheduler, citizen and assisted booking, map-based clinic selection, held-slot timers, and nurse daysheet. The case study cites LifeLabs-reported 2024 to 2025 network figures of 9M+ Canadians using the digital portal, 20M+ patient visits per year, and 100M+ lab tests per year. Those figures describe LifeLabs' broader network, not outcomes measured from this design work.
+
+## What the prototypes show
+
+- **Eligibility**: A program manager configures and runs cervical-screening eligibility checks, reviews a resulting cohort, then sends invitations.
+- **Appointments**: A clinic manager publishes a schedule, a patient books a screening visit, and a nurse manages booked patients and walk-ins through a daysheet.
+- **Supply**: A receiving pharmacist creates a requisition, a warehouse manager fulfils it, and the receiving pharmacy records delivery and manages inventory details.
+
+These are interactive design prototypes illustrating workflows and states. They should not be read as a claim that every screen or behavior shown is live production software.
+
+## Related work
+
+- LifeLabs MyCareCompass: https://koli.design/agent/lifelabs-mycarecompass.txt
+- LifeLabs case study: https://koli.design/projects/LifeLabsMyCareCompass/MyCareCompass.html
+- Portfolio index: https://koli.design/llms.txt
+- Human portfolio: https://koli.design/

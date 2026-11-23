@@ -32,11 +32,18 @@
     }, 3200);
   }
   const topbar = document.querySelector(".topbar");
+  const entryToggle = document.querySelector(".entry-view-toggle");
   const strips = Array.from(document.querySelectorAll(".pstrip"));
   const contact = document.querySelector(".contact");
 
   function onScroll() {
-    const vh = window.innerHeight, vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (entryToggle) entryToggle.classList.toggle("is-away", window.scrollY > vh * 0.85);
+    if (document.documentElement.classList.contains("agent-view")) {
+      topbar.classList.add("show");
+      return;
+    }
+    const vw = window.innerWidth;
 
     // ---- hero reveal ----
     const span = Math.max(1, hero.offsetHeight - vh);
@@ -70,7 +77,7 @@
 
   /* ---------- FIGMA multiplayer cursors (whole page) ---------- */
   const cursors = document.querySelector(".cursors");
-  if (cursors && !coarse) {
+  if (cursors && !coarse && !document.documentElement.classList.contains("agent-view")) {
     const you  = cursors.querySelector(".fcursor.you");
     const koli = cursors.querySelector(".fcursor.koli");
     const darkSecs = Array.from(document.querySelectorAll(".hero, .hscroll"));
@@ -328,6 +335,35 @@
   })();
 
   /* ---------- Contact form -> mailto ---------- */
+  const chaiSwitch = document.querySelector("#chai-switch");
+  const chaiTrack = chaiSwitch && chaiSwitch.querySelector(".chai-track");
+  let chaiTimer = null;
+  if (chaiSwitch && chaiTrack) {
+    chaiSwitch.addEventListener("pointerenter", () => document.documentElement.classList.add("chai-hover"));
+    chaiSwitch.addEventListener("pointerleave", () => document.documentElement.classList.remove("chai-hover"));
+    chaiTrack.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      chaiSwitch.classList.add("is-agent");
+      chaiTrack.classList.add("is-agent");
+      chaiSwitch.querySelector(".chai-label-human").classList.remove("is-active");
+      chaiSwitch.querySelector(".chai-label-agent").classList.add("is-active");
+      if (reduce) {
+        window.location.href = chaiTrack.href;
+        return;
+      }
+      chaiTimer = window.setTimeout(() => { window.location.href = chaiTrack.href; }, 550);
+    });
+
+    window.addEventListener("pageshow", () => {
+      window.clearTimeout(chaiTimer);
+      chaiSwitch.classList.remove("is-agent");
+      chaiTrack.classList.remove("is-agent");
+      chaiSwitch.querySelector(".chai-label-human").classList.add("is-active");
+      chaiSwitch.querySelector(".chai-label-agent").classList.remove("is-active");
+    });
+  }
+
   const form = document.querySelector("#tea-form");
   if (form) {
     form.addEventListener("submit", (e) => {
