@@ -1,19 +1,60 @@
 # Health Connect
 
-> A connected toolkit for public health teams. One platform, several complicated workflows, fewer scattered pieces.
+> Deloitte's public health platform for cancer screening, appointment booking and medical supply. Koli owned its design system and designed the flows across every module.
 
-## At a glance
+## Summary
 
-- Product: Connect Suite, formerly branded Health Connect
-- Owner: Deloitte
-- Role: Product Designer and Project Manager
-- Platform: Modular digital health product built on Salesforce and Salesforce Lightning Design System (SLDS)
-- Deployment context: Public health organizations in Canadian provinces and international implementations, including New Zealand Health
+- Role: Product Designer and Project Manager, Deloitte, September 2022 to April 2026
+- Ownership: Created and owned the Connect Suite design system. Designed end-to-end flows for Eligibility Connect, Appointment Connect, Outreach Connect and Supply Management Connect.
+- Reach: Deployed by public health organizations in Canadian provinces and in New Zealand. Appointment Connect powers LifeLabs appointment booking across Canada.
+- Clients: LifeLabs, Newfoundland and Labrador Health Services (NLHS), New Zealand Health, Service New Brunswick
+- Business impact: Helped win a $100,000 NLHS engagement in 2025 and contributed to the New Zealand Health engagement through RFP responses, demos and client workshops.
+- Skills shown: design systems, enterprise and clinical UX, Salesforce (SLDS), complex workflow design, user testing, requirements and workshops, delivery and project management
 - Case study: https://koli.design/projects/HealthConnect/
 
-## What it does
+## Impact
 
-Connect Suite supports cancer screening and related clinical workflows. It links program administration, participant records, scheduling, communications, and healthcare supplies in one configurable platform. The product is Deloitte-owned and tailored to each client's local programs, regulations, data, and operating model.
+### Reach
+
+- LifeLabs (Appointment Connect): 9M+ Canadians use the LifeLabs digital patient portal, with 20M+ patient visits and 100M+ lab tests a year across the network. Koli designed the booking and scheduling flows that power LifeLabs appointment booking.
+- NLHS (cancer screening): a province-wide program for Newfoundland and Labrador, a population of about 535,000 to 550,000 residents served by about 22,600 to 23,000 healthcare staff.
+- New Zealand Health: national cancer screening program.
+- Service New Brunswick: provincial module deployments.
+- Supply Management Connect: used by public health inventory systems across Canadian provinces.
+
+Reach figures are LifeLabs-reported (2024 to 2025) and provincial population figures. They show the scale the product serves, not outcomes measured from Koli's designs alone.
+
+### Design impact
+
+- One design system, derived from Salesforce Lightning, kept every module consistent and let Deloitte re-skin the product for each client's brand, language and screening program.
+- Components meet WCAG AA contrast and use system fonts for readability and non-Latin language support.
+- Koli's NLHS requirements and edge-case work became the user guide the NLHS team used.
+- Drove the move from Drools to the Salesforce Business Rules Engine for New Zealand Health, improving scalability and UX.
+- Introduced AI-assisted prototyping, which shortened concept-to-feedback cycles.
+
+### Project management impact
+
+- Led delivery management and invoicing for NLHS and Service New Brunswick.
+- Coordinated progress between Deloitte development and QA teams to keep deployments on their milestones.
+- Co-facilitated client workshops and turned requirements into user journeys, functional requirements, edge cases and test scenarios.
+- Built executive decks, RFP responses and product demos used in client pitches.
+
+## What Health Connect does
+
+Health Connect is a Deloitte-owned asset used by healthcare clients across Canada and worldwide. Several provincial governments use it to run and manage public health systems, including cancer screening, vaccine management and health record storage, which holds sensitive personal information.
+
+Health Connect is made up of modules, each built for one specific task:
+
+- Eligibility Connect: runs cancer screening programs at a provincial level.
+- Outreach Connect: sends email, text/SMS and postal mail to patient participants at a provincial level.
+- Appointment Connect (appointment booking): lets clinics manage and schedule healthcare appointments, and lets patients book them through online portals, CRMs and other channels.
+- Supply Management Connect: manages the supply of healthcare products, medication and vaccines at warehouse facilities, automating invoicing and inventory management at a provincial level with the precision government accounting requires.
+
+How they connect: Eligibility Connect finds who is due for screening. Outreach Connect invites them. Appointment Connect books the visit. Results flow back into the participant record and trigger the next message in Outreach Connect. Supply Management Connect keeps clinics stocked for those visits.
+
+Each deployment is tailored to the client's programs, regulations, data and operating model.
+
+## Modules in detail
 
 ### Eligibility Connect
 
@@ -61,8 +102,6 @@ Koli developed and owns the Connect Suite design system, then applied it across 
 
 Koli contributed to cancer-screening implementation work by developing requirements for automated participant communications, mapping journeys for eligibility, scheduling, and results tracking, and co-facilitating requirements workshops. Koli also designed edge cases for stress and usability testing. A user guide created from this work was used by the NLHS team.
 
-The case study presents NLHS as a province-wide context, with figures of approximately 535,000 to 550,000 residents and 22,600 to 23,000 healthcare staff. These describe the health-service context, not a count of individual platform users.
-
 ### New Zealand Health
 
 Koli contributed to a national cancer-screening implementation, including screening workflows, client workshops, and an RFP response. The case study describes work to move from Drools to Salesforce Business Rules Engine to improve scalability and user experience, and to configure modules against local regulations and data frameworks.
@@ -73,7 +112,7 @@ Koli supported delivery management for provincial module deployments, tracking w
 
 ### LifeLabs
 
-Appointment Connect powers LifeLabs appointment-booking flows. Koli designed the clinic scheduler, citizen and assisted booking, map-based clinic selection, held-slot timers, and nurse daysheet. The case study cites LifeLabs-reported 2024 to 2025 network figures of 9M+ Canadians using the digital portal, 20M+ patient visits per year, and 100M+ lab tests per year. Those figures describe LifeLabs' broader network, not outcomes measured from this design work.
+Appointment Connect powers LifeLabs appointment-booking flows. Koli designed the clinic scheduler, citizen and assisted booking, map-based clinic selection, held-slot timers, and nurse daysheet.
 
 ## What the prototypes show
 
