@@ -1,13 +1,23 @@
 # OCAD U Library Redesign
 
-> A library should feel like discovery, not administration.
+> A research-led redesign of OCAD University's library website, built around one finding: students don't struggle with searching, they struggle with starting.
 
-## At a glance
+## Summary
 
-- Project: UX strategy and redesign for the OCAD University Library website
-- Context: Digital Futures project
-- Work: Heuristic audit, student research, research synthesis, design strategy, accessibility, and working desktop and mobile prototypes
+- Role: UX researcher and designer
+- Context: Digital Futures program, OCAD University
+- Ownership: Heuristic audit, diary study, contextual observation, synthesis, design strategy, accessibility and working desktop and mobile prototypes
+- Research: 12 students across years 1 to 4 and graduate programs, two weeks of diaries and one week of watching them do real assignments
+- Key finding: 8 of 12 students said "Where do I even start?" on first landing
+- Skills shown: user research, research synthesis, heuristic evaluation, information architecture, accessibility-first design, responsive prototyping
 - Case study: https://koli.design/projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html
+
+## Impact
+
+- Found six usability problems in the live site, including hours buried three clicks deep, one search box with three different names and forty links styled the same.
+- Solved each one in the prototype: search moved to the top, an open-today badge in the hero, search types as expandable pills instead of new pages, and accordions instead of nine separate page loads.
+- Made the most valued service, asking a librarian, visible next to search. In research it was the highest-rated part of the site, and the hardest to find.
+- Tested every screen with a keyboard and with NVDA, VoiceOver and JAWS screen readers, with visible focus and reduced-motion support.
 
 ## The challenge
 

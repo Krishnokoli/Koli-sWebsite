@@ -2,7 +2,7 @@
 
 > A small digital garden for arranging flowers into a bouquet and sending a handwritten note.
 
-## At a glance
+## Summary
 
 - Project: Digital flower-garden concept
 - Status: Work in progress, currently cooking

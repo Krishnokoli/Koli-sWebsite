@@ -1,14 +1,23 @@
 # Regology
 
-> A system for finding which rules matter to a business, then keeping track of what changes.
+> Compliance software that narrows thousands of regulations down to the ones that apply to a business, then tracks what changes.
 
-## At a glance
+## Summary
 
-- Project: Regulatory compliance web application for financial institutions
-- Timeline: 2019 to 2020, described in the case study as an 18-month design journey
 - Role: Lead UX Designer and sole product designer
-- Scope: User research, wireframes, interaction and system design, and developer handoff
-- Case study: https://koli.design/projects/Regology.html
+- Timeline: 2019 to 2020, 18 months
+- Product: AI-powered regtech web platform helping financial institutions track and comply with thousands of regulations across multiple jurisdictions
+- Ownership: User research, wireframes, interaction design, a full design system and developer handoff, end to end
+- Users: Senior compliance officers monitoring around 340 regulations across 12+ jurisdictions
+- Skills shown: expert and enterprise UX, complex data and information architecture, design systems, iterative product development with a client, developer handoff
+- Case study and prototype: https://koli.design/projects/Regology.html
+
+## Impact
+
+- Shipped 6 major feature areas across 10 milestones, held together by one design system.
+- Solved four core user problems: no jurisdiction-scoped search, 78 unread alerts with no way to route or mute them, an invisible regulation hierarchy and version changes with no diff view.
+- The patterns Koli designed in 2019 became the base of Regology's 2026 AI agent features: the regulation hierarchy, change diffs and alert routing now sit behind the Regulatory Research Agent, Regulatory Change Agent and Compliance Agent workflows.
+- Regology's user base has since grown from financial institutions to banking, crypto, energy, healthcare and tech.
 
 ## The challenge
 

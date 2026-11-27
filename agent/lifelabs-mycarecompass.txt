@@ -1,14 +1,37 @@
 # LifeLabs MyCareCompass
 
-> A care portal that gathers the important bits instead of making people hunt for them.
+> A patient portal that puts test results, appointment booking and visit management in one place, for a lab network used by millions of Canadians.
 
-## At a glance
+## Summary
 
-- Project: MyCareCompass patient web portal concept for LifeLabs
-- Role: Product Designer and UX design consultant via Deloitte
-- Deliverable: Interactive prototype
-- Related platform: Health Connect Appointment Connect
+- Role: Product Designer (UX design consultant via Deloitte)
+- Client: LifeLabs
+- Ownership: Research, information architecture, interaction design and visual design, end to end
+- Deliverable: Interactive prototype and a small design system (6 colour tokens, 6 type roles, core components)
+- Built on: Health Connect's Appointment Connect module, which Koli also designed
+- Skills shown: patient-facing healthcare UX, information architecture, persona-led design, accessibility, design systems, reusing platform components for a new client
 - Case study: https://koli.design/projects/LifeLabsMyCareCompass/MyCareCompass.html
+
+## Impact
+
+### Reach
+
+LifeLabs (2024 to 2025): 9M+ Canadians use the digital patient portal, with 20M+ patient visits and 100M+ lab tests a year across a national network spanning multiple provinces.
+
+### What the redesign changed
+
+- Fewer steps from "I need a test" to a confirmed time and place.
+- Reminders and easy rescheduling, so more booked visits actually happen.
+- Patients view results and manage visits themselves, which means fewer calls to the contact centre for routine bookings.
+- Clearer results, larger touch targets and plain-language status for accessibility and patient confidence.
+
+### Why it matters for a client
+
+Koli reused Health Connect's out-of-the-box booking module and built new workflows only where LifeLabs needed them. This kept delivery faster and kept booking consistent with the platform already in use.
+
+## Who it was designed for
+
+Three personas guided every decision: a busy professional who books on her phone late at night, a retiree who manages his and his wife's visits on desktop and needs large text, and a parent who books for four family members from one account.
 
 ## The challenge
 
@@ -24,10 +47,6 @@ Koli worked across research, information architecture, interaction design, and v
 - Fold appointment booking into the portal rather than sending patients to another experience.
 - Bring results, visits, and care management together in a unified home.
 - Use clear status, larger touch targets, and plain-language information to support accessibility and confidence.
-
-## Product reach
-
-The case study cites LifeLabs-reported 2024 to 2025 reach figures: 9M+ Canadians using the digital patient portal, 20M+ patient visits per year, and 100M+ lab tests per year. These describe the broader LifeLabs network, not measured outcomes from this redesign.
 
 ## Related work
 

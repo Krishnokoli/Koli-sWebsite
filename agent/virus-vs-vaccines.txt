@@ -2,12 +2,13 @@
 
 > A four-player race: load your syringe, dodge the multiplying chaos, and beat your friends to the finish.
 
-## At a glance
+## Summary
 
 - Project: Four-player multiplayer racing game
 - Created: November 2020, during OCAD University's Digital Futures program
 - Course context: Creation and Computation, guided by Professors Kate Hartman and Nick Puckett
 - Technology: p5.js and PubNub real-time publish/subscribe
+- Skills shown: real-time multiplayer interaction, game design, creative coding in p5.js, character and visual design
 - Project page: https://koli.design/projects/VirusVsVaccines/
 
 ## How to play

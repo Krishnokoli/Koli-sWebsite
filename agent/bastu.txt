@@ -2,12 +2,14 @@
 
 > A house remembers everyone who passed through it. This one asks you to wander.
 
-## At a glance
+## Summary
 
 - Project: Interactive documentary without dialogue
+- Role: Concept, narrative, interaction design and code
 - Created: 2020, during the Digital Futures program at OCAD University
 - Medium: Interactive spatial experience built with p5.js and p5.sound
 - Status: In progress
+- Skills shown: interactive storytelling, spatial and sound design, creative coding in p5.js, designing for emotion and atmosphere
 - Project page: https://koli.design/projects/Bastu/
 
 ## About
