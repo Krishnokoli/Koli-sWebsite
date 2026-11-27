@@ -23,5 +23,4 @@ Built in November 2020, while COVID-19 vaccines were being developed, the game t
 ## Source
 
 - Play and explore the project: https://koli.design/projects/VirusVsVaccines/
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/

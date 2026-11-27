@@ -929,7 +929,7 @@ html.figcursor, html.figcursor *{ cursor:none !important; }
   --cal-w: calc(var(--env-w) * .86);
 }
 
-.cal-row{ width:var(--env-w); margin:.7rem auto 0; display:flex; justify-content:flex-end; }
+.cal-row{ width:var(--env-w); margin:.7rem auto 0; display:flex; flex-wrap:wrap; gap:.6rem; justify-content:flex-end; }
 .cal-pill .cal-arr{
   font-family:var(--font-body); font-weight:300;
   transition:transform .35s cubic-bezier(.2,.7,.2,1);
@@ -1051,18 +1051,13 @@ html.figcursor, html.figcursor *{ cursor:none !important; }
 .chai-description-agent{ display:none; }
 .chai-switch.is-agent .chai-description-human{ display:none; }
 .chai-switch.is-agent .chai-description-agent{ display:block; }
-.chai-text-link{
-  color:var(--ink-2); font-family:var(--font-body); font-size:11px;
-  font-weight:500; letter-spacing:.22em; text-transform:uppercase; transition:color .2s;
-}
-.chai-text-link:hover{ color:var(--accent); }
 html.chai-hover,html.chai-hover *{ cursor:auto !important; }
 html.chai-hover .cursors{ opacity:0 !important; }
 @media (max-width:900px){
   .chai-description{ max-width:28ch; }
 }
 @media (prefers-reduced-motion:reduce){
-  .chai-track,.chai-knob,.chai-label,.steam-human,.steam-agent,.chai-text-link{ transition:none; }
+  .chai-track,.chai-knob,.chai-label,.steam-human,.steam-agent{ transition:none; }
   .chai-track:not(.is-agent):hover .chai-knob{ transform:none; }
   .chai-track.is-agent .chai-knob{ transform:translateX(46px); }
   .chai-track:not(.is-agent):hover .steam-human,.cursor{ animation:none; }

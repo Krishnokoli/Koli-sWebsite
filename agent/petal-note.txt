@@ -15,5 +15,4 @@ Petal Note is an in-progress idea for a digital experience that lets someone pic
 
 ## Source
 
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/

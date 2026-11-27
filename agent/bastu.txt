@@ -27,5 +27,4 @@ The documentary is sound-enabled. The project page includes a sound control, an 
 ## Source
 
 - Enter Bastu: https://koli.design/projects/Bastu/
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/

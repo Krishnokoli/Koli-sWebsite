@@ -87,5 +87,4 @@ These are interactive design prototypes illustrating workflows and states. They 
 
 - LifeLabs MyCareCompass: https://koli.design/agent/lifelabs-mycarecompass.txt
 - LifeLabs case study: https://koli.design/projects/LifeLabsMyCareCompass/MyCareCompass.html
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/

@@ -34,5 +34,4 @@ The case study describes accessibility as a baseline from the start, including k
 ## Source
 
 - Visual case study: https://koli.design/projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/

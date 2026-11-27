@@ -30,5 +30,4 @@ The case study follows ten milestones from an initial hierarchy concept through 
 ## Source
 
 - Visual case study and prototype: https://koli.design/projects/Regology.html
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/

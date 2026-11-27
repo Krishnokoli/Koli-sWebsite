@@ -33,5 +33,4 @@ The case study cites LifeLabs-reported 2024 to 2025 reach figures: 9M+ Canadians
 
 - Health Connect: https://koli.design/agent/health-connect.txt
 - Visual case study: https://koli.design/projects/LifeLabsMyCareCompass/MyCareCompass.html
-- Portfolio index: https://koli.design/llms.txt
 - Human portfolio: https://koli.design/
