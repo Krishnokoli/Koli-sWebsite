@@ -18,7 +18,6 @@
   <meta name="twitter:description" content="Health Connect (Connect Suite) is Deloitte's Salesforce-based modular digital health platform for cancer screening and clinical workflows. Koli owns the design system and the UX across eligibility, appointments, outreach, and supply." />
   <meta name="twitter:image" content="https://koli.design/assets/HealthConnect_Cover.png" />
 <link rel="icon" type="image/svg+xml" href="../../assets/koli-logo.svg" />
-<script src="../../assets/project-gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <meta name="ext-resource-dependency" content="assets/sm/appy.png" data-resource-id="smAppy">
@@ -96,6 +95,170 @@
     .hc-tscroll{overflow-x:auto !important;}
     .hc-tscroll div[style*="1.4fr 1.4fr 1fr 0.8fr 0.8fr"]{min-width:540px !important;}
   }
+  .hc-btn{ display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; text-decoration:none; padding:8px 16px; border-radius:100px; transition:background .2s ease, color .2s ease, border-color .2s ease; }
+  .hc-btn-primary{ background:#005FB2; color:#fff; border:1px solid #005FB2; }
+  .hc-btn-primary:hover{ background:#004a8c; border-color:#004a8c; }
+  .hc-btn-ghost{ background:#fff; color:#005FB2; border:1px solid #cfe0f2; }
+  .hc-btn-ghost:hover{ border-color:#005FB2; }
+  section[id], .hc-proto[id]{ scroll-margin-top:84px; }
+  .hc-mkt-code{ width:36px; height:36px; flex:none; border-radius:50%; border:1px solid #cfe0f2; color:#005FB2; font-size:11.5px; font-weight:800; letter-spacing:.04em; display:flex; align-items:center; justify-content:center; background:#fff; }
+  .hc-acc{ border-bottom:1px solid #dfe3e9; }
+  .hc-acc summary{ list-style:none; display:grid; grid-template-columns:44px minmax(0,1fr) 24px; gap:16px; align-items:center; padding:16px 0; cursor:pointer; }
+  .hc-acc summary::-webkit-details-marker{ display:none; }
+  .hc-acc-name{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; font-size:15px; font-weight:700; color:#0b1f3a; }
+  .hc-acc-chev{ color:#8a8f99; transition:transform .25s ease, color .2s ease; }
+  .hc-acc[open] .hc-acc-chev{ transform:rotate(180deg); color:#005FB2; }
+  .hc-acc summary:hover .hc-acc-name{ color:#005FB2; }
+  .hc-acc-body{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:4px 0 22px 60px; }
+  .hc-acc-k{ font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#005FB2; margin-bottom:6px; }
+  .hc-acc-body p{ margin:0; font-size:13.5px; color:#4a4e57; line-height:1.55; }
+  @media (max-width:760px){ .hc-acc summary{ grid-template-columns:40px minmax(0,1fr) 20px; } .hc-acc-body{ grid-template-columns:1fr; gap:14px; padding-left:56px; } }
+  .hc-tree{ margin:8px 0 34px; }
+  .hc-tree-root{ text-align:center; max-width:560px; margin:0 auto; }
+  .hc-tree-root-ic{ width:52px; height:52px; border-radius:50%; background:#0b1f3a; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 0 6px #e3e9f1; }
+  .hc-tree-root-name{ font-size:24px; font-weight:800; letter-spacing:-.02em; color:#0b1f3a; margin-top:14px; }
+  .hc-tree-root-desc{ font-size:14px; color:#4a4e57; line-height:1.55; margin:6px auto 0; max-width:48ch; }
+  .hc-tree-trunk{ width:1.5px; height:30px; background:#c9d3df; margin:16px auto 0; }
+  .hc-tree-mods{ position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; }
+  .hc-tree-mods::before{ content:""; position:absolute; top:0; height:1.5px; background:#c9d3df; left:22px; right:calc((100% - 72px)/3 - 22px); }
+  .hc-tree-col{ position:relative; padding-top:28px; }
+  .hc-tree-col::before{ content:""; position:absolute; top:0; left:21.25px; width:1.5px; height:28px; background:#c9d3df; }
+  .hc-node-E{ --mc:#4d7a00; --mt:#eef7df; } .hc-node-A{ --mc:#005FB2; --mt:#e8f3fd; } .hc-node-S{ --mc:#0f7a5c; --mt:#e6f7f1; }
+  .hc-tree-mod{ position:relative; display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; text-decoration:none; color:inherit; }
+  .hc-tree-mod::after{ content:""; position:absolute; left:21.25px; top:44px; bottom:0; width:1.5px; background:var(--mc); opacity:.35; }
+  .hc-tree-ic{ position:relative; z-index:1; width:44px; height:44px; border-radius:50%; background:#f5f6f8; border:1.5px solid var(--mc); display:flex; align-items:center; justify-content:center; transition:background .2s ease; }
+  .hc-tree-mod:hover .hc-tree-ic{ background:var(--mt); }
+  .hc-tree-mod-txt{ display:flex; flex-direction:column; gap:3px; padding-top:2px; }
+  .hc-tree-mod-name{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; font-size:16px; font-weight:800; color:#0b1f3a; letter-spacing:-.01em; }
+  .hc-tree-mod:hover .hc-tree-mod-name{ color:var(--mc); }
+  .hc-tree-count{ font-size:11.5px; font-weight:600; color:#8a8f99; letter-spacing:0; }
+  .hc-tree-mod-blurb{ font-size:13px; font-weight:600; color:var(--mc); }
+  .hc-tree-mod-detail{ font-size:12.5px; color:#61656e; line-height:1.5; }
+  .hc-tree-go{ font-size:11.5px; font-weight:700; color:var(--mc); margin-top:6px; }
+  .hc-tree-leaves{ list-style:none; margin:0 0 0 21.25px; padding:14px 0 0; position:relative; }
+  .hc-tree-leaves::before{ content:""; position:absolute; left:0; top:0; height:14px; width:1.5px; background:var(--mc); opacity:.35; }
+  .hc-tree-leaves li{ position:relative; display:flex; align-items:center; gap:10px; padding:6px 0 6px 24px; }
+  .hc-tree-leaves li::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:1.5px; background:var(--mc); opacity:.35; }
+  .hc-tree-leaves li:last-child::before{ bottom:50%; }
+  .hc-tree-leaves li::after{ content:""; position:absolute; left:0; top:50%; width:16px; height:1.5px; background:var(--mc); opacity:.35; }
+  .hc-leaf-b{ flex:none; width:28px; height:28px; border-radius:50%; background:#fff; border:1.5px solid var(--mc); color:var(--mc); font-size:9.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .hc-leaf-t{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+  .hc-leaf-t b{ font-size:13px; font-weight:700; color:#0b1f3a; } .hc-leaf-t span{ font-size:11.5px; color:#8a8f99; }
+  .hc-cl-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; padding:0 0 10px; }
+  .hc-cl-head span:first-child{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#0b1f3a; }
+  .hc-cl-head span:last-child{ font-size:11px; color:#8a8f99; }
+  .hc-cl-list{ border-top:1px solid #dfe3e9; }
+  .hc-cl{ transition:opacity .25s ease; }
+  .hc-cl summary{ display:grid; grid-template-columns:44px minmax(0,1fr) auto 24px; gap:14px; align-items:center; }
+  .hc-cl .hc-mkt-code{ background:#0b1f3a; border-color:#0b1f3a; color:#fff; }
+  .hc-cl-name{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .hc-cl-title{ font-size:15px; font-weight:700; color:#0b1f3a; line-height:1.3; }
+  .hc-cl-use{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:12.5px; color:#61656e; }
+  .hc-eng{ font-size:10.5px; font-weight:700; letter-spacing:.04em; color:#8a5a00; background:#fff4e0; padding:2px 8px; border-radius:100px; }
+  .hc-cl-pills{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+  .hc-pill{ font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:100px; }
+  .hc-pill-E{ color:#4d7a00; background:#eef7df; } .hc-pill-A{ color:#005FB2; background:#e8f3fd; } .hc-pill-S{ color:#0f7a5c; background:#e6f7f1; }
+  .hc-cl summary:hover .hc-cl-title{ color:#005FB2; }
+  .hc-live:has(.hc-node-E .hc-tree-mod:hover) .hc-cl:not(.u-E),
+  .hc-live:has(.hc-node-A .hc-tree-mod:hover) .hc-cl:not(.u-A),
+  .hc-live:has(.hc-node-S .hc-tree-mod:hover) .hc-cl:not(.u-S){ opacity:.28; }
+  @media (max-width:760px){
+    .hc-tree-mods{ grid-template-columns:1fr; gap:0; }
+    .hc-tree-mods::before, .hc-tree-col::before{ display:none; }
+    .hc-tree-trunk{ height:20px; }
+    .hc-tree-col{ padding-top:22px; }
+  }
+  @media (max-width:760px){ .hc-cl summary{ grid-template-columns:40px minmax(0,1fr) 20px; } .hc-cl-pills{ grid-column:2; grid-row:2; justify-content:flex-start; } .hc-acc-chev{ grid-column:3; grid-row:1; } }
+  .hc-kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:22px 0 18px; }
+  .hc-kpi{ padding:4px clamp(16px,2vw,28px) 8px; border-left:1px solid #dfe3e9; }
+  .hc-kpi:first-child{ padding-left:0; border-left:0; }
+  @media (max-width:900px){ .hc-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:28px; } .hc-kpi:nth-child(3){ padding-left:0; border-left:0; } }
+  /* ---- mobile: impact section ---- */
+  @media (max-width:760px){
+    .hc-kpis{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 12px; margin:16px 0 14px; }
+    .hc-kpi:not(:first-child) > div:nth-of-type(3){ display:none; }
+    .hc-kpi, .hc-kpi:nth-child(3){ padding:0 !important; border-left:0 !important; border-bottom:0 !important; }
+    .hc-kpi:first-child{ grid-column:1 / -1; padding-bottom:18px !important; border-bottom:1px solid #eef0f3 !important; }
+    .hc-kpi svg{ width:20px; height:20px; }
+    .hc-kpi > div:nth-of-type(1){ font-size:24px !important; margin-top:8px !important; }
+    .hc-kpi:first-child > div:nth-of-type(1){ font-size:36px !important; }
+    .hc-kpi > div:nth-of-type(2){ font-size:12px !important; margin-top:6px !important; }
+    .hc-kpi > div:nth-of-type(3){ font-size:11.5px !important; }
+    .hc-tree{ margin:4px 0 28px; background:#fff; border:1px solid #e7eaef; border-radius:18px; padding:20px 16px 18px; box-shadow:0 10px 30px -24px rgba(11,31,58,.5); }
+    .hc-tree-leaves li{ background:#f5f6f8 !important; border-color:#eceff3 !important; }
+    .hc-tree-ic{ background:#fff !important; }
+    .hc-cl-head{ padding-top:4px; }
+    .hc-cl-head span:last-child{ width:100%; }
+    .hc-tree-root-ic{ width:40px; height:40px; box-shadow:0 0 0 4px #e3e9f1; }
+    .hc-tree-root-ic svg{ width:20px; height:20px; }
+    .hc-tree-root-name{ font-size:20px; margin-top:10px; }
+    .hc-tree-root-desc{ font-size:13px; }
+    .hc-tree-trunk{ height:16px; margin-top:12px; }
+    .hc-tree-col{ padding:14px 0 0; }
+    .hc-tree-col + .hc-tree-col{ margin-top:6px; border-top:1px solid #eef0f3; padding-top:16px; }
+    .hc-tree-mod{ grid-template-columns:36px minmax(0,1fr); gap:12px; }
+    .hc-tree-mod::after{ display:none; }
+    .hc-tree-ic{ width:36px; height:36px; } .hc-tree-ic svg{ width:17px; height:17px; }
+    .hc-tree-mod-name{ font-size:15px; }
+    .hc-tree-mod-detail, .hc-tree-go{ display:none; }
+    .hc-tree-leaves{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0 48px; padding:0; }
+    .hc-tree-leaves::before, .hc-tree-leaves li::before, .hc-tree-leaves li::after{ display:none; }
+    .hc-tree-leaves li{ padding:3px 10px 3px 3px; gap:6px; background:#fff; border:1px solid #e7eaef; border-radius:100px; }
+    .hc-leaf-b{ width:22px; height:22px; font-size:8.5px; }
+    .hc-leaf-t b{ font-size:12px; font-weight:600; } .hc-leaf-t span{ display:none; }
+    .hc-cl summary{ padding:12px 0; gap:4px 12px; }
+    .hc-cl .hc-mkt-code{ width:32px; height:32px; font-size:10.5px; }
+    .hc-cl-title{ font-size:14px; }
+    .hc-cl-use{ font-size:12px; }
+    .hc-pill{ font-size:10.5px; padding:2px 8px; }
+    .hc-acc-body{ padding:2px 0 18px 0 !important; gap:12px !important; }
+    .hc-acc-body p{ font-size:13px; }
+  }
+  .hc-role{ margin-top:44px; }
+  .hc-role-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:16px; font-size:11px; color:#8a8f99; }
+  .hc-role-head span:first-child{ font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#0b1f3a; }
+  .hc-role-swipe{ display:none; }
+  .hc-rc-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .hc-role{ position:relative; isolation:isolate; }
+  .hc-role::before, .hc-role::after{ content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(60px); pointer-events:none; }
+  .hc-role::before{ width:46%; height:70%; left:4%; top:12%; background:radial-gradient(circle, rgba(0,95,178,.42), rgba(0,95,178,0) 68%); }
+  .hc-role::after{ width:44%; height:70%; right:2%; bottom:-4%; background:radial-gradient(circle, rgba(134,188,37,.40), rgba(134,188,37,0) 68%); }
+  .hc-rc{ position:relative; background:linear-gradient(150deg, rgba(255,255,255,.7), rgba(255,255,255,.32)); -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%); border:1px solid rgba(255,255,255,.85); border-radius:22px; padding:20px 20px 22px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 30px rgba(11,31,58,.06), inset 0 1px 0 rgba(255,255,255,.9); transition:transform .25s ease, border-color .25s ease, background .25s ease; }
+  .hc-rc:hover{ transform:translateY(-3px); border-color:#0b1f3a; background:linear-gradient(150deg, rgba(255,255,255,.9), rgba(255,255,255,.6)); }
+  .hc-rc-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .hc-rc-ic{ width:44px; height:44px; border-radius:14px; background:rgba(255,255,255,.75); border:1px solid rgba(0,95,178,.14); color:#005FB2; display:flex; align-items:center; justify-content:center; transition:background .25s ease, color .25s ease, border-color .25s ease; }
+  .hc-rc:hover .hc-rc-ic{ background:#0b1f3a; border-color:#0b1f3a; color:#fff; }
+  .hc-rc-num{ font-size:28px; font-weight:800; letter-spacing:-.03em; color:rgba(11,31,58,.14); line-height:1; }
+  .hc-rc-phase{ margin-top:18px; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#005FB2; }
+  .hc-rc-title{ margin:4px 0 0; font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.25; color:#0b1f3a; }
+  .hc-rc-text{ margin:10px 0 0; font-size:13.5px; line-height:1.55; color:#4a4e57; }
+  .hc-rc-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:auto; padding-top:16px; }
+  .hc-rc-tags span{ font-size:11px; font-weight:600; color:#3d4a5c; background:rgba(255,255,255,.6); border:1px solid rgba(11,31,58,.07); padding:2px 9px; border-radius:100px; }
+  .hc-rc-07{ grid-column:span 2; background:linear-gradient(150deg, rgba(11,31,58,.92), rgba(11,31,58,.78)); border-color:rgba(255,255,255,.14); color:#fff; box-shadow:0 14px 36px rgba(11,31,58,.18), inset 0 1px 0 rgba(255,255,255,.12); }
+  .hc-rc-07:hover{ border-color:rgba(255,255,255,.3); background:linear-gradient(150deg, rgba(11,31,58,.96), rgba(11,31,58,.86)); }
+  .hc-rc-07::after{ content:""; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(134,188,37,.35), rgba(134,188,37,0) 70%); filter:blur(10px); pointer-events:none; }
+  .hc-rc-07 .hc-rc-ic, .hc-rc-07:hover .hc-rc-ic{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.14); color:#a8d65a; }
+  .hc-rc-07 .hc-rc-num{ color:rgba(255,255,255,.18); }
+  .hc-rc-07 .hc-rc-phase{ color:#a8d65a; }
+  .hc-rc-07 .hc-rc-title{ color:#fff; font-size:20px; }
+  .hc-rc-07 .hc-rc-text{ color:rgba(255,255,255,.78); font-size:14.5px; max-width:52ch; }
+  .hc-rc-07 .hc-rc-tags span{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.12); color:rgba(255,255,255,.88); }
+  @media (max-width:980px){
+    .hc-rc-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .hc-rc-07{ grid-column:span 2; }
+  }
+  @media (max-width:760px){
+    .hc-role{ margin-top:32px; }
+    .hc-role-dates{ display:none; }
+    .hc-role-swipe{ display:inline; font-weight:600; color:#005FB2; }
+    .hc-rc-grid{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(-1 * clamp(20px,5vw,32px)); padding:2px clamp(20px,5vw,32px) 10px; scroll-padding:0 clamp(20px,5vw,32px); scrollbar-width:none; }
+    .hc-rc-grid::-webkit-scrollbar{ display:none; }
+    .hc-rc{ flex:0 0 78%; scroll-snap-align:start; padding:18px 18px 20px; }
+    .hc-rc:hover{ transform:none; }
+    .hc-rc-07{ flex-basis:84%; }
+    .hc-rc-07 .hc-rc-title{ font-size:17px; }
+    .hc-rc-07 .hc-rc-text{ font-size:13.5px; }
+  }
 </style>
 </helmet>
 <div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#f6f7f9;">
@@ -125,8 +288,9 @@
       <div class="hc-hero-col" style="flex:1 1 420px;min-width:300px;">
         <div style="display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:0.14em;color:#005FB2;font-weight:700;margin-bottom:22px;"><span style="width:7px;height:7px;border-radius:50%;background:#86bc25;"></span>DELOITTE · CONNECT SUITE</div>
         <h1 style="font-weight:800;font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-0.035em;color:#14161b;margin-bottom:22px;">Public-health,<br/><span style="background:linear-gradient(110deg,#005FB2,#0a86d6 48%,#86bc25);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;">fully connected.</span></h1>
-        <p style="font-size:clamp(16px,1.7vw,19px);color:#4a4e57;max-width:52ch;margin-bottom:28px;">Connect Suite is Deloitte's flagship Salesforce health platform, modernizing cancer screening, scheduling and medical supply across Canadian provinces and internationally. I designed and owned the system behind it.</p>
+        <p style="font-size:clamp(16px,1.7vw,19px);color:#4a4e57;max-width:52ch;margin-bottom:28px;">Connect Suite is Deloitte's flagship Salesforce health platform, modernizing cancer screening, scheduling and medical supply across Canadian provinces and internationally. I led its service and product design, from research and design system to testing and delivery.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:32px;">
+          <span style="background:#e6f7f1;color:#0f7a5c;font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:100px;">Service Designer</span>
           <span style="background:#e8f3fd;color:#005FB2;font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:100px;">Design System</span>
           <span style="background:#eef7df;color:#4d7a00;font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:100px;">Product Designer</span>
           <span style="background:#fff8ef;color:#9a5a00;font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:100px;">Project Manager</span>
@@ -181,9 +345,276 @@
     </div>
   </section>
 
+  <section id="impact" data-screen-label="What I helped achieve" style="padding:clamp(72px,10vw,120px) 0;">
+    <div style="max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,32px);">
+      <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;color:#005FB2;margin-bottom:22px;">01 · IMPACT<span style="width:34px;height:1px;background:#005FB2;opacity:0.4;"></span></div>
+      <h2 data-reveal style="font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.12;max-width:22ch;">What I helped achieve.</h2>
+      <p data-reveal style="font-size:clamp(16px,2vw,19px);color:#4a4e57;max-width:64ch;margin-top:20px;">I contributed to the design and delivery of a platform now used by five government health systems across Canada and New Zealand.</p>
+      <div data-reveal style="margin-top:44px;border-top:2px solid #0b1f3a;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0 0;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#0b1f3a;text-transform:uppercase;">Impact at a glance</div>
+          <div style="font-size:11px;color:#8a8f99;">2022–2026</div>
+        </div>
+        <div class="hc-kpis">
+        <div class="hc-kpi">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#005FB2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>
+          <div style="font-size:clamp(34px,3.8vw,46px);font-weight:800;letter-spacing:-0.03em;line-height:1;color:#0b1f3a;margin-top:18px;">C$10.3M</div>
+          <div style="font-size:14px;font-weight:700;color:#0b1f3a;margin-top:10px;line-height:1.35;">Government contract awards</div>
+          <div style="font-size:12.5px;color:#61656e;margin-top:6px;line-height:1.5;">Identified Canadian awards in Alberta and Newfoundland &amp; Labrador</div>
+          <div style="margin-top:16px;">
+            <div style="display:flex;height:6px;border-radius:2px;overflow:hidden;background:#e7eaef;"><span style="width:91.6%;background:#005FB2;"></span><span style="width:8.4%;background:#86bc25;"></span></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#61656e;margin-top:6px;"><span><b style="color:#0b1f3a;">C$9.44M</b> Alberta</span><span><b style="color:#0b1f3a;">C$870K</b> NL</span></div>
+          </div>
+        </div>
+        <div class="hc-kpi">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#005FB2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 20h18"/></svg>
+          <div style="font-size:clamp(34px,3.8vw,46px);font-weight:800;letter-spacing:-0.03em;line-height:1;color:#0b1f3a;margin-top:18px;">5</div>
+          <div style="font-size:14px;font-weight:700;color:#0b1f3a;margin-top:10px;line-height:1.35;">Health systems on the platform</div>
+          <div style="font-size:12.5px;color:#61656e;margin-top:6px;line-height:1.5;">Quebec, Alberta, British Columbia, Newfoundland &amp; Labrador, New Zealand</div>
+        </div>
+        <div class="hc-kpi">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#005FB2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/></svg>
+          <div style="font-size:clamp(34px,3.8vw,46px);font-weight:800;letter-spacing:-0.03em;line-height:1;color:#0b1f3a;margin-top:18px;">1.84M</div>
+          <div style="font-size:14px;font-weight:700;color:#0b1f3a;margin-top:10px;line-height:1.35;">Appointments booked</div>
+          <div style="font-size:12.5px;color:#61656e;margin-top:6px;line-height:1.5;">Alberta Vaccine Booking System, as of January 2025</div>
+        </div>
+        <div class="hc-kpi">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#005FB2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
+          <div style="font-size:clamp(34px,3.8vw,46px);font-weight:800;letter-spacing:-0.03em;line-height:1;color:#0b1f3a;margin-top:18px;">1,300</div>
+          <div style="font-size:14px;font-weight:700;color:#0b1f3a;margin-top:10px;line-height:1.35;">Cancers detected</div>
+          <div style="font-size:12.5px;color:#61656e;margin-top:6px;line-height:1.5;">From the first million bowel-screening tests in New Zealand</div>
+        </div>
+        </div>
+        <div style="border-top:1px solid #dfe3e9;padding-top:10px;font-size:11px;color:#8a8f99;line-height:1.5;">Source: public procurement records, provincial and federal disclosures, NZ Office of the Auditor-General, Deloitte case studies.</div>
+      </div>
+      <div data-reveal class="hc-live" style="margin-top:56px;border-top:2px solid #0b1f3a;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0 2px;flex-wrap:wrap;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#0b1f3a;text-transform:uppercase;">Where my work is live</div>
+          <div style="font-size:11px;color:#8a8f99;">7 clients · 2 countries</div>
+        </div>
+        <p style="margin:6px 0 22px;font-size:14px;color:#4a4e57;line-height:1.55;max-width:70ch;">I designed the core product. Each client runs the modules below, configured for their own programs.</p>
+        <div class="hc-tree" role="img" aria-label="Health Connect branches into three modules, each deployed to several clients">
+          <div class="hc-tree-root">
+            <span class="hc-tree-root-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+            <div class="hc-tree-root-name">Health Connect</div>
+            <div class="hc-tree-root-desc">Deloitte&rsquo;s Salesforce-based digital health platform. One core product, configured for each public-health program it serves.</div>
+          </div>
+          <div class="hc-tree-trunk"></div>
+          <div class="hc-tree-mods">
+          <div class="hc-tree-col hc-node-E">
+            <a href="#eligibility" class="hc-tree-mod">
+              <span class="hc-tree-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4d7a00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span>
+              <span class="hc-tree-mod-txt">
+                <span class="hc-tree-mod-name">Eligibility &amp; Outreach Connect<span class="hc-tree-count">3 clients</span></span>
+                <span class="hc-tree-mod-blurb">Finds who is due, then invites them</span>
+                <span class="hc-tree-mod-detail">Runs program rules overnight, then sends invitations, recalls and referrals by email, SMS and mail.</span>
+                <span class="hc-tree-go">View module <span aria-hidden="true">↓</span></span>
+              </span>
+            </a>
+            <ul class="hc-tree-leaves">
+              <li><span class="hc-leaf-b">AB</span><span class="hc-leaf-t"><b>Alberta Health</b><span>Cancer screening</span></span></li>
+              <li><span class="hc-leaf-b">NL</span><span class="hc-leaf-t"><b>Newfoundland &amp; Labrador</b><span>Cancer screening</span></span></li>
+              <li><span class="hc-leaf-b">NZ</span><span class="hc-leaf-t"><b>New Zealand Health</b><span>Bowel screening</span></span></li>
+            </ul>
+          </div>
+          <div class="hc-tree-col hc-node-A">
+            <a href="#appointment" class="hc-tree-mod">
+              <span class="hc-tree-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#005FB2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h3M8 16.5h6"/></svg></span>
+              <span class="hc-tree-mod-txt">
+                <span class="hc-tree-mod-name">Appointment Connect<span class="hc-tree-count">4 clients</span></span>
+                <span class="hc-tree-mod-blurb">Books and runs clinic schedules</span>
+                <span class="hc-tree-mod-detail">Bookable blocks, citizen and assisted booking, and a live clinic daysheet.</span>
+                <span class="hc-tree-go">View module <span aria-hidden="true">↓</span></span>
+              </span>
+            </a>
+            <ul class="hc-tree-leaves">
+              <li><span class="hc-leaf-b">AB</span><span class="hc-leaf-t"><b>Alberta Health</b><span>Vaccine booking</span></span></li>
+              <li><span class="hc-leaf-b">NL</span><span class="hc-leaf-t"><b>Newfoundland &amp; Labrador</b><span>Screening appointments</span></span></li>
+              <li><span class="hc-leaf-b">LL</span><span class="hc-leaf-t"><b>LifeLabs</b><span>Lab appointments</span></span></li>
+              <li><span class="hc-leaf-b">QC</span><span class="hc-leaf-t"><b>Quebec · MSSS</b><span>COVID-19 testing</span></span></li>
+            </ul>
+          </div>
+          <div class="hc-tree-col hc-node-S">
+            <a href="#supply" class="hc-tree-mod">
+              <span class="hc-tree-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0f7a5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
+              <span class="hc-tree-mod-txt">
+                <span class="hc-tree-mod-name">Supply Connect<span class="hc-tree-count">2 clients</span></span>
+                <span class="hc-tree-mod-blurb">Moves vaccines and stock</span>
+                <span class="hc-tree-mod-detail">Requisitions, approvals and transfers from warehouse to pharmacy.</span>
+                <span class="hc-tree-go">View module <span aria-hidden="true">↓</span></span>
+              </span>
+            </a>
+            <ul class="hc-tree-leaves">
+              <li><span class="hc-leaf-b">AB</span><span class="hc-leaf-t"><b>Alberta Health</b><span>Vaccine supply</span></span></li>
+              <li><span class="hc-leaf-b">BC</span><span class="hc-leaf-t"><b>British Columbia</b><span>Immunization · ImmsBC</span></span></li>
+            </ul>
+          </div>
+          </div>
+        </div>
+        <div class="hc-cl-head"><span>Client details</span><span>Open a client for scope, role and outcome</span></div>
+        <div class="hc-cl-list">
+        <details class="hc-acc hc-cl u-E u-A u-S">
+          <summary>
+            <span class="hc-mkt-code">AB</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">Alberta Health</span><span class="hc-cl-use">Cancer screening · Vaccines</span></span>
+            <span class="hc-cl-pills"><span class="hc-pill hc-pill-E">Eligibility &amp; Outreach</span><span class="hc-pill hc-pill-A">Appointment</span><span class="hc-pill hc-pill-S">Supply</span></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>Cancer-screening eligibility, plus the Alberta Vaccine Booking System and vaccine supply management, used by pharmacies, AHS, Public Health and 811.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>I designed the core Eligibility &amp; Outreach, Appointment and Supply modules and the design system this deployment is configured from.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>C$4.86M award (Jan 2024) and C$4.58M award (Apr 2025). 1.79M registrations and 1.84M appointments by Jan 2025.</p></div>
+          </div>
+        </details>
+        <details class="hc-acc hc-cl u-E u-A">
+          <summary>
+            <span class="hc-mkt-code">NL</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">Newfoundland &amp; Labrador Health Services</span><span class="hc-cl-use">Cancer screening<span class="hc-eng">Client engagement</span></span></span>
+            <span class="hc-cl-pills"><span class="hc-pill hc-pill-E">Eligibility &amp; Outreach</span><span class="hc-pill hc-pill-A">Appointment</span></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>Health Connect for the province&rsquo;s cancer-screening programs: Phase II development, annual licence, support and maintenance.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>Key consultant on the implementation. I wrote requirements for automated participant communications, mapped eligibility, scheduling and results journeys, co-facilitated workshops and designed edge-case test scenarios. My test deliverable became the NLHS team&rsquo;s user guide.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>C$870K in Deloitte awards: C$450K for Phase II (Apr 2022) and two C$210K licence and support renewals (2023).</p></div>
+          </div>
+        </details>
+        <details class="hc-acc hc-cl u-E">
+          <summary>
+            <span class="hc-mkt-code">NZ</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">New Zealand Health</span><span class="hc-cl-use">National bowel screening<span class="hc-eng">Client engagement</span></span></span>
+            <span class="hc-cl-pills"><span class="hc-pill hc-pill-E">Eligibility &amp; Outreach</span></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>The National Bowel Screening Solution, later reused as the basis for the COVID-19 Immunisation Register.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>I drove the switch from Drools to the Salesforce Business Rules Engine, contributed to the RFP response, built the screening workflows and co-led discovery workshops to configure modules against local regulation and data frameworks.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>Live since March 2020 for around 800,000 eligible New Zealanders, with 1,300 cancers detected from the first million tests.</p></div>
+          </div>
+        </details>
+        <details class="hc-acc hc-cl u-A">
+          <summary>
+            <span class="hc-mkt-code">LL</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">LifeLabs</span><span class="hc-cl-use">Appointment booking<span class="hc-eng">Client engagement</span></span></span>
+            <span class="hc-cl-pills"><span class="hc-pill hc-pill-A">Appointment</span></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>Appointment Connect powering appointment booking across LifeLabs&rsquo; network of patient service centres.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>I designed the booking and scheduling flows: the clinic scheduler, citizen and assisted booking with map-based clinic selection and held-slot timers, and the nurse daysheet.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>The same flows shown below, running at national scale across Canada.</p></div>
+          </div>
+        </details>
+        <details class="hc-acc hc-cl u-A">
+          <summary>
+            <span class="hc-mkt-code">QC</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">Quebec · MSSS</span><span class="hc-cl-use">COVID-19 testing · Mental health</span></span>
+            <span class="hc-cl-pills"><span class="hc-pill hc-pill-A">Appointment</span></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>COVID-19 testing appointments and results, later adapted for vaccination and a mental-health wait-list.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>I designed the core Appointment module and the design system this deployment is built on.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>In use since December 2020, with four follow-on agreements and Level-1 operational support.</p></div>
+          </div>
+        </details>
+        <details class="hc-acc hc-cl u-S">
+          <summary>
+            <span class="hc-mkt-code">BC</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">British Columbia</span><span class="hc-cl-use">Immunization · ImmsBC</span></span>
+            <span class="hc-cl-pills"><span class="hc-pill hc-pill-S">Supply</span></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>Immunization Program Management, branded in the province as ImmsBC, including vaccine supply.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>I designed the core Supply module and the design system this deployment is built on.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>Delivered through PHAC&rsquo;s federal VaccineConnect contract, with direct access from March 2021.</p></div>
+          </div>
+        </details>
+        <details class="hc-acc hc-cl ">
+          <summary>
+            <span class="hc-mkt-code">NB</span>
+            <span class="hc-cl-name"><span class="hc-cl-title">Service New Brunswick</span><span class="hc-cl-use">Delivery management<span class="hc-eng">Client engagement</span></span></span>
+            <span class="hc-cl-pills"></span>
+            <svg class="hc-acc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hc-acc-body">
+            <div><div class="hc-acc-k">Scope</div><p>Deployment of Health Connect modules for the province.</p></div>
+            <div><div class="hc-acc-k">My contribution</div><p>I managed progress tracking between Deloitte&rsquo;s development and QA teams and kept delivery on track against project milestones.</p></div>
+            <div><div class="hc-acc-k">Outcome</div><p>Successful deployment of Health Connect modules in New Brunswick.</p></div>
+          </div>
+        </details>
+        </div>
+        <div style="padding-top:12px;font-size:11px;color:#8a8f99;line-height:1.5;">Contract values are award amounts, not revenue or profit. Outcomes reflect the work of the wider Deloitte team.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="role" data-screen-label="My Role" style="padding:clamp(72px,10vw,120px) 0;">
+    <div style="max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,32px);">
+      <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;color:#005FB2;margin-bottom:22px;">02 · MY ROLE<span style="width:34px;height:1px;background:#005FB2;opacity:0.4;"></span></div>
+      <h2 data-reveal style="font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.12;max-width:20ch;">Research to release, end to end.</h2>
+      <p data-reveal style="font-size:clamp(16px,2vw,19px);color:#4a4e57;max-width:64ch;margin-top:22px;">For three and a half years I worked across the whole life of Connect Suite: understanding the people who use it, shaping the service around them, designing and testing the product, and getting it delivered to clients, with AI built safely into how I worked.</p>
+      <div data-reveal class="hc-role">
+        <div class="hc-role-head"><span>Scope of my work</span><span class="hc-role-dates">Sept 2022 – Apr 2026</span><span class="hc-role-swipe">Swipe →</span></div>
+        <ul class="hc-rc-grid">
+        <li class="hc-rc hc-rc-01">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="M8.5 11h5M11 8.5v5"/></svg></span></div>
+          <div class="hc-rc-phase">Discover</div>
+          <h3 class="hc-rc-title">Design research</h3>
+          <p class="hc-rc-text">I interviewed users and client stakeholders across each program, then turned what I heard into the requirements and journeys each deployment was built on.</p>
+          <div class="hc-rc-tags"><span>User interviews</span><span>Stakeholder workshops</span><span>Requirements</span></div>
+        </li>
+        <li class="hc-rc hc-rc-02">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.2 7.6l4.6 8.6M17.8 7.6l-4.6 8.6"/></svg></span></div>
+          <div class="hc-rc-phase">Define</div>
+          <h3 class="hc-rc-title">Service design</h3>
+          <p class="hc-rc-text">I mapped how work moves between people, systems and channels, from eligibility and invitations to booking, results and follow-up, so every module fits the wider service.</p>
+          <div class="hc-rc-tags"><span>Service blueprints</span><span>End-to-end journeys</span><span>Edge cases</span></div>
+        </li>
+        <li class="hc-rc hc-rc-03">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4M7 9h6M7 12h4"/></svg></span></div>
+          <div class="hc-rc-phase">Design</div>
+          <h3 class="hc-rc-title">Product &amp; interaction design</h3>
+          <p class="hc-rc-text">I designed the user flows and screens for every module, and built interactive prototypes to test ideas with users and present them to clients.</p>
+          <div class="hc-rc-tags"><span>User flows</span><span>Screens</span><span>Prototypes</span></div>
+        </li>
+        <li class="hc-rc hc-rc-04">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><circle cx="17" cy="17" r="3.5"/></svg></span></div>
+          <div class="hc-rc-phase">Build</div>
+          <h3 class="hc-rc-title">Design system</h3>
+          <p class="hc-rc-text">I created and own the Connect Suite design system on Salesforce Lightning: foundations, components, patterns and accessibility guidance, built to be re-skinned for each client.</p>
+          <div class="hc-rc-tags"><span>Components</span><span>Documentation</span><span>WCAG AA</span></div>
+        </li>
+        <li class="hc-rc hc-rc-05">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 18.5A1.5 1.5 0 0 0 6.3 21h11.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span></div>
+          <div class="hc-rc-phase">Test</div>
+          <h3 class="hc-rc-title">Testing &amp; quality</h3>
+          <p class="hc-rc-text">I ran usability and A/B tests, wrote edge-case scenarios for stress testing and carried out QA testing before release. My NLHS requirements and edge-case work became the team&rsquo;s user guide.</p>
+          <div class="hc-rc-tags"><span>Usability testing</span><span>A/B testing</span><span>QA testing</span></div>
+        </li>
+        <li class="hc-rc hc-rc-06">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 5h11l-2 3.5L15 12H4"/><path d="M14 19h6M17 16v6"/></svg></span></div>
+          <div class="hc-rc-phase">Deliver</div>
+          <h3 class="hc-rc-title">Delivery &amp; client work</h3>
+          <p class="hc-rc-text">I managed delivery between the development and QA teams, kept projects on track against milestones, and contributed to RFP responses, demos and client workshops.</p>
+          <div class="hc-rc-tags"><span>Delivery management</span><span>Project management</span><span>RFPs &amp; workshops</span></div>
+        </li>
+        <li class="hc-rc hc-rc-07">
+          <div class="hc-rc-top"><span class="hc-rc-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.6 4.4a2 2 0 0 0 1.2 1.2L17.2 10.7l-4.4 1.6a2 2 0 0 0-1.2 1.2L10 17.9l-1.6-4.4a2 2 0 0 0-1.2-1.2L2.8 10.7l4.4-1.6a2 2 0 0 0 1.2-1.2z"/><path d="M18 14.5v5M15.5 17h5"/></svg></span></div>
+          <div class="hc-rc-phase">Throughout</div>
+          <h3 class="hc-rc-title">AI-assisted workflows</h3>
+          <p class="hc-rc-text">I built AI into how I worked and introduced it to the team. Because this was healthcare, I used it with care, keeping sensitive health and client information protected. It helped us prototype and iterate faster, shortening the cycle from concept to client feedback.</p>
+          <div class="hc-rc-tags"><span>AI prototyping</span><span>Faster iteration</span><span>Safe use in healthcare</span></div>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="about" data-screen-label="About Connect Suite" style="padding:clamp(72px,10vw,120px) 0;">
     <div style="max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,32px);">
-      <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;color:#005FB2;margin-bottom:22px;">01 · ABOUT CONNECT SUITE<span style="width:34px;height:1px;background:#005FB2;opacity:0.4;"></span></div>
+      <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;color:#005FB2;margin-bottom:22px;">03 · ABOUT CONNECT SUITE<span style="width:34px;height:1px;background:#005FB2;opacity:0.4;"></span></div>
       <h2 data-reveal style="font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.12;max-width:20ch;">A white-label health platform, built on Salesforce.</h2>
       <p data-reveal style="font-size:clamp(16px,2vw,19px);color:#4a4e57;max-width:64ch;margin-top:22px;">Connect Suite - formerly <strong>Health Connect</strong> - is Deloitte's flagship, Salesforce-based modular digital health platform. It helps public-health organizations modernize cancer screening and clinical workflows: patient management, appointment booking and scheduling, eligibility, outreach, and healthcare inventory. As a <strong>Deloitte-owned asset</strong>, it's customized per client and deployed across Canadian provinces and internationally - including New Zealand Health.</p>
       <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:48px;">
@@ -192,40 +623,6 @@
             <div style="{{ m.iconStyle }}">{{ m.icon }}</div>
             <div style="font-size:16px;font-weight:700;margin:14px 0 6px;">{{ m.name }}</div>
             <div style="font-size:13.5px;color:#61656e;line-height:1.5;">{{ m.desc }}</div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="role" data-screen-label="My Role" style="padding:clamp(72px,10vw,120px) 0;">
-    <div style="max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,32px);">
-      <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;color:#005FB2;margin-bottom:22px;">02 · MY ROLE<span style="width:34px;height:1px;background:#005FB2;opacity:0.4;"></span></div>
-      <h2 data-reveal style="font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.12;max-width:20ch;">I own the design system - and much of what surrounds it.</h2>
-      <p data-reveal style="font-size:clamp(16px,2vw,19px);color:#4a4e57;max-width:64ch;margin-top:22px;">I developed the design system for Connect Suite and created user flows across every module - Eligibility Connect, Appointment Management, Outreach Connect and Supply Management Connect. I drove UX and interaction design, integrated stakeholder feedback, ran user testing, and supported delivery, QA coordination and project management. I've contributed to RFP responses and client workshops - ensuring the product meets client needs and stays scalable, consistent and user-centered.</p>
-      <div data-reveal style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;max-width:760px;">
-        <sc-for list="{{ roleChips }}" as="c" hint-placeholder-count="8">
-          <span style="background:#fff;border:1px solid #e3e7ec;border-radius:100px;padding:9px 18px;font-size:13.5px;font-weight:600;color:#3a3e47;">{{ c }}</span>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="impact" data-screen-label="Impact" style="padding:clamp(72px,10vw,120px) 0;">
-    <div style="max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,32px);">
-      <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;color:#005FB2;margin-bottom:22px;">03 · IMPACT &amp; CLIENTS<span style="width:34px;height:1px;background:#005FB2;opacity:0.4;"></span></div>
-      <h2 data-reveal style="font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.12;max-width:20ch;">Outcomes, sales and successful implementations.</h2>
-      <p data-reveal style="font-size:clamp(16px,2vw,19px);color:#4a4e57;max-width:64ch;margin-top:20px;"><strong>Appointment Connect</strong> powers LifeLabs' appointment-booking experience across Canada - the same scheduling, booking and daysheet flows shown below, at national scale.</p>
-      <h3 data-reveal style="font-size:22px;font-weight:800;letter-spacing:-0.01em;margin:54px 0 20px;">Successful client implementations</h3>
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="3">
-          <div data-reveal style="background:#fff;border:1px solid #e7eaef;border-radius:16px;padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;">
-            <div style="width:54px;height:54px;border-radius:12px;background:#e8f3fd;display:flex;align-items:center;justify-content:center;font-size:24px;">{{ c.icon }}</div>
-            <div>
-              <div style="font-size:18px;font-weight:700;">{{ c.name }}</div>
-              <div style="font-size:12.5px;font-weight:700;letter-spacing:0.04em;color:#4d7a00;text-transform:uppercase;margin:5px 0 10px;">{{ c.tag }}</div>
-              <div style="font-size:14.5px;color:#4a4e57;line-height:1.6;">{{ c.body }}</div>
-            </div>
           </div>
         </sc-for>
       </div>
@@ -250,7 +647,7 @@
           </a>
         </sc-if>
         <sc-if value="{{ s.isAppointment }}" hint-placeholder-val="{{ false }}">
-          <div data-reveal class="hc-proto" style="margin-top:26px;">
+          <div data-reveal class="hc-proto" id="appointment-demo" style="margin-top:26px;">
             <dc-import name="AppointmentProto" hint-size="100%,640px" style="width:100%;display:block;"></dc-import>
           </div>
           <div data-reveal style="margin-top:24px;background:linear-gradient(135deg,#eef5ff,#f3fbf4);border:1px solid #dbe7f5;border-radius:18px;padding:22px;">
@@ -271,7 +668,7 @@
           </div>
         </sc-if>
         <sc-if value="{{ s.isEligibility }}" hint-placeholder-val="{{ false }}">
-          <div data-reveal class="hc-proto" style="margin-top:26px;">
+          <div data-reveal class="hc-proto" id="eligibility-demo" style="margin-top:26px;">
             <dc-import name="EligibilityProto" hint-size="100%,640px" style="width:100%;display:block;"></dc-import>
           </div>
           <div data-reveal style="margin-top:24px;background:linear-gradient(135deg,#f3fbf4,#eef5ff);border:1px solid #d7e8d4;border-radius:18px;padding:22px;">
@@ -294,7 +691,7 @@
           </div>
         </sc-if>
         <sc-if value="{{ s.isSupply }}" hint-placeholder-val="{{ false }}">
-          <div data-reveal class="hc-proto" style="margin-top:26px;">
+          <div data-reveal class="hc-proto" id="supply-demo" style="margin-top:26px;">
             <dc-import name="SupplyProto" hint-size="100%,640px" style="width:100%;display:block;"></dc-import>
           </div>
         </sc-if>
@@ -686,7 +1083,7 @@ class Component extends DCLogic {
   removeCustomBlock(id,idx){ this.setState(s=>({sched:s.sched.map(r=>r.id===id?{...r,blocks:r.blocks.filter((b,i)=>i!==idx)}:r)})); }
 
   componentDidMount() {
-    this._railIds = ['about','system','appointment','eligibility','supply','impact'];
+    this._railIds = ['impact','role','about','eligibility','appointment','supply','system','learnings'];
     const prog = document.getElementById('progress');
     const topnav = document.getElementById('topnav');
     this._onScroll = () => {
@@ -744,29 +1141,29 @@ class Component extends DCLogic {
 
   renderVals() {
     const rail = [
-      {id:'about',label:'About'},
       {id:'impact',label:'Impact'},
-      {id:'eligibility',label:'Eligibility'},
+      {id:'role',label:'My Role'},
+      {id:'about',label:'About'},
+      {id:'eligibility',label:'Eligibility & Outreach'},
       {id:'appointment',label:'Appointment'},
       {id:'supply',label:'Supply'},
       {id:'system',label:'Design System'},
       {id:'learnings',label:'Learnings'},
     ];
     const glance = [
-      {icon:'👤',k:'Role',v:'Product Designer & Project Manager'},
+      {icon:'👤',k:'Role',v:'Service & Product Designer · Delivery'},
       {icon:'🧩',k:'Product',v:'Connect Suite · Salesforce / SLDS'},
       {icon:'🌐',k:'Reach',v:'Canadian provinces + international'},
     ];
     const tint = (bg)=>`width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;background:${bg};`;
     const modules = [
-      {name:'Eligibility Connect',desc:'Automated population eligibility checks for screening programs.',icon:'✅',iconStyle:tint('#eef7df')},
+      {name:'Eligibility & Outreach Connect',desc:'Automated eligibility checks for screening programs, plus templated invitations and follow-up.',icon:'✅',iconStyle:tint('#eef7df')},
       {name:'Appointment Management',desc:'Scheduling, individual & assisted booking, daysheets and wait times.',icon:'🗓️',iconStyle:tint('#e8f3fd')},
-      {name:'Outreach Connect',desc:'Templated participant communications and follow-up.',icon:'✉️',iconStyle:tint('#fff1e6')},
       {name:'Supply Management Connect',desc:'Healthcare inventory, requisitions and vaccine transfers.',icon:'📦',iconStyle:tint('#e6f7f1')},
     ];
     const roleChips = ['Design System','User flows - all modules','UX & interaction design','Stakeholder feedback','User testing','Delivery & QA coordination','Project management','RFP responses & workshops'];
     const moduleSections = [
-      {id:'eligibility',label:'Eligibility Connect',num:'04',kicker:'MODULE · ELIGIBILITY CONNECT',title:'Eligibility Connect',desc:'Eligibility Connect evaluates an entire population against a screening program’s rules engine on an automated overnight schedule - applying age, screening-history and risk criteria to produce a ready-to-action eligible cohort each morning, then handing it to templated outreach. Modelled on the Newfoundland & Labrador cervical screening program.',proto:'Overnight eligibility run · Eligible cohort · Outreach letters',isEligibility:true},
+      {id:'eligibility',label:'Eligibility & Outreach Connect',num:'04',kicker:'MODULE · ELIGIBILITY & OUTREACH CONNECT',title:'Eligibility & Outreach Connect',desc:'Eligibility & Outreach Connect evaluates an entire population against a screening program’s rules engine on an automated overnight schedule - applying age, screening-history and risk criteria to produce a ready-to-action eligible cohort each morning, then handing it to templated outreach. Modelled on the Newfoundland & Labrador cervical screening program.',proto:'Overnight eligibility run · Eligible cohort · Outreach letters',isEligibility:true},
       {id:'appointment',label:'Appointment Connect',num:'05',kicker:'MODULE · APPOINTMENT CONNECT',title:'Appointment Connect',desc:'Appointment Connect runs the full scheduling lifecycle for a clinic - defining bookable appointment blocks with capacity and duration, exposing individual booking through the citizen portal (or an assisted CRM flow), and surfacing a live daysheet of booked and walk-in patients with wait times. It keeps capacity, booking counters and the clinic calendar accurate in real time.',proto:'Clinic-manager scheduler · Citizen / assisted booking · Nurse daysheet',isAppointment:true,linkUrl:'https://claude.ai/design/p/bf7a1740-d11e-4176-afb6-413d1dfab473?file=LifeLabs%2FMyCareCompass.html'},
       {id:'supply',label:'Supply Connect',num:'06',kicker:'MODULE · SUPPLY CONNECT',title:'Supply Connect',desc:'Supply Connect manages healthcare inventory across the supply chain - raising and approving requisitions, transferring stock between facilities, and tracking fulfilment from central warehouse to local pharmacy, with lot and quantity accuracy for vaccines such as Gardasil.',proto:'Pharmacist requisition · Warehouse fulfilment · Gardasil transfer',isSupply:true},
     ];
@@ -784,9 +1181,9 @@ class Component extends DCLogic {
       {value:'National',label:'Healthcare infrastructure across multiple provinces',icon:'🍁',iconStyle:mIcon('#fff1e6')},
     ];
     const clients = [
-      {icon:'🧪',name:'LifeLabs',tag:'Appointment Connect · national appointment booking',body:'LifeLabs uses Appointment Connect to power its appointment-booking experience across Canada. I designed the booking and scheduling flows - clinic scheduler, citizen/assisted booking with map-based clinic selection and held-slot timers, and the nurse daysheet - that now run at national scale across the LifeLabs network of patient service centres.'},
-      {icon:'🍁',name:'Newfoundland & Labrador Health Services (NLHS)',tag:'Strategy & implementation · Cancer screening + clinical workflows',body:'I was a key consultant driving the Health Connect implementation for NLHS\u2019 cancer screening programs. I developed functional requirements for auto-generated communications to screening participants, created user journeys for eligibility, scheduling and results tracking, and co-facilitated client workshops to define detailed requirements. I designed edge-case scenarios for stress and usability testing - and the deliverable I created became a user guide for the NLHS team.'},
-      {icon:'🥝',name:'New Zealand Health',tag:'Strategy & implementation · National cancer screening',body:'I played a key role on New Zealand Health\u2019s implementation of Health Connect for its national cancer screening initiative. I drove the switch from Drools (a Business Rule Management System) to the Salesforce Business Rules Engine for better scalability and UX, contributed to the RFP response, and built the platform\u2019s screening workflows. I co-led discovery workshops to configure modules against local health regulations and data frameworks - improving participation monitoring and cross-program data visibility for clinicians and administrators.'},
+      {icon:'🧪',name:'LifeLabs',tag:'Appointment Connect · national appointment booking',moduleLabel:'Appointment Connect',moduleHref:'#appointment',demoHref:'#appointment-demo',body:'LifeLabs uses Appointment Connect to power its appointment-booking experience across Canada. I designed the booking and scheduling flows - clinic scheduler, citizen/assisted booking with map-based clinic selection and held-slot timers, and the nurse daysheet - that now run at national scale across the LifeLabs network of patient service centres.'},
+      {icon:'🍁',name:'Newfoundland & Labrador Health Services (NLHS)',tag:'Strategy & implementation · Cancer screening + clinical workflows',moduleLabel:'Eligibility & Outreach Connect',moduleHref:'#eligibility',demoHref:'#eligibility-demo',body:'I was a key consultant driving the Health Connect implementation for NLHS\u2019 cancer screening programs. I developed functional requirements for auto-generated communications to screening participants, created user journeys for eligibility, scheduling and results tracking, and co-facilitated client workshops to define detailed requirements. I designed edge-case scenarios for stress and usability testing - and the deliverable I created became a user guide for the NLHS team.'},
+      {icon:'🥝',name:'New Zealand Health',tag:'Strategy & implementation · National cancer screening',moduleLabel:'Eligibility & Outreach Connect',moduleHref:'#eligibility',demoHref:'#eligibility-demo',body:'I played a key role on New Zealand Health\u2019s implementation of Health Connect for its national cancer screening initiative. I drove the switch from Drools (a Business Rule Management System) to the Salesforce Business Rules Engine for better scalability and UX, contributed to the RFP response, and built the platform\u2019s screening workflows. I co-led discovery workshops to configure modules against local health regulations and data frameworks - improving participation monitoring and cross-program data visibility for clinicians and administrators.'},
       {icon:'🌉',name:'Service New Brunswick (SNB)',tag:'Delivery management',body:'I supported Deloitte\u2019s work with Service New Brunswick through delivery management - managing progress tracking between Deloitte\u2019s development and QA teams, ensuring smooth delivery operations and adherence to project milestones for the successful deployment of Health Connect modules in the province.'},
     ];
     const dp=this.buildCalendar();

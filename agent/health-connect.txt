@@ -5,7 +5,7 @@
 ## Summary
 
 - Role: Product Designer and Project Manager, Deloitte, September 2022 to April 2026
-- Ownership: Created and owned the Connect Suite design system. Designed end-to-end flows for Eligibility Connect, Appointment Connect, Outreach Connect and Supply Management Connect.
+- Ownership: Created and owned the Connect Suite design system. Designed end-to-end flows for Eligibility & Outreach Connect, Appointment Connect and Supply Management Connect.
 - Reach: Deployed by public health organizations in Canadian provinces and in New Zealand. Appointment Connect powers LifeLabs appointment booking across Canada.
 - Clients: LifeLabs, Newfoundland and Labrador Health Services (NLHS), New Zealand Health, Service New Brunswick
 - Business impact: Helped win a $100,000 NLHS engagement in 2025 and contributed to the New Zealand Health engagement through RFP responses, demos and client workshops.
@@ -45,28 +45,23 @@ Health Connect is a Deloitte-owned asset used by healthcare clients across Canad
 
 Health Connect is made up of modules, each built for one specific task:
 
-- Eligibility Connect: runs cancer screening programs at a provincial level.
-- Outreach Connect: sends email, text/SMS and postal mail to patient participants at a provincial level.
+- Eligibility & Outreach Connect: runs cancer screening programs at a provincial level and sends email, text/SMS and postal mail to patient participants.
 - Appointment Connect (appointment booking): lets clinics manage and schedule healthcare appointments, and lets patients book them through online portals, CRMs and other channels.
 - Supply Management Connect: manages the supply of healthcare products, medication and vaccines at warehouse facilities, automating invoicing and inventory management at a provincial level with the precision government accounting requires.
 
-How they connect: Eligibility Connect finds who is due for screening. Outreach Connect invites them. Appointment Connect books the visit. Results flow back into the participant record and trigger the next message in Outreach Connect. Supply Management Connect keeps clinics stocked for those visits.
+How they connect: Eligibility & Outreach Connect finds who is due for screening and invites them. Appointment Connect books the visit. Results flow back into the participant record and trigger the next message. Supply Management Connect keeps clinics stocked for those visits.
 
 Each deployment is tailored to the client's programs, regulations, data and operating model.
 
 ## Modules in detail
 
-### Eligibility Connect
+### Eligibility & Outreach Connect
 
-Program administrators configure screening rules and run automated population checks. The workflow evaluates factors such as age, screening history, and risk criteria, then produces an eligible cohort for outreach. The case study prototype follows a program manager through program setup, rule configuration, connecting rules to a screening program, building a participant list, running and scheduling checks, reviewing results, and sending communications.
+Program administrators configure screening rules and run automated population checks. The workflow evaluates factors such as age, screening history, and risk criteria, produces an eligible cohort, then sends templated communications such as screening invitations and subsequent recall, re-screening, or referral messages. The case study prototype follows a program manager through program setup, rule configuration, connecting rules to a screening program, building a participant list, running and scheduling checks, reviewing results, and sending communications.
 
 ### Appointment Connect
 
 Clinic managers configure bookable appointment blocks with dates, hours, duration, capacity, and appointment type. Patients can book through a citizen portal, while CRM staff can support assisted bookings. The clinic calendar presents booked and walk-in patients, capacity, and wait times in a daysheet view. The prototype demonstrates clinic-manager, patient, and nurse journeys, including clinic search, map-based selection, held appointment slots, and booking confirmation.
-
-### Outreach Connect
-
-Supports templated participant communications and follow-up. Eligibility and results workflows can generate communications such as screening invitations and subsequent recall, re-screening, or referral messages.
 
 ### Supply Management Connect
 
@@ -85,7 +80,7 @@ Koli developed and owns the Connect Suite design system, then applied it across 
 
 ### End-to-end UX and interaction
 
-- Created user flows across Eligibility Connect, Appointment Connect, Outreach Connect, and Supply Management Connect.
+- Created user flows across Eligibility & Outreach Connect, Appointment Connect, and Supply Management Connect.
 - Designed UX and interaction patterns for program setup, screening eligibility, participant communications, clinic scheduling, citizen and assisted booking, nurse daysheets, requisitions, inventory transfers, and administrative tasks.
 - Built interactive prototypes for eligibility, appointment scheduling, and supply workflows, using role-based scenarios to show how work passes between people.
 - Integrated stakeholder feedback and ran user testing. The case study emphasizes testing complex clinical workflows for clarity and practical use under time pressure.
