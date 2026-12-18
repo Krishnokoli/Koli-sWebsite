@@ -43,8 +43,13 @@
       fonts.href = "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Albert+Sans:wght@300;400;500;600;700&display=swap";
       document.head.appendChild(fonts);
     };
+    // Human view is the default on every new visit. Agent view comes only from
+    // ?view=agent (the /agent/ link) or a toggle in this tab, and is kept just for
+    // this tab's session. The old saved-forever choice is cleared.
     try {
-      if (localStorage.getItem("koli.view") === "agent") {
+      localStorage.removeItem("koli.view");
+      var wantAgent = new URLSearchParams(location.search).get("view") === "agent";
+      if (wantAgent || sessionStorage.getItem("koli.view") === "agent") {
         document.documentElement.classList.add("agent-view");
       }
     } catch (e) {}
@@ -573,7 +578,7 @@
 
       function setView(agent) {
         root.classList.toggle("agent-view", agent);
-        try { localStorage.setItem("koli.view", agent ? "agent" : "human"); } catch (e) {}
+        try { sessionStorage.setItem("koli.view", agent ? "agent" : "human"); } catch (e) {}
         buttons.forEach(function (button) {
           button.setAttribute("aria-pressed", String(agent));
           button.textContent = agent ? "Human view" : (button.classList.contains("entry-view-toggle") ? "Read in agent view ↗" : "Agent view");
