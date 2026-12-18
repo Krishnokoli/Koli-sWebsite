@@ -350,17 +350,17 @@ img{display:block;}
 .read-sub-note{ font-family:var(--font-body); font-weight:300;
   font-size:clamp(.9rem,1.4vw,1.05rem); line-height:1.5; color:var(--ink-2);
   max-width:34ch; text-wrap:pretty; }
-.read-sub-btn{ display:inline-flex; align-items:center; gap:.7em; flex:none;
-  padding:clamp(12px,1.4vh,16px) clamp(22px,2vw,30px); border-radius:999px;
-  background:var(--accent); color:#0a0a0a;
-  font-family:var(--font-body); font-weight:600; letter-spacing:-.01em;
-  font-size:clamp(.95rem,1.3vw,1.1rem); text-decoration:none;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, background .35s; }
-.read-sub-btn .rs-arrow{ font-family:var(--font-body); font-weight:300;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1); }
-.read-sub-btn:hover{ transform:translateY(-2px);
-  box-shadow:0 14px 32px rgba(232,95,42,.32); }
-.read-sub-btn:hover .rs-arrow{ transform:translate(3px,-3px); }
+/* same pill as the hero buttons, inked for the light page */
+.read-sub-btn{ display:inline-flex; align-items:center; gap:.6em; flex:none;
+  padding:.95em 1.35em; border-radius:999px; border:1px solid var(--ink);
+  background:var(--ink); color:var(--paper); text-decoration:none;
+  font-family:var(--font-body); font-weight:500; font-size:.64rem; letter-spacing:.17em; text-transform:uppercase;
+  transition:background .25s ease, color .25s ease; }
+.read-sub-btn .rs-arrow{ transition:transform .25s ease; }
+@media (hover:hover){
+  .read-sub-btn:hover{ background:transparent; color:var(--ink); }
+  .read-sub-btn:hover .rs-arrow{ transform:translate(3px,-3px); }
+}
 
 /* =========================================================
    ABOUT  (editorial bio · the fun read)
