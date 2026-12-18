@@ -6,6 +6,12 @@
   <title>Agent view · Koli · Product Designer</title>
   <meta name="description" content="A simple, scannable portfolio and resume for Koli, product designer and digital technologist. Browse project notes, experience, education, and contact details." />
   <link rel="canonical" href="https://koli.design/agent/" />
+  <script>
+    // People (anything running scripts) get the live agent view on the homepage,
+    // which always matches the current site. This static page stays for crawlers.
+    try { localStorage.setItem("koli.view", "agent"); } catch (e) {}
+    window.location.replace("/");
+  </script>
   <link rel="icon" type="image/svg+xml" href="../assets/koli-logo.svg" />
   <link rel="stylesheet" href="../styles.css?v=7" />
   <link rel="stylesheet" href="agent.css?v=7" />
