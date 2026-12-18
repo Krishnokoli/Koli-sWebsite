@@ -74,10 +74,10 @@
     return result;
   }
 
-  // --- Load the site's brand fonts (Syne + Space Grotesk). ---
+  // --- Load the site's brand fonts (Albert Sans). ---
   var fonts = document.createElement('link');
   fonts.rel = 'stylesheet';
-  fonts.href = 'https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500&display=swap';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&display=swap';
   head.appendChild(fonts);
 
   // --- Styles: blur the page + card in Koli's design language. ---
@@ -99,25 +99,25 @@
       'box-shadow:0 30px 80px -26px rgba(20,19,15,.45),inset 0 1px 0 rgba(255,255,255,.7);',
       'animation:kgRise .45s cubic-bezier(.2,.7,.2,1) both;}',
     '.kg-mark{width:54px;height:54px;margin:0 auto 22px;display:block;}',
-    '.kg-title{font-family:"Syne",system-ui,sans-serif;font-weight:700;font-size:1.42rem;',
+    '.kg-title{font-family:"Albert Sans",system-ui,sans-serif;font-weight:600;font-size:1.42rem;',
       'letter-spacing:-.01em;color:#14130F;margin:0 0 9px;}',
-    '.kg-sub{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:300;font-size:.92rem;',
+    '.kg-sub{font-family:"Albert Sans",system-ui,sans-serif;font-weight:300;font-size:.92rem;',
       'line-height:1.55;color:#6a6862;margin:0 0 26px;}',
     '.kg-input{width:100%;border:none;background:transparent;border-bottom:1.5px solid rgba(20,19,15,.14);',
-      'font-family:"Space Grotesk",system-ui,sans-serif;font-weight:300;font-size:1rem;color:#14130F;',
+      'font-family:"Albert Sans",system-ui,sans-serif;font-weight:300;font-size:1rem;color:#14130F;',
       'padding:.6rem 0;transition:border-color .3s;}',
     '.kg-input:focus{outline:none;border-color:#E85F2A;}',
     '.kg-input::placeholder{color:#6a6862;opacity:.6;}',
-    '.kg-err{font-family:"Space Grotesk",system-ui,sans-serif;font-size:.76rem;color:#E85F2A;',
+    '.kg-err{font-family:"Albert Sans",system-ui,sans-serif;font-size:.76rem;color:#E85F2A;',
       'text-align:left;min-height:1.1em;margin:.6rem 0 0;}',
     '.kg-btn{appearance:none;border:none;cursor:pointer;width:100%;margin-top:1.3rem;',
-      'background:#14130F;color:#ECECEA;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;',
+      'background:#14130F;color:#ECECEA;font-family:"Albert Sans",system-ui,sans-serif;font-weight:500;',
       'font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:1em 1.6em;border-radius:999px;',
       'display:inline-flex;align-items:center;justify-content:center;gap:.5em;',
       'transition:background .3s,gap .3s,transform .3s;}',
     '.kg-btn:hover{background:#E85F2A;gap:.8em;transform:translateY(-2px);}',
     '.kg-back{display:inline-flex;align-items:center;gap:.45em;margin-top:1.4rem;',
-      'font-family:"Space Grotesk",system-ui,sans-serif;font-weight:400;font-size:.72rem;',
+      'font-family:"Albert Sans",system-ui,sans-serif;font-weight:400;font-size:.72rem;',
       'letter-spacing:.1em;text-transform:uppercase;color:#6a6862;text-decoration:none;',
       'transition:color .3s,gap .3s;}',
     '.kg-back:hover{color:#E85F2A;gap:.7em;}'

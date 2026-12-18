@@ -35,6 +35,12 @@
   const entryToggle = document.querySelector(".entry-view-toggle");
   const strips = Array.from(document.querySelectorAll(".pstrip"));
   const contact = document.querySelector(".contact");
+  const introEl = document.querySelector(".hero-intro");
+  const pathEl = document.querySelector(".hero-path");
+  const introSteps = Array.from(document.querySelectorAll(".hero-intro [data-s]")).map((el) => ({
+    el, s: parseFloat(el.dataset.s), d: parseFloat(el.dataset.d || "0.3"), fx: el.dataset.fx || "",
+  }));
+  const backOut = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 
   function onScroll() {
     const vh = window.innerHeight;
@@ -46,17 +52,63 @@
     const vw = window.innerWidth;
 
     // ---- hero reveal ----
-    const span = Math.max(1, hero.offsetHeight - vh);
-    const p = clamp(window.scrollY / span, 0, 1);
+    // Measured in viewport heights scrolled: the eyes blur as Koli fades in,
+    // Koli holds, then lifts away as the intro (headline, photo, boxes)
+    // scrolls up over the still-blurred eyes.
+    const s = window.scrollY / Math.max(1, vh);
+    const p = clamp(s / 1.1, 0, 1);
     stage.style.setProperty("--art-blur", (p * 15).toFixed(2) + "px");
     stage.style.setProperty("--art-scale", (1 + p * 0.09).toFixed(3));
-    const nop = smooth(p, 0.16, 0.6);
-    nameEl.style.setProperty("--name-op", nop.toFixed(3));
-    nameEl.style.setProperty("--name-y", ((1 - nop) * 34).toFixed(2) + "px");
-    scrim.style.setProperty("--scrim-op", (nop * 0.92).toFixed(3));
+    const nin = smooth(s, 0.18, 0.66);
+    const nout = smooth(s, 0.8, 1.08);
+    nameEl.style.setProperty("--name-op", (nin * (1 - nout)).toFixed(3));
+    nameEl.style.setProperty("--name-y", ((1 - nin) * 34 - nout * 60).toFixed(2) + "px");
+    scrim.style.setProperty("--scrim-op", (nin * (0.92 + 0.05 * nout)).toFixed(3));
     hint.style.setProperty("--hint-op", (1 - smooth(p, 0.02, 0.18)).toFixed(3));
 
+    // ---- hand-off: the intro lifts away and the resume timeline takes over ----
+    if (introEl) {
+      const out = smooth(s, 3.0, 3.35);
+      introEl.style.opacity = (1 - out).toFixed(3);
+      introEl.style.transform = out > 0 ? "translateY(" + (-out * 40).toFixed(1) + "px)" : "";
+      introEl.style.visibility = out >= 1 ? "hidden" : "";
+    }
+    if (pathEl) {
+      const pin = smooth(s, 3.3, 3.6);
+      pathEl.style.opacity = pin.toFixed(3);
+      pathEl.style.visibility = pin > 0 ? "visible" : "hidden";
+      pathEl.style.pointerEvents = pin > 0.6 ? "auto" : "none";
+    }
+
+    // ---- pinned intro: the window pops in, the photo "loads", then the copy, then the boxes ----
+    introSteps.forEach((st) => {
+      const lin = clamp((s - st.s) / st.d, 0, 1);
+      const el = st.el;
+      if (st.fx === "window") {
+        // rises from below and settles into its tilt with a small overshoot
+        const e = backOut(lin);
+        el.style.opacity = Math.min(1, lin * 4).toFixed(3);
+        el.style.transform = "translateY(" + ((1 - e) * vh * 0.55).toFixed(1) + "px) rotate(" + (9 - 13 * e).toFixed(2) + "deg) scale(" + (0.86 + 0.14 * e).toFixed(4) + ")";
+      } else if (st.fx === "load") {
+        // the photo loads top-down, the way a real page paints
+        const t = smooth(s, st.s, st.s + st.d);
+        el.style.opacity = "1";
+        el.style.clipPath = "inset(0 0 " + ((1 - t) * 100).toFixed(2) + "% 0)";
+      } else if (st.fx === "bar") {
+        const t = smooth(s, st.s, st.s + st.d);
+        el.style.transform = "scaleX(" + t.toFixed(4) + ")";
+        el.style.opacity = (1 - smooth(s, st.s + st.d, st.s + st.d + 0.12)).toFixed(3);
+      } else {
+        const t = smooth(s, st.s, st.s + st.d);
+        el.style.opacity = t.toFixed(3);
+        el.style.transform = "translateY(" + ((1 - t) * 26).toFixed(1) + "px)";
+        el.style.pointerEvents = t > 0.6 ? "auto" : "none";
+      }
+    });
+
     topbar.classList.toggle("show", window.scrollY > vh * 0.85);
+    // over the dark hero the difference blend is unreliable, so switch to plain light text
+    topbar.classList.toggle("on-dark", window.scrollY < hero.offsetHeight - 60);
 
     if (!reduce) {
       // ---- horizontal parallax lines ----
@@ -199,35 +251,6 @@
     })();
   }
 
-  /* ---------- PLAY floating tiles · parallax + scroll-driven tilt ---------- */
-  if (!reduce) {
-    const tiles = Array.from(document.querySelectorAll(".pfloat"));
-    if (tiles.length) {
-      const onTiles = () => {
-        const vh = window.innerHeight;
-        for (const el of tiles) {
-          const speed = parseFloat(el.dataset.speed || "0");
-          const rot = parseFloat(el.dataset.rot || "0");
-          const tilt = parseFloat(el.dataset.tilt || "0");
-          // offset geometry is unaffected by our own transform → no feedback loop
-          const center = el.offsetTop + el.offsetHeight / 2 - window.scrollY;
-          const fromMid = center - vh / 2;
-          const prog = clamp(fromMid / vh, -1, 1);
-          // stronger parallax: cards lag the scroll so they drift past at a slower pace.
-          // bound the drift so cards stay inside the Play section. The downward bound
-          // is kept tighter than the upward one so the bottom row never spills onto
-          // the closing rule below the cluster.
-          const py = clamp(-fromMid * speed * 1.6, -55, 60).toFixed(1);
-          const deg = (rot + prog * tilt).toFixed(2);
-          el.style.transform = "translateY(" + py + "px) rotate(" + deg + "deg)";
-        }
-      };
-      window.addEventListener("scroll", () => requestAnimationFrame(onTiles), { passive: true });
-      window.addEventListener("resize", onTiles);
-      onTiles();
-    }
-  }
-
   /* ---------- PATH · horizontal scroll timeline (pinned) ---------- */
   {
     const sec = document.querySelector(".hscroll");
@@ -240,9 +263,15 @@
       const measure = () => { maxX = Math.max(0, track.scrollWidth - window.innerWidth); };
       const onHS = () => {
         const vh = window.innerHeight, vw = window.innerWidth;
-        const total = Math.max(1, sec.offsetHeight - vh);
-        const scrolled = clamp(-sec.getBoundingClientRect().top, 0, total);
-        const p = scrolled / total;
+        let p;
+        if (sec.dataset.from) {
+          // pinned inside the hero: progress is read from how far the page has scrolled
+          const from = parseFloat(sec.dataset.from), to = parseFloat(sec.dataset.to);
+          p = clamp((window.scrollY / vh - from) / (to - from), 0, 1);
+        } else {
+          const total = Math.max(1, sec.offsetHeight - vh);
+          p = clamp(-sec.getBoundingClientRect().top, 0, total) / total;
+        }
         track.style.transform = "translate3d(" + (-p * maxX).toFixed(1) + "px,0,0)";
         if (fill) fill.style.transform = "scaleY(" + p.toFixed(3) + ")";
         // active = stop whose centre is nearest the viewport centre
@@ -265,74 +294,72 @@
     }
   }
 
-  /* ---------- Touch: light the card that owns the screen ----------
-     Pointer devices colour a card on hover. Touch devices have no hover, so a
-     tap used to light the card and leave it lit. Instead, while scrolling, the
-     card filling most of the screen turns colour and the rest stay greyscale. */
-  (function litOnScroll() {
-    const cards = [...document.querySelectorAll(".work-item, .pf-inner")];
-    if (!cards.length) return;
+  /* ---------- Work list: rows rise in, one after another ----------
+     Hidden only once JS has marked the list (.rv), so without JS, with reduced
+     motion, or in agent view the rows simply show. A plain position check on
+     load and on scroll reveals them: nothing can leave the list hidden once it
+     is on screen. */
+  document.querySelectorAll(".work-list").forEach(function workReveal(list) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.documentElement.classList.contains("agent-view")) return;
 
-    const canHover = window.matchMedia("(hover:hover)");
-    let ticking = false;
-    let lit = null;
+    const reveal = () => {
+      list.classList.add("in");
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+    function check() {
+      if (list.getBoundingClientRect().top < window.innerHeight * 0.9) reveal();
+    }
+    list.classList.add("rv");
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    check();
+  });
 
-    // how much of the screen a card can claim: its visible area over the
-    // smaller of the card and the viewport, so a tall work card that fills the
-    // screen and a small play card fully in view both score near 1
-    const claim = (el) => {
-      const r = el.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const w = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0));
-      const h = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-      const most = Math.min(r.width * r.height, vw * vh);
-      return most ? (w * h) / most : 0;
+  /* ---------- Work preview ----------
+     The window beside the list follows the row under the pointer or keyboard
+     focus: it swaps in that cover, names the project in the title bar and
+     shows its details below. Leaving the list returns the
+     panel to its hint. CSS shows the window only on pointer devices with room
+     for it. Work and Play each have one. */
+  document.querySelectorAll(".work-wrap").forEach(function workPreview(wrap) {
+    const list = wrap.querySelector(".work-list");
+    const rows = [...wrap.querySelectorAll(".work-item")];
+    const imgs = [...wrap.querySelectorAll(".wp-frame img")];
+    const items = [...wrap.querySelectorAll(".wd-item")];
+    const file = wrap.querySelector(".wp-file b");
+    const count = wrap.querySelector(".wp-count b");
+    if (!list || !rows.length || imgs.length !== rows.length || items.length !== rows.length) return;
+
+    let on = 0;
+    const activate = (k) => {
+      wrap.classList.add("is-active");
+      rows.forEach((row, i) => row.classList.toggle("is-hot", i === k));
+      if (k === on && items[k].classList.contains("on")) return;
+      imgs[on].classList.remove("on");
+      items[on].classList.remove("on");
+      imgs[k].classList.add("on");
+      items[k].classList.add("on");
+      const name = rows[k].dataset.name || "";
+      if (file) file.textContent = name;
+      if (count) count.textContent = String(k + 1).padStart(2, "0");
+      on = k;
+    };
+    const rest = () => {
+      wrap.classList.remove("is-active");
+      rows.forEach((row) => row.classList.remove("is-hot"));
     };
 
-    const update = () => {
-      ticking = false;
-      if (canHover.matches) return;
-
-      const vmid = window.innerHeight / 2;
-      let best = null;
-      let bestScore = 0.6; // must own most of what it could occupy
-      let bestOffset = Infinity;
-
-      for (const el of cards) {
-        const score = claim(el);
-        if (score < bestScore) continue;
-        const r = el.getBoundingClientRect();
-        const offset = Math.abs((r.top + r.bottom) / 2 - vmid);
-        if (score > bestScore || offset < bestOffset) {
-          best = el;
-          bestScore = score;
-          bestOffset = offset;
-        }
-      }
-
-      if (best === lit) return;
-      if (lit) lit.classList.remove("is-lit");
-      if (best) best.classList.add("is-lit");
-      lit = best;
-    };
-
-    const queue = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    };
-
-    const clear = () => {
-      if (lit) lit.classList.remove("is-lit");
-      lit = null;
-    };
-
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
-    canHover.addEventListener("change", (e) => (e.matches ? clear() : queue()));
-    queue();
-  })();
+    rows.forEach((row, k) => {
+      row.addEventListener("mouseenter", () => activate(k));
+      row.addEventListener("focusin", () => activate(k));
+    });
+    list.addEventListener("mouseleave", rest);
+    list.addEventListener("focusout", (e) => {
+      if (!list.contains(e.relatedTarget)) rest();
+    });
+  });
 
   /* ---------- Contact form -> mailto ---------- */
   const chaiSwitch = document.querySelector("#chai-switch");

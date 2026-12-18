@@ -47,7 +47,7 @@ function showLoader() {
     '<div style="display:flex;align-items:center;gap:11px;">'
     + '<span style="width:7px;height:7px;border-radius:50%;background:#E85F2A;'
       + 'animation:koliPulse 1.4s ease-in-out infinite;"></span>'
-    + '<span style="font-family:\'Space Grotesk\',system-ui,sans-serif;font-size:.7rem;'
+    + '<span style="font-family:\'Albert Sans\',system-ui,sans-serif;font-size:.7rem;'
       + 'letter-spacing:.3em;text-transform:uppercase;color:rgba(242,240,236,.6);">'
       + 'Loading the artwork</span>'
     + '</div>';
@@ -130,7 +130,7 @@ function isFreshArrival() {
 // artwork. No buttons: it fades itself out after a few seconds, or as soon as
 // the visitor starts scrolling.
 function showDesktopIntro() {
-  const BODY = "font-family:'Space Grotesk',system-ui,sans-serif;";
+  const BODY = "font-family:'Albert Sans',system-ui,sans-serif;";
 
   introEl = document.createElement("div");
   introEl.style.cssText =
@@ -140,7 +140,7 @@ function showDesktopIntro() {
     "opacity:0;transition:opacity .55s ease;pointer-events:none;";
   introEl.innerHTML =
     '<div style="width:min(440px,90vw);text-align:center;">'
-    + '<h2 style="font-family:\'Syne\',system-ui,sans-serif;font-weight:700;font-size:1.6rem;'
+    + '<h2 style="font-family:\'Albert Sans\',system-ui,sans-serif;font-weight:600;font-size:1.6rem;'
       + 'color:#F2F0EC;margin:0 0 12px;letter-spacing:-.01em;">They’re watching you 👀</h2>'
     + '<p style="' + BODY + 'font-weight:400;font-size:.98rem;line-height:1.6;'
       + 'color:#F2F0EC;margin:0;">Move your cursor around and the eyes will follow you. '
@@ -167,7 +167,7 @@ function showDesktopIntro() {
 // people an explicit thing to tap. Presented as a centred overlay that blurs the
 // hero behind it, so tilting happens before they scroll on.
 function showTiltGate() {
-  const BODY = "font-family:'Space Grotesk',system-ui,sans-serif;";
+  const BODY = "font-family:'Albert Sans',system-ui,sans-serif;";
 
   tiltGate = document.createElement("div");
   tiltGate.id = "tilt-gate";
@@ -178,7 +178,7 @@ function showTiltGate() {
 
   tiltGate.innerHTML =
     '<div id="tg-card" style="width:min(360px,90vw);text-align:center;">'
-    + '<h2 style="font-family:\'Syne\',system-ui,sans-serif;font-weight:700;font-size:1.5rem;'
+    + '<h2 style="font-family:\'Albert Sans\',system-ui,sans-serif;font-weight:600;font-size:1.5rem;'
       + 'color:#F2F0EC;margin:0 0 12px;letter-spacing:-.01em;">They’re watching you 👀</h2>'
     + '<p style="' + BODY + 'font-weight:400;font-size:.95rem;line-height:1.6;'
       + 'color:#F2F0EC;margin:0 0 14px;">Give your phone a little tilt and the eyes will follow you '
@@ -220,14 +220,14 @@ function setTiltState(state) {
     // iOS won't re-prompt once denied (or if the OS switch is off) — explain how to fix.
     const card = tiltGate.querySelector("#tg-card");
     card.innerHTML =
-      '<h2 style="font-family:\'Syne\',system-ui,sans-serif;font-weight:700;font-size:1.35rem;'
+      '<h2 style="font-family:\'Albert Sans\',system-ui,sans-serif;font-weight:600;font-size:1.35rem;'
         + 'color:#F2F0EC;margin:0 0 12px;">Motion access is blocked</h2>'
-      + '<p style="font-family:\'Space Grotesk\',system-ui,sans-serif;font-weight:300;font-size:.9rem;'
+      + '<p style="font-family:\'Albert Sans\',system-ui,sans-serif;font-weight:300;font-size:.9rem;'
         + 'line-height:1.6;color:rgba(242,240,236,.72);margin:0 0 22px;">Turn on '
         + '<b style="color:#F2F0EC;font-weight:500;">Settings → Safari → Motion &amp; '
         + 'Orientation Access</b>, then reload this page.</p>'
       + '<button id="tg-skip2" style="appearance:none;border:none;cursor:pointer;width:100%;'
-        + 'background:#E85F2A;color:#fff;font-family:\'Space Grotesk\',system-ui,sans-serif;'
+        + 'background:#E85F2A;color:#fff;font-family:\'Albert Sans\',system-ui,sans-serif;'
         + 'font-weight:500;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;'
         + 'padding:1em 1.6em;border-radius:999px;">Continue to site</button>';
     card.querySelector("#tg-skip2").addEventListener("click", closeTiltGate);

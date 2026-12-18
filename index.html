@@ -40,7 +40,7 @@
       var fonts = document.createElement("link");
       fonts.id = "portfolio-fonts";
       fonts.rel = "stylesheet";
-      fonts.href = "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Space+Grotesk:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap";
+      fonts.href = "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Albert+Sans:wght@300;400;500;600;700&display=swap";
       document.head.appendChild(fonts);
     };
     try {
@@ -50,7 +50,7 @@
     } catch (e) {}
     if (!document.documentElement.classList.contains("agent-view")) window.koliLoadFonts();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=44" />
 </head>
 <body>
 
@@ -60,7 +60,6 @@
       <a href="#work">Work</a>
       <a href="#play">Play</a>
       <a href="#read">Read</a>
-      <a href="#about">About</a>
       <a href="#contact">Tea?</a>
     </nav>
   </header>
@@ -78,50 +77,168 @@
       </div>
       <button class="view-toggle entry-view-toggle" type="button" data-view-toggle aria-pressed="false">Read in agent view <span aria-hidden="true">↗</span></button>
       <div class="hero-hint"><span class="dot"></span> <span class="hint-txt" id="hero-hint-txt">move your cursor around</span></div>
+
+      <!-- =================== INTRO · positioning (pinned inside the hero) =================== -->
+      <section class="hero-intro" id="intro" data-screen-label="Intro">
+        <figure class="intro-window" data-s="1.00" data-d="0.32" data-fx="window">
+          <div class="iw-bar" aria-hidden="true">
+            <span class="iw-tools">
+              <svg viewBox="0 0 16 16"><path d="M4 2.5l8 5.2-3.6.8-1.8 3.4z"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M5.5 2v12M10.5 2v12M2 5.5h12M2 10.5h12"/></svg>
+              <svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M3.5 3.5h9M8 3.5v9"/></svg>
+            </span>
+            <span class="iw-file"><span>Drafts / </span>say hi!</span>
+            <span class="iw-share"><i>K</i>Share</span>
+          </div>
+          <div class="iw-view">
+            <span class="iw-label" aria-hidden="true">Koli</span>
+            <div class="iw-photo" data-s="1.28" data-d="0.32" data-fx="load"><img data-src="assets/portrait-hero.webp" alt="Portrait of Koli" /></div>
+          </div>
+        </figure>
+
+        <div class="intro-copy">
+          <p class="intro-eyebrow" data-s="1.70"><span class="ln"></span> Designer &amp; business consultant</p>
+          <h2 class="intro-head" data-s="1.78">I design solutions to <span class="script">complex</span> problems.</h2>
+          <p class="intro-text" data-s="1.90">I help businesses get organized, plan smarter and hand off the rest. <strong>Beautifully.</strong></p>
+          <ul class="intro-boxes" aria-label="What changes when we work together">
+            <li data-s="2.15">
+              <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r=".9" class="ib-fill"/></svg>
+              <b>Beautiful by design</b>
+              <span>Unique, considered work that looks as good as it works</span>
+            </li>
+            <li data-s="2.22">
+              <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+              <b>Everything organized</b>
+              <span>Systems that keep everything in its place</span>
+            </li>
+            <li data-s="2.29">
+              <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" class="ib-fill"/></svg>
+              <b>A clear strategy</b>
+              <span>A realistic plan for what&rsquo;s next</span>
+            </li>
+            <li data-s="2.36">
+              <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+              <b>More headspace</b>
+              <span>The stuff you&rsquo;d rather not handle, handled</span>
+            </li>
+            <li data-s="2.43">
+              <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg>
+              <b>Work that flows</b>
+              <span>Days that run smoother, with fewer bottlenecks</span>
+            </li>
+            <li data-s="2.50">
+              <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.2c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2.1 2.7.9 2.7 2.1-1.2 2.1-2.7 2.1c-1.2 0-2.2-.5-2.7-1.4M12 6.3v1.5M12 16.2v1.5"/></svg>
+              <b>Healthier margins</b>
+              <span>Lower costs and less waste, so your business keeps more of what it earns</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="intro-cta-wrap"><a class="intro-cta intro-cta-ghost" href="#work" data-s="1.98">See selected work</a><a class="intro-cta" href="#contact" data-s="2.02">Let&rsquo;s talk business <span aria-hidden="true">&rarr;</span></a></div>
+      </section>
+
+      <!-- =================== PATH · horizontal resume timeline (pinned inside the hero) =================== -->
+      <section class="hscroll hero-path" id="path" data-screen-label="Path" data-from="3.45" data-to="6.05">
+        <div class="hscroll-pin">
+          <div class="hs-topbar">
+            <span class="hs-cue">keep scrolling <span class="hs-cue-arr">&rarr;</span></span>
+          </div>
+
+          <div class="hs-horizon" aria-hidden="true"></div>
+
+          <div class="hscroll-track" id="hscroll-track">
+            <article class="hs-stop" data-side="up">
+              <span class="hs-dot"></span>
+              <div class="hs-year"><span class="y">'22</span><span class="t">&rsquo;26</span></div>
+              <div class="hs-card">
+                <h3 class="hs-role">Senior UX Designer</h3>
+                <div class="hs-org">Deloitte &middot; Toronto, CA</div>
+                <div class="hs-dates">September 2022 &mdash; April 2026</div>
+                <ul class="hs-detail">
+                  <li>Secured <b>2 major client wins</b> in 2025 through compelling UX strategy and sales collateral:
+                    <ul class="hs-sub">
+                      <li><b>NLHS</b> (Newfoundland &amp; Labrador Health Services) &mdash; helped win a $100,000 engagement through tailored solution storytelling</li>
+                      <li><b>New Zealand Health</b> &mdash; contributed to a substantial engagement, strengthening Deloitte&rsquo;s global health presence</li>
+                    </ul>
+                  </li>
+                  <li>Designed the end-to-end user flows and UX improvements for Deloitte&rsquo;s own Inventory &amp; Supply Management product asset, now used by public health inventory systems across Canadian provinces</li>
+                  <li>Created and standardized the design system for Health Connect, a Salesforce-based public health platform spanning provincial cancer-screening campaigns, result tracking, database management, and appointment booking</li>
+                  <li>Introduced AI-assisted workflows to accelerate prototyping and design iteration, reducing concept-to-feedback cycles</li>
+                  <li>Led delivery management and invoicing for large health-sector clients including NLHS and New Brunswick Health Services, ensuring seamless execution and financial accuracy</li>
+                  <li>Partnered with cross-functional teams &mdash; consultants, engineers, and leadership &mdash; to align business needs with user-centered design and reduce complexity for end users</li>
+                  <li>Built executive decks and enablement collateral for client pitches, influencing deal closures and positioning Deloitte&rsquo;s digital health products competitively</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="hs-stop" data-side="down">
+              <span class="hs-dot"></span>
+              <div class="hs-year"><span class="y">'21</span><span class="t">&rsquo;24</span></div>
+              <div class="hs-card">
+                <h3 class="hs-role">Sessional Instructor &amp; Research Assistant</h3>
+                <div class="hs-org">OCAD University &middot; Toronto, CA</div>
+                <div class="hs-dates">October 2021 &mdash; December 2024</div>
+                <ul class="hs-detail">
+                  <li>Taught undergraduate courses in UX and interaction design</li>
+                  <li>Mentored students in design thinking, fostering creativity and innovation in their projects</li>
+                  <li>Developed a curriculum emphasizing inclusive design principles, player-engagement strategies, and the intersection of storytelling and gameplay</li>
+                  <li>Guided students to create user-centered game experiences that prioritize accessibility, diversity, and player agency</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="hs-stop" data-side="up">
+              <span class="hs-dot"></span>
+              <div class="hs-year"><span class="y">'20</span><span class="t">&rsquo;22</span></div>
+              <div class="hs-card">
+                <h3 class="hs-role">M.Des, Digital Futures</h3>
+                <div class="hs-org">OCAD University, Toronto &middot; 4.5 GPA</div>
+                <ul class="hs-detail">
+                  <li>Thesis &ldquo;Phad&rdquo;: storytelling through AR using South Asian craft traditions</li>
+                  <li>Focus on narrative interfaces, interaction, and emerging tech</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="hs-stop" data-side="down">
+              <span class="hs-dot"></span>
+              <div class="hs-year"><span class="y">'18</span><span class="t">&rsquo;20</span></div>
+              <div class="hs-card">
+                <h3 class="hs-role">UX Designer</h3>
+                <div class="hs-org">Talentica Software &middot; Pune, IN</div>
+                <div class="hs-dates">December 2018 &mdash; December 2020</div>
+                <ul class="hs-detail">
+                  <li>Designed enterprise-level platforms across industries including fintech and fashion, transforming complex workflows into intuitive, user-friendly interfaces</li>
+                  <li>Redesigned and maintained design systems for web, iOS, and Android, ensuring consistency and scalability</li>
+                  <li>Partnered with cross-functional teams to align design solutions with technical constraints while delivering superior user experiences</li>
+                  <li>Led workshops and user interviews, leveraging data-driven insights to optimize product performance</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="hs-stop" data-side="up">
+              <span class="hs-dot"></span>
+              <div class="hs-year"><span class="y">'14</span><span class="t">&rsquo;19</span></div>
+              <div class="hs-card">
+                <h3 class="hs-role">B.Des, Graphic Design</h3>
+                <div class="hs-org">NID, Ahmedabad &middot; 3.7 GPA</div>
+                <ul class="hs-detail">
+                  <li>Foundation in graphic design, type, and visual storytelling</li>
+                  <li>Where the craft habit started</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="hs-foot">
+            <span class="hs-idx" id="hs-idx">01</span>
+            <span class="hs-progress"><span class="hs-progress-fill" id="hs-progress"></span></span>
+            <span class="hs-total">05</span>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
-
-  <!-- =================== INTRO · positioning =================== -->
-  <section class="sec intro-sec" id="intro" data-screen-label="Intro">
-    <p class="intro-eyebrow"><span class="ln"></span> Service designer · Product designer · Business consultant</p>
-
-    <div class="intro-grid">
-      <h2 class="intro-head">I design solutions to <span class="script">complex</span> problems.</h2>
-
-      <div class="intro-side">
-        <p class="intro-text">I help businesses get organized, plan smarter and hand off what they&rsquo;d rather not handle.</p>
-
-        <a class="intro-cta" href="#contact">Let&rsquo;s talk about your business <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-
-    <ul class="intro-boxes" aria-label="What changes when we work together">
-      <li>
-        <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
-        <b>Everything organized</b>
-        <span>Systems that keep everything in its place</span>
-      </li>
-      <li>
-        <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" class="ib-fill"/></svg>
-        <b>A clear strategy</b>
-        <span>A realistic plan for what&rsquo;s next</span>
-      </li>
-      <li>
-        <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
-        <b>More headspace</b>
-        <span>The stuff you&rsquo;d rather not handle, handled</span>
-      </li>
-      <li>
-        <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg>
-        <b>Work that flows</b>
-        <span>Days that run smoother, with fewer bottlenecks</span>
-      </li>
-      <li>
-        <svg class="ib-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.2c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2.1 2.7.9 2.7 2.1-1.2 2.1-2.7 2.1c-1.2 0-2.2-.5-2.7-1.4M12 6.3v1.5M12 16.2v1.5"/></svg>
-        <b>Healthier margins</b>
-        <span>Lower costs and less waste, so your business keeps more of what it earns</span>
-      </li>
-    </ul>
   </section>
 
   <!-- =================== WORK =================== -->
@@ -133,50 +250,84 @@
     </div>
     <div class="sec-num"><span class="ln"></span> 01 · Selected work · 2019–now</div>
 
-    <div class="work-list">
-      <article class="work-item" data-href="projects/HealthConnect/index.html">
-        <div class="wi-text">
-          <span class="idx">01</span>
-          <h3>Health Connect</h3>
-          <p>A large-scale healthcare platform supporting provincial programs across Canada, from vaccine management to cancer screening and patient scheduling.</p>
-          <div class="tagline-meta">Healthcare platform · Product design</div>
-          <a class="agent-project-link" href="/agent/health-connect.txt">Read agent project notes ↗</a>
+    <div class="work-wrap">
+      <div class="work-list">
+        <article class="work-item" data-name="Health Connect">
+          <span class="wi-num">01</span>
+          <div class="wi-body">
+            <h3 class="wi-title"><a class="wi-link" href="projects/HealthConnect/index.html" target="_blank" rel="noopener">Designing public health systems in Canada</a></h3>
+            <p class="wi-meta"><span class="wi-co">Deloitte</span><span>Health Connect</span></p>
+            <a class="agent-project-link" href="/agent/health-connect.txt">Read agent project notes ↗</a>
+          </div>
+          <span class="wi-go" aria-hidden="true">&#8599;</span>
+        </article>
+        <article class="work-item" data-name="LifeLabs My-Care Compass">
+          <span class="wi-num">02</span>
+          <div class="wi-body">
+            <h3 class="wi-title"><a class="wi-link" href="projects/LifeLabsMyCareCompass/MyCareCompass.html" target="_blank" rel="noopener">Designing patient portals and booking systems</a></h3>
+            <p class="wi-meta"><span class="wi-co">Deloitte</span><span>LifeLabs My&#8209;Care Compass</span></p>
+            <a class="agent-project-link" href="/agent/lifelabs-mycarecompass.txt">Read agent project notes ↗</a>
+          </div>
+          <span class="wi-go" aria-hidden="true">&#8599;</span>
+        </article>
+        <article class="work-item" data-name="OCADU Library">
+          <span class="wi-num">03</span>
+          <div class="wi-body">
+            <h3 class="wi-title"><a class="wi-link" href="projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html" target="_blank" rel="noopener">Designing an accessible online library system</a></h3>
+            <p class="wi-meta"><span class="wi-co">OCAD University</span><span>Library redesign</span></p>
+            <a class="agent-project-link" href="/agent/ocad-u-library.txt">Read agent project notes ↗</a>
+          </div>
+          <span class="wi-go" aria-hidden="true">&#8599;</span>
+        </article>
+        <article class="work-item" data-name="Regology">
+          <span class="wi-num">04</span>
+          <div class="wi-body">
+            <h3 class="wi-title"><a class="wi-link" href="projects/Regology.html" target="_blank" rel="noopener">Designing an AI-powered regulatory compliance tool</a></h3>
+            <p class="wi-meta"><span class="wi-co">Talentica Software</span><span>Regology</span></p>
+            <a class="agent-project-link" href="/agent/regology.txt">Read agent project notes ↗</a>
+          </div>
+          <span class="wi-go" aria-hidden="true">&#8599;</span>
+        </article>
+      </div>
+      <div class="work-preview" aria-hidden="true">
+        <div class="wp-window">
+          <div class="wp-bar">
+            <span class="wp-tools">
+              <svg viewBox="0 0 16 16"><path d="M4 2.5l8 5.2-3.6.8-1.8 3.4z"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M5.5 2v12M10.5 2v12M2 5.5h12M2 10.5h12"/></svg>
+              <svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M3.5 3.5h9M8 3.5v9"/></svg>
+            </span>
+            <span class="wp-file"><span>Work / </span><b>Health Connect</b></span>
+            <span class="wp-count"><b>01</b> / 04</span>
+          </div>
+          <div class="wp-frame">
+            <img class="on" src="assets/preview-health-connect.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+            <img src="assets/preview-lifelabs.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+            <img src="assets/preview-ocadu.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+            <img src="assets/preview-regology.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+          </div>
         </div>
-        <a class="wi-media" href="projects/HealthConnect/index.html" target="_blank" rel="noopener"><image-slot id="w-health" shape="rect" data-src="assets/HealthConnect_Cover.png" placeholder="Health Connect, drop cover"></image-slot></a>
-      </article>
-
-      <article class="work-item rev" data-href="projects/LifeLabsMyCareCompass/MyCareCompass.html">
-        <div class="wi-text">
-          <span class="idx">02</span>
-          <h3>LifeLabs My-Care Compass</h3>
-          <p>Designed the platform to take ownership of and view your health records through the LifeLabs digital experience.</p>
-          <div class="tagline-meta">Health records · End-to-end</div>
-          <a class="agent-project-link" href="/agent/lifelabs-mycarecompass.txt">Read agent project notes ↗</a>
+        <div class="wp-details">
+          <p class="wd-hint"><span>&larr;</span> Hover a project to preview</p>
+          <div class="wd-item">
+            <p class="wd-sum">Deloitte&rsquo;s public health platform for cancer screening, appointment booking and medical supply.</p>
+            <dl class="wd-spec"><div><dt>Role</dt><dd>Product designer &amp; PM</dd></div><div><dt>Scope</dt><dd>Design system, end-to-end flows</dd></div></dl>
+          </div>
+          <div class="wd-item">
+            <p class="wd-sum">A patient portal that puts test results, booking and visits in one place.</p>
+            <dl class="wd-spec"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Scope</dt><dd>Research to visual design</dd></div></dl>
+          </div>
+          <div class="wd-item">
+            <p class="wd-sum">A research-led redesign of OCAD University&rsquo;s library website.</p>
+            <dl class="wd-spec"><div><dt>Role</dt><dd>UX researcher &amp; designer</dd></div><div><dt>Scope</dt><dd>Diary study, accessibility, prototypes</dd></div></dl>
+          </div>
+          <div class="wd-item">
+            <p class="wd-sum">Compliance software that narrows thousands of regulations to the ones that apply.</p>
+            <dl class="wd-spec"><div><dt>Role</dt><dd>Lead UX designer</dd></div><div><dt>Scope</dt><dd>Research, design system, hand-off</dd></div></dl>
+          </div>
         </div>
-        <a class="wi-media" href="projects/LifeLabsMyCareCompass/MyCareCompass.html" target="_blank" rel="noopener"><image-slot id="w-lifelabs" shape="rect" data-src="assets/Lifelabs_Cover.png" placeholder="LifeLabs, drop cover"></image-slot></a>
-      </article>
-
-      <article class="work-item" data-href="projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html">
-        <div class="wi-text">
-          <span class="idx">03</span>
-          <h3>OCADU Library</h3>
-          <p>Redesigned OCAD University's online library to improve accessibility, navigation, and discoverability for students and researchers.</p>
-          <div class="tagline-meta">Library · Accessibility</div>
-          <a class="agent-project-link" href="/agent/ocad-u-library.txt">Read agent project notes ↗</a>
-        </div>
-        <a class="wi-media" href="projects/OCADU%20Library/OCAD%20U%20Library%20Redesign.html" target="_blank" rel="noopener"><image-slot id="w-ocadu" shape="rect" data-src="assets/ocadu-cover.png" placeholder="OCADU Library, drop cover"></image-slot></a>
-      </article>
-
-      <article class="work-item rev" data-href="projects/Regology.html">
-        <div class="wi-text">
-          <span class="idx">04</span>
-          <h3>Regology</h3>
-          <p>Worked on regulatory compliance software for global financial systems, designing tools that simplify complex policy and reporting workflows.</p>
-          <div class="tagline-meta">Reg-tech · Finance</div>
-          <a class="agent-project-link" href="/agent/regology.txt">Read agent project notes ↗</a>
-        </div>
-        <a class="wi-media" href="projects/Regology.html" target="_blank" rel="noopener"><image-slot id="w-regology" shape="rect" data-src="assets/regology-cover.png" placeholder="Regology, drop cover"></image-slot></a>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -189,38 +340,58 @@
     </div>
     <div class="sec-num"><span class="ln"></span> 02 · Side quests · experiments</div>
 
-    <div class="play-scatter">
-      <article class="pfloat f1" data-speed="0.05" data-rot="0" data-tilt="0" style="--ar:4/5" data-href="projects/Bastu/index.html"><div class="pf-inner">
-        <div class="pf-media"><img data-src="assets/bastu-cover.png" alt="Bastu" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="bastu-img" /></div>
-        <div class="pf-cap">
-          <span class="k">Augmented reality</span><h3>Bastu</h3>
-          <p>An interactive documentary exploring domestic memory of my grandmother's home.</p>
+    <div class="work-wrap play-wrap">
+      <div class="work-list play-list">
+      <article class="work-item play-item" data-name="Bastu">
+        <span class="wi-num">01</span>
+        <div class="wi-body">
+          <h3 class="wi-title"><a class="wi-link" href="projects/Bastu/index.html" target="_blank" rel="noopener">Wandering through my grandmother&rsquo;s house</a></h3>
+          <p class="wi-meta"><span class="wi-co">Interactive documentary</span><span>Bastu</span></p>
           <a class="agent-project-link" href="/agent/bastu.txt">Read agent project notes ↗</a>
         </div>
-      </div></article>
-
-      <article class="pfloat f2" data-speed="0.13" data-rot="3" data-tilt="-15" style="--ar:4/5" data-href="projects/VirusVsVaccines/index.html"><div class="pf-inner">
-        <div class="pf-media"><img data-src="assets/virus-vs-vaccines-cover.png" alt="Virus vs Vaccines" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="virus-img" /></div>
-        <div class="pf-cap">
-          <span class="k">Multiplayer game</span><h3>Virus vs Vaccines</h3>
-          <p>Built during early COVID vaccine trials, with urgency, competition, collective action.</p>
+        <span class="pl-thumb" aria-hidden="true"><img data-src="assets/play-bastu.webp" alt="" width="560" height="700" /></span>
+        <span class="wi-go" aria-hidden="true">&#8599;</span>
+      </article>
+      <article class="work-item play-item" data-name="Virus vs Vaccines">
+        <span class="wi-num">02</span>
+        <div class="wi-body">
+          <h3 class="wi-title"><a class="wi-link" href="projects/VirusVsVaccines/index.html" target="_blank" rel="noopener">A four-player race to fill the vaccine first</a></h3>
+          <p class="wi-meta"><span class="wi-co">Multiplayer game</span><span>Virus vs Vaccines</span></p>
           <a class="agent-project-link" href="/agent/virus-vs-vaccines.txt">Read agent project notes ↗</a>
         </div>
-      </div></article>
-
-      <article class="pfloat f3" data-speed="0.14" data-rot="2" data-tilt="13" style="--ar:4/5"><div class="pf-inner">
-        <div class="pf-media">
-          <span class="tag-cooking"><span class="steam"></span> currently cooking</span>
-          <img data-src="assets/petal-note-cover.jpg" alt="Petal Note" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s cubic-bezier(.2,.7,.2,1);" class="petal-img" />
-        </div>
-        <div class="pf-cap">
-          <span class="k">Work in progress</span><h3>Petal Note</h3>
-          <p>A digital flower garden, pick flowers, build a bouquet, send it with a handwritten note.</p>
+        <span class="pl-thumb" aria-hidden="true"><img data-src="assets/play-virus.webp" alt="" width="560" height="700" /></span>
+        <span class="wi-go" aria-hidden="true">&#8599;</span>
+      </article>
+      <article class="work-item play-item is-soon" data-name="Petal Note">
+        <span class="wi-num">03</span>
+        <div class="wi-body">
+          <h3 class="wi-title">A flower garden for sending handwritten notes</h3>
+          <p class="wi-meta"><span class="wi-co pl-cooking"><span class="steam"></span>Currently cooking</span><span>Petal Note</span></p>
           <a class="agent-project-link" href="/agent/petal-note.txt">Read agent project notes ↗</a>
         </div>
-      </div></article>
-
-
+        <span class="pl-thumb" aria-hidden="true"><img data-src="assets/play-petal.webp" alt="" width="560" height="700" /></span>
+        <span class="wi-go pl-soon" aria-hidden="true">Soon</span>
+      </article>
+      </div>
+      <div class="work-preview play-preview" aria-hidden="true">
+        <div class="pc-card">
+          <div class="wp-frame">
+            <img class="on" data-src="assets/preview-bastu.webp" alt="" width="960" height="720" />
+            <img data-src="assets/preview-virus.webp" alt="" width="960" height="720" />
+            <img data-src="assets/preview-petal.webp" alt="" width="960" height="720" />
+          </div>
+          <div class="pc-cap"><span class="wp-file"><b>Bastu</b></span><span class="wp-count"><b>01</b> / 03</span></div>
+        </div>
+        <div class="wp-details">
+          <p class="wd-hint"><span>&larr;</span> Hover a project to preview</p>
+          <div class="wd-item"><p class="wd-sum">An interactive documentary that rebuilds my grandmother&rsquo;s house in Kolkata, with a cat as your guide.</p>
+            <div class="wd-tags"><span class="wd-k">Built with</span><span class="wd-pill">p5.js</span><span class="wd-pill">p5.sound</span></div></div>
+          <div class="wd-item"><p class="wd-sum">Click to fill your syringe, but every click spawns more viruses. First to finish wins.</p>
+            <div class="wd-tags"><span class="wd-k">Built with</span><span class="wd-pill">p5.js</span><span class="wd-pill">PubNub</span></div></div>
+          <div class="wd-item"><p class="wd-sum">Pick flowers, build a bouquet and send it with a handwritten note.</p>
+            <div class="wd-tags"><span class="wd-k">Status</span><span class="wd-pill">In progress</span></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -250,134 +421,11 @@
     </div>
   </section>
 
-  <!-- =================== ABOUT =================== -->
-  <section class="sec about-sec" id="about" data-screen-label="About">
+  <!-- =================== HELLO · scrolling banner =================== -->
+  <section class="sec about-sec hello-sec" aria-hidden="true">
     <div class="pstrip" data-speed="0.12">
       <div class="track">
         <span>Hello</span><span class="o">Hello</span><span>Hello</span><span class="o">Hello</span><span>Hello</span><span class="o">Hello</span>
-      </div>
-    </div>
-    <div class="sec-num"><span class="ln"></span> 04 · About · the person behind it</div>
-
-    <div class="about-grid">
-      <div class="about-lead">
-        <h2 class="about-head">I am a designer who gets too <span class="script">curious</span>.</h2>
-        <div class="about-body">
-          <p>Product designer and digital technologist, 8+ years across design, strategy, and consulting.</p>
-          <p>I design and build agentic experiences end to end, close to the code, with AI in the workflow.</p>
-        </div>
-        <div class="about-fluent">
-          <span class="k">Fluent in</span>
-          <p>English &amp; Bengali, a little Hindi, Figma with my eyes closed, and just enough HTML.</p>
-        </div>
-      </div>
-
-      <aside class="about-side">
-      </aside>
-    </div>
-    <div class="about-portrait"><img data-src="assets/portrait.png" alt="Koli holding a cup of chai" /></div>
-
-  </section>
-
-  <!-- =================== PATH · horizontal scroll timeline =================== -->
-  <section class="hscroll" id="path" data-screen-label="Path">
-    <div class="hscroll-pin">
-      <div class="hs-art" aria-hidden="true"></div>
-
-      <div class="hs-topbar">
-        <span class="hs-cue">keep scrolling <span class="hs-cue-arr">&rarr;</span></span>
-      </div>
-
-      <div class="hs-horizon" aria-hidden="true"></div>
-
-      <div class="hscroll-track" id="hscroll-track">
-        <article class="hs-stop" data-side="up">
-          <span class="hs-dot"></span>
-          <div class="hs-year"><span class="y">'22</span><span class="t">&rsquo;26</span></div>
-          <div class="hs-card">
-            <h3 class="hs-role">Senior UX Designer</h3>
-            <div class="hs-org">Deloitte &middot; Toronto, CA</div>
-            <div class="hs-dates">September 2022 &mdash; April 2026</div>
-            <ul class="hs-detail">
-              <li>Secured <b>2 major client wins</b> in 2025 through compelling UX strategy and sales collateral:
-                <ul class="hs-sub">
-                  <li><b>NLHS</b> (Newfoundland &amp; Labrador Health Services) &mdash; helped win a $100,000 engagement through tailored solution storytelling</li>
-                  <li><b>New Zealand Health</b> &mdash; contributed to a substantial engagement, strengthening Deloitte&rsquo;s global health presence</li>
-                </ul>
-              </li>
-              <li>Designed the end-to-end user flows and UX improvements for Deloitte&rsquo;s own Inventory &amp; Supply Management product asset, now used by public health inventory systems across Canadian provinces</li>
-              <li>Created and standardized the design system for Health Connect, a Salesforce-based public health platform spanning provincial cancer-screening campaigns, result tracking, database management, and appointment booking</li>
-              <li>Introduced AI-assisted workflows to accelerate prototyping and design iteration, reducing concept-to-feedback cycles</li>
-              <li>Led delivery management and invoicing for large health-sector clients including NLHS and New Brunswick Health Services, ensuring seamless execution and financial accuracy</li>
-              <li>Partnered with cross-functional teams &mdash; consultants, engineers, and leadership &mdash; to align business needs with user-centered design and reduce complexity for end users</li>
-              <li>Built executive decks and enablement collateral for client pitches, influencing deal closures and positioning Deloitte&rsquo;s digital health products competitively</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="hs-stop" data-side="down">
-          <span class="hs-dot"></span>
-          <div class="hs-year"><span class="y">'21</span><span class="t">&rsquo;24</span></div>
-          <div class="hs-card">
-            <h3 class="hs-role">Sessional Instructor &amp; Research Assistant</h3>
-            <div class="hs-org">OCAD University &middot; Toronto, CA</div>
-            <div class="hs-dates">October 2021 &mdash; December 2024</div>
-            <ul class="hs-detail">
-              <li>Taught undergraduate courses in UX and interaction design</li>
-              <li>Mentored students in design thinking, fostering creativity and innovation in their projects</li>
-              <li>Developed a curriculum emphasizing inclusive design principles, player-engagement strategies, and the intersection of storytelling and gameplay</li>
-              <li>Guided students to create user-centered game experiences that prioritize accessibility, diversity, and player agency</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="hs-stop" data-side="up">
-          <span class="hs-dot"></span>
-          <div class="hs-year"><span class="y">'20</span><span class="t">&rsquo;22</span></div>
-          <div class="hs-card">
-            <h3 class="hs-role">M.Des, Digital Futures</h3>
-            <div class="hs-org">OCAD University, Toronto &middot; 4.5 GPA</div>
-            <ul class="hs-detail">
-              <li>Thesis &ldquo;Phad&rdquo;: storytelling through AR using South Asian craft traditions</li>
-              <li>Focus on narrative interfaces, interaction, and emerging tech</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="hs-stop" data-side="down">
-          <span class="hs-dot"></span>
-          <div class="hs-year"><span class="y">'18</span><span class="t">&rsquo;20</span></div>
-          <div class="hs-card">
-            <h3 class="hs-role">UX Designer</h3>
-            <div class="hs-org">Talentica Software &middot; Pune, IN</div>
-            <div class="hs-dates">December 2018 &mdash; December 2020</div>
-            <ul class="hs-detail">
-              <li>Designed enterprise-level platforms across industries including fintech and fashion, transforming complex workflows into intuitive, user-friendly interfaces</li>
-              <li>Redesigned and maintained design systems for web, iOS, and Android, ensuring consistency and scalability</li>
-              <li>Partnered with cross-functional teams to align design solutions with technical constraints while delivering superior user experiences</li>
-              <li>Led workshops and user interviews, leveraging data-driven insights to optimize product performance</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="hs-stop" data-side="up">
-          <span class="hs-dot"></span>
-          <div class="hs-year"><span class="y">'14</span><span class="t">&rsquo;19</span></div>
-          <div class="hs-card">
-            <h3 class="hs-role">B.Des, Graphic Design</h3>
-            <div class="hs-org">NID, Ahmedabad &middot; 3.7 GPA</div>
-            <ul class="hs-detail">
-              <li>Foundation in graphic design, type, and visual storytelling</li>
-              <li>Where the craft habit started</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <div class="hs-foot">
-        <span class="hs-idx" id="hs-idx">01</span>
-        <span class="hs-progress"><span class="hs-progress-fill" id="hs-progress"></span></span>
-        <span class="hs-total">05</span>
       </div>
     </div>
   </section>
@@ -508,7 +556,7 @@
         document.getElementById("hero-grey").src = document.getElementById("hero-grey").dataset.src;
         document.getElementById("hero-colour").src = document.getElementById("hero-colour").dataset.src;
         var sketch = document.createElement("script");
-        sketch.src = "assets/hero-sketch.js?v=10";
+        sketch.src = "assets/hero-sketch.js?v=12";
         sketch.onload = function () {
           var p5 = document.createElement("script");
           p5.src = "assets/p5.js";
@@ -547,7 +595,7 @@
     })();
   </script>
   <script src="image-slot.js"></script>
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=15"></script>
   <script>
     (function(){
       var link    = document.querySelector('.cal-link');
