@@ -368,26 +368,29 @@
   if (chaiSwitch && chaiTrack) {
     chaiSwitch.addEventListener("pointerenter", () => document.documentElement.classList.add("chai-hover"));
     chaiSwitch.addEventListener("pointerleave", () => document.documentElement.classList.remove("chai-hover"));
+    // The switch flips this page between the human and agent views (the same
+    // thing the "Read in agent view" button does). Its href to /agent/ is only
+    // the fallback when scripts don't run.
     chaiTrack.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (typeof window.koliSetView !== "function") return;
       event.preventDefault();
-      chaiSwitch.classList.add("is-agent");
-      chaiTrack.classList.add("is-agent");
-      chaiSwitch.querySelector(".chai-label-human").classList.remove("is-active");
-      chaiSwitch.querySelector(".chai-label-agent").classList.add("is-active");
-      if (reduce) {
-        window.location.href = chaiTrack.href;
-        return;
-      }
-      chaiTimer = window.setTimeout(() => { window.location.href = chaiTrack.href; }, 550);
-    });
-
-    window.addEventListener("pageshow", () => {
       window.clearTimeout(chaiTimer);
-      chaiSwitch.classList.remove("is-agent");
-      chaiTrack.classList.remove("is-agent");
-      chaiSwitch.querySelector(".chai-label-human").classList.add("is-active");
-      chaiSwitch.querySelector(".chai-label-agent").classList.remove("is-active");
+      const agent = !document.documentElement.classList.contains("agent-view");
+      chaiSwitch.classList.toggle("is-agent", agent);
+      chaiTrack.classList.toggle("is-agent", agent);
+      chaiSwitch.querySelector(".chai-label-human").classList.toggle("is-active", !agent);
+      chaiSwitch.querySelector(".chai-label-agent").classList.toggle("is-active", agent);
+      const flip = () => {
+        window.koliSetView(agent);
+        // the page changes height between views: go to the top once it settles
+        const top = () => window.scrollTo({ top: 0, behavior: "instant" });
+        top();
+        requestAnimationFrame(() => requestAnimationFrame(top));
+        window.setTimeout(top, 300);
+      };
+      if (reduce) flip();
+      else chaiTimer = window.setTimeout(flip, 550);
     });
   }
 

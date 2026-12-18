@@ -50,7 +50,7 @@
     } catch (e) {}
     if (!document.documentElement.classList.contains("agent-view")) window.koliLoadFonts();
   </script>
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=48" />
 </head>
 <body>
 
@@ -583,8 +583,23 @@
           loadVisualImages();
           loadHeroArt();
         }
+        // keep the chai switch at the bottom of the page in step with the view
+        var sw = document.getElementById("chai-switch");
+        if (sw) {
+          sw.classList.toggle("is-agent", agent);
+          var tr = sw.querySelector(".chai-track");
+          if (tr) {
+            tr.classList.toggle("is-agent", agent);
+            tr.setAttribute("aria-pressed", String(agent));
+            tr.setAttribute("aria-label", agent ? "Switch to human view: full portfolio with artwork and interactions" : "Switch to agent view: simplified portfolio and project notes");
+          }
+          var hl = sw.querySelector(".chai-label-human"), al = sw.querySelector(".chai-label-agent");
+          if (hl) hl.classList.toggle("is-active", !agent);
+          if (al) al.classList.toggle("is-active", agent);
+        }
         window.dispatchEvent(new Event("scroll"));
       }
+      window.koliSetView = setView;
 
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
@@ -595,7 +610,7 @@
     })();
   </script>
   <script src="image-slot.js"></script>
-  <script src="main.js?v=15"></script>
+  <script src="main.js?v=18"></script>
   <script>
     (function(){
       var link    = document.querySelector('.cal-link');

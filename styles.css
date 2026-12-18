@@ -1493,3 +1493,57 @@ html:not(.agent-view) .hero-intro .intro-text strong{ color:#F2F0EC; }
 @media (max-width:860px) and (max-height:760px){
   html:not(.agent-view) .hero-intro{ --win-w:clamp(130px, calc((100svh - 340px) / 1.22), 64vw); padding-top:58px; }
 }
+
+/* =========================================================
+   AGENT VIEW · one readable column for the redesigned page
+   (hero intro, resume, Work/Play/Read lists and contact all
+   line up on the same 860px column, plain type, no decoration)
+   ========================================================= */
+html.agent-view .hero-name,
+html.agent-view .intro-copy,
+html.agent-view .intro-boxes,
+html.agent-view .intro-cta-wrap,
+html.agent-view .hscroll-track,
+html.agent-view .sec-num,
+html.agent-view .work-wrap,
+html.agent-view .work-list,
+html.agent-view .read-list,
+html.agent-view .read-subscribe,
+html.agent-view .contact-left,
+html.agent-view .contact-kettle{ max-width:860px; margin-left:auto; margin-right:auto; }
+html.agent-view .hero-intro{ padding:40px 0 0; }
+html.agent-view .intro-eyebrow{ color:#5f6368; font-size:.78rem; letter-spacing:.04em; text-transform:none; }
+html.agent-view .intro-eyebrow .ln{ display:none; }
+html.agent-view .intro-head{ margin-top:12px; color:#202124; font:650 clamp(1.8rem,4vw,2.5rem)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:-.02em; }
+html.agent-view .intro-head .script{ color:inherit; }
+html.agent-view .intro-text{ margin-top:12px; max-width:60ch; color:#4b5563; font:400 1.05rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .intro-text strong{ color:#202124; }
+html.agent-view .intro-window{ display:none; }
+html.agent-view .intro-boxes{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; margin-top:28px; }
+html.agent-view .intro-boxes::before{ display:none; }
+html.agent-view .intro-boxes li{ padding:14px 0; border:0; border-top:1px solid #e5e7eb; border-radius:0; background:none; box-shadow:none; gap:.2rem; }
+html.agent-view .ib-icon{ display:none; }
+html.agent-view .intro-boxes b{ color:#202124; font:600 1rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .intro-boxes span{ color:#4b5563; font:400 .95rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+html.agent-view .intro-cta-wrap{ display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:24px; }
+html.agent-view .intro-cta{ margin:0; padding:0; border:0; color:#1a5fb4; font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:0; text-transform:none; text-decoration:underline; }
+html.agent-view .hero-path{ margin-top:48px; }
+html.agent-view .hero-path::before{ content:"Experience & education"; display:block; max-width:860px; margin:0 auto 6px;
+  color:#5f6368; font:400 .78rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:.04em; }
+html.agent-view .hscroll-track{ padding:0; }
+html.agent-view .hs-topbar{ display:none; }
+html.agent-view .work-wrap{ margin-top:0; }
+html.agent-view .work-wrap .work-list{ margin:0 auto; }
+html.agent-view .pl-cooking .steam{ display:none; }
+html.agent-view .contact{ display:flex; flex-direction:column; background:#fff; }
+html.agent-view .contact-kettle{ order:1; width:100%; align-items:flex-start; }
+html.agent-view .contact-left{ order:2; width:100%; }
+@media (max-width:640px){
+  html.agent-view .intro-boxes{ grid-template-columns:1fr; }
+}
+html.agent-view .hs-stop .hs-year .y,
+html.agent-view .hs-stop.is-active .hs-year .y{ color:#5f6368; -webkit-text-stroke:0; opacity:1; }
+html.agent-view .contact-kettle{ gap:6px; }
+html.agent-view .contact-left{ padding:0; margin-top:16px; }
+html.agent-view .contact-left > *:first-child{ margin-top:0; }
+html.agent-view .contact{ gap:0; row-gap:0; }
